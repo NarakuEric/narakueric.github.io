@@ -184,7 +184,7 @@ blockquote {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 20px;
 }
 
 .nav-link {
@@ -763,16 +763,197 @@ blockquote {
   font-weight: 650;
 }
 
-/* Shiki code blocks */
+/* Shiki dual themes：使用 CSS 变量随明暗主题切换语法配色 */
 .prose .astro-code,
 .prose .shiki {
   background: var(--code-bg) !important;
-  color: var(--ink) !important;
 }
 
-:root:not([data-theme="light"]) .prose .astro-code span,
+.prose .astro-code span {
+  color: var(--shiki-light);
+}
+
 [data-theme="dark"] .prose .astro-code span {
-  color: inherit;
+  color: var(--shiki-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .prose .astro-code span {
+    color: var(--shiki-dark);
+  }
+}
+
+/* 代码块复制按钮 */
+.code-block {
+  position: relative;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.code-block:hover .copy-btn,
+.copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.copy-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* 拓扑图灯箱 */
+.prose img {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgba(12, 12, 11, 0.88);
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  max-width: 96vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  color: #faf9f6;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 内容类型徽标 */
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  font-weight: 550;
+}
+
+/* 专题入口卡片 */
+.topic-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.topic-card {
+  display: block;
+  padding: 28px 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topic-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.topic-card-title {
+  margin-top: 12px;
+  font-size: 1.25rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.topic-card-desc {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* 系列分组（实验笔记页） */
+.series-group {
+  margin-bottom: 56px;
+}
+
+.series-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 8px;
+}
+
+.series-head h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.series-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.series-nav a {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.series-nav a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+}
+
+.source-link:hover {
+  border-color: var(--accent);
 }
 
 /* ---------- TOC ---------- */
@@ -1223,6 +1404,15 @@ blockquote {
   .prose {
     font-size: 1rem;
     line-height: 1.85;
+  }
+
+  .topic-grid {
+    grid-template-columns: 1fr;
+    margin-top: 36px;
+  }
+
+  .topic-card {
+    padding: 22px 24px;
   }
 
   .adjacent {

@@ -1,14 +1,27 @@
 ---
-import { formatDate, readingTime, slugParam, type Post } from '../lib/posts';
+import {
+  countCodeBlocks,
+  formatDate,
+  formatSeries,
+  readingTime,
+  slugParam,
+  type Post,
+} from '../lib/posts';
 
 interface Props {
   post: Post;
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, category, tags, updatedDate } = post.data;
+const { title, description, pubDate, category, tags, updatedDate, type, series } = post.data;
 const href = `/posts/${post.id}/`;
 const summary = description || '';
+const typeLabel = type === 'note' ? '实验笔记' : type === 'changelog' ? '更新日志' : '';
+const codeCount = type === 'note' ? countCodeBlocks(post.body) : 0;
+const visibleTags = tags.filter(
+  (tag) => tag !== category && tag !== typeLabel
+);
+const seriesLabel = formatSeries(series);
 ---
 
 <article class="post-item">
@@ -17,19 +30,32 @@ const summary = description || '';
     <a href={href} class="post-item-title">{title}</a>
     {summary && <p class="post-item-desc">{summary}</p>}
     <div class="post-meta">
+      {typeLabel && <span class="type-badge">{typeLabel}</span>}
       <a href={`/categories/${slugParam(category)}/`} class="category-pill">{category}</a>
       <span class="dot">·</span>
       <span>约 {readingTime(post.body)} 分钟</span>
+      {codeCount > 0 && (
+        <>
+          <span class="dot">·</span>
+          <span>{codeCount} 段配置</span>
+        </>
+      )}
       {updatedDate && updatedDate.valueOf() !== pubDate.valueOf() && (
         <>
           <span class="dot">·</span>
           <span>更新于 {formatDate(updatedDate)}</span>
         </>
       )}
-      {tags.length > 0 && (
+      {seriesLabel && type === 'note' && (
         <>
           <span class="dot">·</span>
-          {tags.slice(0, 3).map((tag) => (
+          <span>{seriesLabel}</span>
+        </>
+      )}
+      {visibleTags.length > 0 && (
+        <>
+          <span class="dot">·</span>
+          {visibleTags.slice(0, 3).map((tag) => (
             <a href={`/tags/${slugParam(tag)}/`} class="tag-pill">{tag}</a>
           ))}
         </>

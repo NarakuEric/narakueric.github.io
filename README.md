@@ -1,32 +1,38 @@
 # 留白 · Markdown 个人博客
 
-一个简约、克制、以阅读体验为核心的静态个人博客。所有内容都是 `src/content/posts/` 下的 `.md` 文件，**在 GitHub 提交 Markdown 即自动发布**，无需后台、数据库或手动部署。
+一个简约、克制、以阅读体验为核心的静态个人博客。所有内容都是 `src/content/posts/` 下的 `.md` 文件，**提交 Markdown 即自动发布**，无需后台或数据库。
 
 线上地址：<https://nailuowu.github.io>
 
 ---
 
+## 内容组成
+
+| 栏目 | 路径 | 来源 |
+| --- | --- | --- |
+| 文章 | `/` | 手写 `.md` 文章 |
+| 实验笔记 | `/notes/` | Obsidian 笔记库 `O:/Obsidian/计算机网络` 自动转换同步 |
+| 更新日志 | `/changelog/` | `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases 自动同步 |
+
+针对网络工程实验笔记的特点做了专门适配：
+
+- 大量 CLI 配置代码块：明暗双主题语法高亮、一键复制按钮、横向滚动不折行
+- 拓扑图：点击任意图片放大查看（灯箱），Esc 或点击关闭
+- 长文档目录：自动提取 H2/H3 标题并随滚动高亮
+- 全文搜索：索引覆盖完整正文，可直接搜索 `vlan batch`、`OSPF`、`v4.0.0` 等命令与版本号
+- 卡片展示配置段数、阅读时长与所属系列，按厂商/赛事自动分类并提取协议标签
+
+---
+
 ## 功能一览
 
-| 功能 | 实现 |
-| --- | --- |
-| 文章列表 | 首页按时间倒序展示，支持精选文章与分页 |
-| 分类 / 标签 | 分类总览与详情页、标签云与详情页，中英文路径自动编码 |
-| 文章详情 | 目录（TOC）自动高亮、阅读时长、上下篇导航、代码高亮、表格/引用排版 |
-| 归档 | 按年份分组的时间线 |
-| 搜索 | 构建期生成 `search-index.json`，前端即时全文检索，支持多关键词与 `Ctrl/⌘ + K` |
-| 主题 | 浅色 / 深色切换（记忆偏好、跟随系统、无闪烁） |
-| 响应式 | 桌面端双栏（正文 + 目录），移动端折叠菜单与单栏阅读 |
-| 订阅与 SEO | RSS、Sitemap、Canonical、Open Graph、404 页面 |
+文章列表（精选 + 分页）、分类、标签、按年归档、全文搜索、目录导航、明暗主题切换、RSS、Sitemap、404；桌面端双栏、移动端折叠菜单与单栏阅读。
 
 ---
 
 ## 技术栈
 
-- **Astro 7**：静态站点生成，Content Collections 管理 Markdown
-- **astro/zod**：frontmatter 字段校验，写错字段在构建期即报错
-- **@astrojs/sitemap** + **@astrojs/rss**：自动生成为站点地图与订阅源
-- **GitHub Actions + GitHub Pages**：零成本托管与自动部署
+Astro 7 · Content Collections（astro/zod 校验）· Shiki 双主题 · @astrojs/rss · @astrojs/sitemap · GitHub Actions + GitHub Pages
 
 ---
 
@@ -34,46 +40,39 @@
 
 ```text
 .
-├── .github/
-│   └── workflows/
-│       └── deploy.yml              # 提交 main 分支自动构建并部署到 GitHub Pages
+├── .github/workflows/
+│   ├── deploy.yml              # main 分支提交 -> 构建并部署到 GitHub Pages
+│   └── sync-releases.yml       # 定时/手动同步 EVE-NG-Lab-Exam Releases 并部署
+├── .sync/
+│   └── obsidian-manifest.json  # Obsidian 同步清单（哈希增量）
 ├── public/
-│   ├── .nojekyll                   # 避免 Jekyll 处理 _astro 目录
-│   └── favicon.svg
+│   ├── .nojekyll
+│   ├── favicon.svg
+│   └── notes/images/           # 从 Obsidian 复制的拓扑图
+├── scripts/
+│   ├── sync-obsidian.mjs       # Obsidian -> Markdown 同步脚本
+│   └── sync-releases.mjs       # GitHub Releases -> 更新日志同步脚本
 ├── src/
-│   ├── components/
-│   │   ├── PostCard.astro          # 文章列表项
-│   │   └── PostListing.astro       # 首页与分页页共用的列表区块
+│   ├── components/             # PostCard / PostListing
 │   ├── content/
-│   │   └── posts/                  # ★ 所有 .md 文章都放在这里
-│   │       ├── 2026-12-20-markdown-blog-guide.md
-│   │       └── ...
-│   ├── content.config.ts           # 文章集合与 frontmatter schema
-│   ├── layouts/
-│   │   └── BaseLayout.astro        # 页头、导航、页脚、主题切换、SEO
-│   ├── lib/
-│   │   ├── posts.ts                # 文章查询、分类/标签/归档、阅读时长
-│   │   └── site.ts                 # ★ 站点名称、作者、导航、分页大小
+│   │   └── posts/
+│   │       ├── *.md            # 手写文章
+│   │       ├── obsidian/*.md   # 同步的实验笔记
+│   │       └── changelog/*.md  # 同步的项目更新日志
+│   ├── content.config.ts       # frontmatter schema
+│   ├── layouts/BaseLayout.astro
+│   ├── lib/{posts,site}.ts
 │   ├── pages/
-│   │   ├── index.astro             # 首页（第 1 页）
-│   │   ├── page/[page].astro       # 第 2 页及以后
-│   │   ├── posts/[id].astro        # 文章详情
-│   │   ├── categories/index.astro  # 分类总览
-│   │   ├── categories/[category].astro
-│   │   ├── tags/index.astro        # 标签总览
-│   │   ├── tags/[tag].astro
-│   │   ├── archive.astro           # 归档
-│   │   ├── search.astro            # 搜索页
-│   │   ├── about.astro             # 关于页
-│   │   ├── search-index.json.js    # 搜索索引（构建时生成）
-│   │   ├── rss.xml.js              # RSS 订阅
-│   │   └── 404.astro
-│   └── styles/
-│       └── global.css              # ★ 主题设计变量与全站样式
-├── astro.config.mjs                # ★ 站点 URL 与构建配置
-├── package.json
-├── tsconfig.json
-└── README.md
+│   │   ├── index.astro         # 首页
+│   │   ├── page/[page].astro   # 分页
+│   │   ├── notes.astro         # 实验笔记总览（按系列分组）
+│   │   ├── changelog.astro     # 更新日志（按版本号倒序）
+│   │   ├── posts/[...id].astro # 文章详情（支持子目录）
+│   │   ├── categories/ · tags/ · archive.astro · search.astro · about.astro
+│   │   ├── search-index.json.js · rss.xml.js · 404.astro
+│   └── styles/global.css       # 主题变量与全站样式
+├── astro.config.mjs
+└── package.json
 ```
 
 ---
@@ -83,88 +82,78 @@
 需要 Node.js 20+（推荐 22）。
 
 ```bash
-npm install       # 安装依赖（首次执行）
-npm run dev       # 启动本地预览，默认 http://localhost:4321
+npm install       # 首次安装
+npm run dev       # 本地预览 http://localhost:4321
 npm run build     # 生成静态站点到 dist/
-npm run preview   # 本地预览构建产物
+npm run preview   # 预览构建产物
 npm run check     # 类型检查
 ```
 
-开发模式下会显示 `draft: true` 的草稿；构建生产版本时草稿会被自动排除。
+---
+
+## 同步 Obsidian 笔记
+
+脚本只读访问 `O:/Obsidian/计算机网络`，不会修改或删除原始笔记：
+
+```bash
+npm run sync:notes                  # 增量同步；生成 .md 与引用图片
+npm run sync:notes -- --push        # 同步后自动 commit & push
+OBSIDIAN_VAULT="其他路径" npm run sync:notes
+```
+
+转换规则：
+- 跳过空文件；自动补全 frontmatter（标题、日期、分类、系列、标签、类型）
+- `![[../../Image/xxx.png]]` → 复制图片到 `public/notes/images/` 并改写为 `/notes/images/xxx.png`
+- `[[...]]` 双链 → 转为可读文本，避免失效链接
+- 40MB+ 的任务手册 PDF 不复制到仓库，仅保留引用说明
+- 通过 `.sync/obsidian-manifest.json` 记录哈希，重复运行不会重复生成；源笔记删除时对应文章一并清理
+- 泛标题（如 `Topology`、`未命名`）在脚本的 `TITLE_OVERRIDES` 中映射为清晰标题
 
 ---
 
-## 发布新文章
+## 同步项目更新日志
 
-### 方式一：直接在 GitHub 网页上写（最省事）
+**云端自动同步**（已配置）：`.github/workflows/sync-releases.yml` 每 6 小时及手动触发时，抓取 `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases，生成/更新 `src/content/posts/changelog/*.md`，提交回仓库并自动构建部署。API 不可用时回退到 `releases.atom` 订阅源。
 
-1. 打开仓库的 `src/content/posts/` 目录。
-2. 点击 **Add file → Create new file**，文件名格式为 `YYYY-MM-DD-英文短名.md`，例如 `2026-12-25-my-new-post.md`。
-3. 粘贴下面的模板并填写内容，点击 **Commit changes**。
-4. 等待约 1 分钟，GitHub Actions 构建完成后线上自动出现新文章。
-
-### 方式二：本地 Git 提交
+**本地手动同步**：
 
 ```bash
-# 在 src/content/posts/ 下新建 .md 文件后
-git add src/content/posts/2026-12-25-my-new-post.md
-git commit -m "post: 新增文章《标题》"
-git push origin main
+npm run sync:releases
+node scripts/sync-releases.mjs --from .sync/releases.json   # 从本地 JSON 导入
 ```
 
-### 文章模板与字段说明
+版本标题按语义化版本倒序展示，附件下载链接与原始 Release 链接一并保留。
+
+---
+
+## 发布手写文章
+
+在 `src/content/posts/` 下新建 `.md` 文件，写入：
 
 ```markdown
 ---
 title: 文章标题
-description: 一句话摘要，用于列表展示、搜索与 SEO（可选但推荐）
+description: 一句话摘要
 pubDate: 2026-12-25
-updatedDate: 2026-12-26       # 可选
-category: 技术笔记             # 默认「随笔」
-tags: [Markdown, Astro]        # 默认 []
-draft: false                   # 默认 false；true 时构建时不会发布
-featured: false                # 默认 false；true 时展示为首页「精选文章」
-cover: /images/cover.png       # 可选，放 public/ 下的封面图路径
+category: 技术笔记
+tags: [Markdown, Astro]
+draft: false
+featured: false
+type: post          # post | note | changelog
 ---
 
-正文从这里开始，支持标准 Markdown、表格、代码块、引用与图片。
+正文内容...
 ```
 
-> **注意**：文件名（不含 `.md`）就是文章的 URL slug，建议使用小写英文、数字和连字符，避免后续改名导致旧链接失效。
+提交到 `main` 分支后，GitHub Actions 自动构建并发布。开发模式下可预览 `draft: true` 的草稿，生产构建自动排除。
 
 ---
 
-## GitHub Pages 部署配置
+## GitHub Pages 部署
 
-本仓库已包含 `.github/workflows/deploy.yml`，只需在 GitHub 上完成一次 Pages 来源设置：
+仓库 `nailuowu/nailuowu.github.io` 为 GitHub 用户站点，**Settings → Pages → Source** 已设为 **GitHub Actions**。
 
-1. 在 GitHub 创建公开仓库（本仓库使用 `nailuowu.github.io`，即用户站点仓库，可直接通过 `https://nailuowu.github.io` 访问）。
-2. 将本项目推送到仓库 `main` 分支。
-3. 进入仓库 **Settings → Pages → Build and deployment**。
-4. 将 **Source** 设置为 **GitHub Actions**（不要选 "Deploy from a branch"）。
-5. 打开 **Actions** 标签页，确认 `Deploy Blog to GitHub Pages` 工作流运行成功；随后访问站点地址。
-
-之后任何对 `main` 分支的提交（尤其是新增 `.md` 文件）都会自动触发构建与发布。
-
-### 如需改为「仓库名」形式的 Pages
-
-例如仓库名为 `my-blog`，访问地址为 `https://<用户名>.github.io/my-blog/`，需同时修改 `astro.config.mjs`：
-
-```js
-export default defineConfig({
-  site: 'https://nailuowu.github.io/my-blog',
-  base: '/my-blog',
-  // ...
-});
-```
-
-同时把 `src/pages/rss.xml.js` 中的兜底 `site` 与 `src/lib/site.ts` 中的链接按实际地址调整。
-
-### 绑定自定义域名
-
-1. 在域名服务商添加 `CNAME` 记录指向 `<用户名>.github.io`。
-2. 在 GitHub 仓库 **Settings → Pages → Custom domain** 填入域名并保存（可勾选 Enforce HTTPS）。
-3. 把 `astro.config.mjs` 的 `site` 改为 `https://你的域名`。
+如需改为 `<用户名>.github.io/<仓库名>/` 形式，同时修改 `astro.config.mjs` 的 `site` 与 `base`；自定义域名只需修改 `site` 并在 Pages 设置中绑定域名。
 
 ---
 
@@ -172,19 +161,9 @@ export default defineConfig({
 
 | 想改什么 | 改哪里 |
 | --- | --- |
-| 站点名称、作者、标语、导航、社交链接、每页文章数 | `src/lib/site.ts` |
-| 主题配色、字体、间距、圆角 | `src/styles/global.css` 顶部的 `:root` 变量 |
-| 站点 URL、代码高亮主题、Sitemap | `astro.config.mjs` |
-| 文章字段校验规则 | `src/content.config.ts` |
+| 站点名称、标语、导航、项目链接、分页大小 | `src/lib/site.ts` |
+| 配色、字体、间距、代码块与灯箱样式 | `src/styles/global.css` 顶部变量 |
+| 站点 URL、代码高亮主题 | `astro.config.mjs` |
+| frontmatter 字段规则 | `src/content.config.ts` |
+| Obsidian 标题映射与分类/标签规则 | `scripts/sync-obsidian.mjs` |
 | 关于页内容 | `src/pages/about.astro` |
-
-浅色 / 深色配色都集中在 `global.css` 的 `:root`、`[data-theme="dark"]` 两个区块中，修改变量即可整体换肤。
-
----
-
-## 常见问题
-
-- **提交后网站没更新？** 检查 Actions 是否有失败记录，以及 `Settings → Pages` 的 Source 是否为 `GitHub Actions`。
-- **中文分类/标签链接会乱码吗？** 不会，链接参数已做 `encodeURIComponent` 编码，Astro 会自动解码匹配。
-- **为什么搜索不到刚发的文章？** 搜索索引在构建期生成，部署完成后刷新一次页面即可。
-- **想先写但不发布？** 在 frontmatter 中设置 `draft: true`，本地 `npm run dev` 可预览，构建时自动跳过。

@@ -12,6 +12,8 @@ interface Props {
 
 const { posts, currentPage, totalPages, showHero = false } = Astro.props;
 const allPosts = await getPublishedPosts();
+const noteCount = allPosts.filter((p) => p.data.type === 'note').length;
+const changelogCount = allPosts.filter((p) => p.data.type === 'changelog').length;
 const featured = showHero
   ? allPosts.find((post) => post.data.featured) ?? allPosts[0]
   : undefined;
@@ -28,7 +30,8 @@ const nextUrl = currentPage < totalPages ? `/page/${currentPage + 1}/` : '';
       <p class="hero-tagline">{siteConfig.description}</p>
       <div class="hero-meta">
         <span>{allPosts.length} 篇文章</span>
-        <span>持续更新</span>
+        <span>{noteCount} 篇实验笔记</span>
+        <span>{changelogCount} 条更新日志</span>
         <a href="/archive/">浏览归档 →</a>
       </div>
     </div>
@@ -36,6 +39,25 @@ const nextUrl = currentPage < totalPages ? `/page/${currentPage + 1}/` : '';
 )}
 
 <div class="container">
+  {showHero && (
+    <div class="topic-grid">
+      <a href="/notes/" class="topic-card">
+        <span class="eyebrow">Lab Notebook</span>
+        <h2 class="topic-card-title">实验笔记 →</h2>
+        <p class="topic-card-desc">
+          {noteCount} 篇网络工程实验记录，涵盖华为 Datacom、HCIE、Huawei ICT 大赛、H3C 与 Cisco，含拓扑图与设备配置。
+        </p>
+      </a>
+      <a href="/changelog/" class="topic-card">
+        <span class="eyebrow">Changelog</span>
+        <h2 class="topic-card-title">项目更新日志 →</h2>
+        <p class="topic-card-desc">
+          {siteConfig.project.name} 的发布记录，自动同步自 GitHub Releases，共 {changelogCount} 个版本。
+        </p>
+      </a>
+    </div>
+  )}
+
   {featured && (
     <a href={`/posts/${featured.id}/`} class="featured">
       <span class="eyebrow">精选文章 / Featured</span>
@@ -53,7 +75,7 @@ const nextUrl = currentPage < totalPages ? `/page/${currentPage + 1}/` : '';
 
   <section class="post-list" aria-label="文章列表">
     <div class="section-heading">
-      <h2>{showHero ? '最新文章' : `文章 · 第 ${currentPage} 页`}</h2>
+      <h2>{showHero ? '最新内容' : `文章 · 第 ${currentPage} 页`}</h2>
       <span class="count">共 {allPosts.length} 篇</span>
     </div>
     {listedPosts.length > 0 ? (

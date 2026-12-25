@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <header class="page-head">
       <span class="eyebrow">Search</span>
       <h1 class="page-title">搜索</h1>
-      <p class="page-subtitle">输入关键词，即时检索标题、摘要、分类、标签与正文内容。</p>
+      <p class="page-subtitle">输入关键词，即时检索标题、摘要、分类、标签与正文配置命令。</p>
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
@@ -17,7 +17,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           id="search-input"
           class="search-input"
           type="search"
-          placeholder="试试搜索「Markdown」「设计」或「自动化」…"
+          placeholder="试试搜索「OSPF」「BGP」「vlan batch」「v4.0.0」…"
           autocomplete="off"
           aria-label="搜索文章"
         />
@@ -100,6 +100,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <article class="search-result">
           <a href="${item.url}">
             <div class="post-meta" style="margin-top:0;margin-bottom:8px">
+              ${item.type === 'note' ? '<span class="type-badge">实验笔记</span>' : item.type === 'changelog' ? '<span class="type-badge">更新日志</span>' : ''}
               <time>${item.date}</time>
               <span class="dot">·</span>
               <span>${highlight(item.category, terms)}</span>

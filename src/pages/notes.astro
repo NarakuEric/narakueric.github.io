@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { filterByType, formatSeries, getPublishedPosts, getSeriesGroups } from '../lib/posts';
+
+const notes = filterByType(await getPublishedPosts(), 'note');
+const groups = getSeriesGroups(notes);
+---
+
+<BaseLayout title="实验笔记" description="网络工程实验笔记：华为 Datacom、HCIE、Huawei ICT 大赛、H3C、Cisco 配置与拓扑记录" activeNav="notes">
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Lab Notebook</span>
+      <h1 class="page-title">实验笔记</h1>
+      <p class="page-subtitle">
+        从 Obsidian 同步的网络工程实验记录，共 {notes.length} 篇，覆盖 {groups.length} 个系列。保留原始拓扑图、设备配置与命令输出，便于检索与复盘。
+      </p>
+      <div class="series-nav">
+        {groups.map((group, index) => (
+          <a href={`#series-${index}`}>{formatSeries(group.name)} · {group.posts.length}</a>
+        ))}
+      </div>
+    </header>
+
+    {groups.map((group, index) => (
+      <section class="series-group" id={`series-${index}`}>
+        <div class="series-head">
+          <h2>{formatSeries(group.name)}</h2>
+          <span class="count">{group.posts.length} 篇</span>
+        </div>
+        <div class="post-list post-list--plain">
+          {group.posts.map((post) => <PostCard post={post} />)}
+        </div>
+      </section>
+    ))}
+
+    {notes.length === 0 && (
+      <p class="empty-state">暂无实验笔记，运行 `npm run sync:notes` 从 Obsidian 同步。</p>
+    )}
+  </div>
+</BaseLayout>

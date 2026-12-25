@@ -11,8 +11,13 @@ export default defineConfig({
   trailingSlash: 'ignore',
   markdown: {
     shikiConfig: {
-      theme: 'github-light',
-      wrap: true,
+      // 双主题：明暗模式下分别使用对应的语法配色
+      themes: {
+        light: 'github-light',
+        dark: 'github-dark',
+      },
+      defaultColor: false,
+      wrap: false,
     },
   },
   integrations: [sitemap()],

@@ -8,7 +8,9 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "sync:notes": "node scripts/sync-obsidian.mjs",
+    "sync:releases": "node scripts/sync-releases.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

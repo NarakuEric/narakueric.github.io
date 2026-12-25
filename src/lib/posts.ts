@@ -107,6 +107,58 @@ export function getAdjacentPosts(posts: Post[], currentId: string): {
   };
 }
 
+/** 按内容类型筛选 */
+export function filterByType(posts: Post[], type: Post['data']['type']): Post[] {
+  return posts.filter((post) => post.data.type === type);
+}
+
+/** 按系列（笔记目录）分组 */
+export function getSeriesGroups(posts: Post[]): {
+  name: string;
+  posts: Post[];
+}[] {
+  const map = new Map<string, Post[]>();
+  for (const post of posts) {
+    const name = post.data.series || post.data.category;
+    const list = map.get(name) || [];
+    list.push(post);
+    map.set(name, list);
+  }
+  return [...map.entries()]
+    .map(([name, list]) => ({ name, posts: list }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+}
+
+/** 把笔记目录路径转成可读的系列名称 */
+export function formatSeries(series: string | undefined): string {
+  if (!series) return '';
+  const map: Record<string, string> = {
+    'Huawei-Datacom': '华为 Datacom',
+    'Huawei-Datacom/Experiment': '华为 Datacom · 实验',
+    'Huawei-Datacom/Experiment/HCIE R&S-Lab': 'HCIE R&S Lab',
+    'Huawei-Datacom/Experiment/Huawei-ICT大赛': 'Huawei ICT 大赛',
+    H3C: 'H3C',
+    'Cisco-Enterprise Infrastructure': 'Cisco 企业基础设施',
+  };
+  return map[series] || series;
+}
+
+/** 从更新日志标题中提取版本号并比较（用于同日发版排序） */
+export function compareVersion(a: string, b: string): number {
+  const pa = (a.match(/v(\d+)\.(\d+)\.(\d+)/) || []).slice(1).map(Number);
+  const pb = (b.match(/v(\d+)\.(\d+)\.(\d+)/) || []).slice(1).map(Number);
+  for (let i = 0; i < 3; i++) {
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pb[i] || 0) - (pa[i] || 0);
+  }
+  return b.localeCompare(a);
+}
+
+/** 统计文章中的代码块数量，用于笔记卡片展示 */
+export function countCodeBlocks(body: string | undefined): number {
+  if (!body) return 0;
+  return Math.floor((body.match(/^```/gm) || []).length / 2);
+}
+
 /** URL 编码：用于分类/标签路径，兼容中文 */
 export function slugParam(value: string): string {
   return encodeURIComponent(value);

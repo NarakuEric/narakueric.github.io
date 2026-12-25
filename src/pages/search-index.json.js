@@ -8,11 +8,14 @@ export async function GET() {
     description: post.data.description ?? '',
     category: post.data.category,
     tags: post.data.tags,
+    type: post.data.type,
+    series: post.data.series ?? '',
     date: post.data.pubDate.toISOString().slice(0, 10),
     readingTime: readingTime(post.body),
     url: `/posts/${post.id}/`,
     categoryUrl: `/categories/${slugParam(post.data.category)}/`,
-    content: excerpt(post.body, 6000),
+    // 实验笔记含大量配置命令，索引保留完整正文以便检索命令与协议关键字
+    content: excerpt(post.body, 50000),
   }));
 
   return new Response(JSON.stringify(index), {

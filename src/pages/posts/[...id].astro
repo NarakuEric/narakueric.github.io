@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import {
   formatDate,
   formatDateCN,
+  formatSeries,
   getAdjacentPosts,
   getPublishedPosts,
   readingTime,
@@ -20,14 +21,15 @@ export async function getStaticPaths() {
 
 const { post, adjacent } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, pubDate, updatedDate, category, tags, cover } = post.data;
+const { title, description, pubDate, updatedDate, category, tags, cover, source, series, type } =
+  post.data;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 <BaseLayout
   title={title}
   description={description}
-  activeNav="posts"
+  activeNav={type === 'note' ? 'notes' : type === 'changelog' ? 'changelog' : 'posts'}
   canonicalPath={`/posts/${post.id}/`}
 >
   <div class="container article-layout">
@@ -36,9 +38,29 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
         <nav class="breadcrumb" aria-label="面包屑导航">
           <a href="/">首页</a>
           <span>/</span>
-          <a href="/categories/">分类</a>
-          <span>/</span>
-          <a href={`/categories/${slugParam(category)}/`}>{category}</a>
+          {type === 'note' ? (
+            <>
+              <a href="/notes/">实验笔记</a>
+              {series && (
+                <>
+                  <span>/</span>
+                  <span>{formatSeries(series)}</span>
+                </>
+              )}
+            </>
+          ) : type === 'changelog' ? (
+            <>
+              <a href="/changelog/">更新日志</a>
+              <span>/</span>
+              <a href={`/categories/${slugParam(category)}/`}>{category}</a>
+            </>
+          ) : (
+            <>
+              <a href="/categories/">分类</a>
+              <span>/</span>
+              <a href={`/categories/${slugParam(category)}/`}>{category}</a>
+            </>
+          )}
         </nav>
 
         <h1 class="article-title">{title}</h1>
@@ -52,6 +74,14 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
             <>
               <span class="dot">·</span>
               <span>更新于 {formatDate(updatedDate)}</span>
+            </>
+          )}
+          {source && (
+            <>
+              <span class="dot">·</span>
+              <a href={source} target="_blank" rel="noopener noreferrer" class="source-link">
+                {type === 'changelog' ? '查看 GitHub Release ↗' : '查看 Markdown 源文件 ↗'}
+              </a>
             </>
           )}
         </div>
@@ -134,5 +164,56 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       );
       targets.forEach((target) => observer.observe(target));
     }
+
+    // 为代码块添加复制按钮
+    const prose = document.querySelector<HTMLElement>('.prose');
+    prose?.querySelectorAll<HTMLPreElement>('pre').forEach((pre) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block';
+      pre.replaceWith(wrapper);
+      wrapper.appendChild(pre);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '复制';
+      btn.addEventListener('click', async () => {
+        const code = pre.querySelector('code')?.innerText ?? pre.innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+          btn.textContent = '已复制';
+        } catch {
+          btn.textContent = '复制失败';
+        }
+        setTimeout(() => (btn.textContent = '复制'), 1600);
+      });
+      wrapper.appendChild(btn);
+    });
+
+    // 点击拓扑图放大查看
+    prose?.querySelectorAll<HTMLImageElement>('img').forEach((img) => {
+      img.addEventListener('click', () => {
+        const overlay = document.createElement('div');
+        overlay.className = 'lightbox';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-label', '图片预览');
+
+        const full = document.createElement('img');
+        full.src = img.src;
+        full.alt = img.alt;
+
+        const close = document.createElement('span');
+        close.className = 'lightbox-close';
+        close.textContent = '×';
+
+        overlay.append(full, close);
+        const dismiss = () => overlay.remove();
+        overlay.addEventListener('click', dismiss);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') dismiss();
+        }, { once: true });
+        document.body.appendChild(overlay);
+      });
+    });
   </script>
 </BaseLayout>
