@@ -1,7 +1,7 @@
 ---
 title: Huawei ICT 大赛 2024 中国区实验记录
 description: Huawei ICT 大赛 2024 中国区实验记录：网络技术笔记，来自 Huawei-Datacom/Experiment/Huawei-ICT大赛。
-pubDate: 2026-03-31
+pubDate: 2026-12-25
 category: Huawei ICT 大赛
 tags: [实验笔记, 华为, Huawei ICT 大赛, OSPF, BGP, VLAN, MSTP, MPLS]
 type: note

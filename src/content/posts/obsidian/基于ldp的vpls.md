@@ -1,7 +1,7 @@
 ---
 title: 基于 LDP 的 VPLS 实验
 description: 配置部署MPLS以及MPLS LDP，PE之间建立MPLS LDP； PE之间配置MPLS L2VPN，并创建VSI，指定信令为LDP； PE上将VSI域AC接口关联，并在PE上配置L2VPN业务接入。
-pubDate: 2026-05-20
+pubDate: 2026-12-25
 category: 华为 Datacom 实验
 tags: [实验笔记, 华为, VLAN, MPLS, LDP, VPLS]
 type: note
