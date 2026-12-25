@@ -11,7 +11,7 @@
 | 栏目 | 路径 | 来源 | 更新方式 |
 | --- | --- | --- | --- |
 | 文章 | `/` | 手写 `.md` 文章（不含更新日志） | Git 提交即发布 |
-| 实验笔记 | `/notes/experiment/` | Obsidian 笔记库 `O:/Obsidian/计算机网络` | 本地脚本手动同步（可配置定时） |
+| 实验笔记 | `/notes/experiment/` | Obsidian 笔记库 `O:/Obsidian` | 云端自动同步（也可本地手动同步） |
 | 理论笔记 | `/notes/theory/` | Obsidian 中标记 `noteKind: theory` 的笔记 | 同上，自动进入该栏目 |
 | 更新日志 | `/changelog/` | `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases | GitHub Actions 每 6 小时自动同步 |
 
@@ -95,7 +95,7 @@ npm run check     # 类型检查
 
 ## 同步 Obsidian 笔记
 
-脚本只读访问 `O:/Obsidian/计算机网络`，不会修改或删除原始笔记：
+脚本只读访问 Obsidian vault 根目录 `O:/Obsidian`，不会修改或删除原始笔记：
 
 ```bash
 npm run sync:notes                  # 增量同步；生成 .md 与引用图片
@@ -125,7 +125,7 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
 
 一次性配置：
 
-1. 在 GitHub 创建**私有**仓库 `nailuowu/obsidian-notes`（不要初始化 README），把 `O:\Obsidian\计算机网络` 的初始提交推送到 `main`。
+1. 在 GitHub 创建**私有**仓库 `nailuowu/obsidian-notes`（不要初始化 README），把 vault 根目录 `O:\Obsidian` 的初始提交推送到 `main`。
 2. 在 Obsidian 安装并启用 **Git** 插件（Vinzent03/obsidian-git），设置：
    - Remote URL：`https://github.com/nailuowu/obsidian-notes.git`
    - Branch：`main`
@@ -133,7 +133,7 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
 3. 生成可读取该私有仓库的 PAT（fine-grained token，仅授予 `obsidian-notes` 的 `Contents: Read-only`），在博客仓库 **Settings → Secrets and variables → Actions** 添加密钥 `OBSIDIAN_VAULT_TOKEN`。
 4. 在博客仓库 Actions 页面可手动运行 `Sync Obsidian Notes` 验证；之后每 20 分钟自动检查一次，有变更才提交并部署。
 
-> 笔记库内的 `Image/` 是从 `O:\Obsidian\Image` 复制的拓扑图副本；`.gitignore` 排除了 147MB 的 `任务手册/` PDF。Obsidian 笔记新增/修改后，插件会自动推送，无需手动运行脚本。
+> vault 根目录 `O:\Obsidian` 已包含 `Image/`（拓扑图）与 `计算机网络/`、`Inbox/` 等笔记目录；`.gitignore` 排除了任意层级的 `任务手册/` PDF（约 147MB）与 Obsidian 工作区临时文件。Obsidian 笔记新增/修改后，插件会自动推送，无需手动运行脚本。
 
 ---
 

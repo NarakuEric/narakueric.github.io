@@ -29,19 +29,19 @@ const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg']);
 
 /** 泛标题（如 Topology / 未命名）按笔记路径指定更清晰的标题 */
 const TITLE_OVERRIDES = {
-  'Huawei-Datacom/Experiment/Ensp_Pro设备web页面&SSH登录手册.md': 'eNSP Pro 设备 Web 页面与 SSH 登录手册',
-  'Huawei-Datacom/Experiment/iStack.md': 'iStack 堆叠实验',
-  'Huawei-Datacom/Experiment/未命名.md': '总部网络部署（Stack）',
-  'Huawei-Datacom/Experiment/基于LDP的VPLS.md': '基于 LDP 的 VPLS 实验',
-  'Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1.md': 'HCIE R&S Lab1 综合实验',
-  'Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1-Topology.md': 'HCIE R&S Lab1 拓扑图集',
-  'Huawei-Datacom/OSPF路由协议.md': 'OSPF 路由协议：报文类型与头部字段',
-  'Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2020.md': 'Huawei ICT 大赛 2020 中国区实验记录',
-  'Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2021.md': 'Huawei ICT 大赛 2021 中国区实验记录',
-  'Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2022.md': 'Huawei ICT 大赛 2022 中国区实验记录',
-  'Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2023.md': 'Huawei ICT 大赛 2023 中国区实验记录',
-  'Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2024.md': 'Huawei ICT 大赛 2024 中国区实验记录',
-  'Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2025.md': 'Huawei ICT 大赛 2025 中国区实验记录',
+  '计算机网络/Huawei-Datacom/Experiment/Ensp_Pro设备web页面&SSH登录手册.md': 'eNSP Pro 设备 Web 页面与 SSH 登录手册',
+  '计算机网络/Huawei-Datacom/Experiment/iStack.md': 'iStack 堆叠实验',
+  '计算机网络/Huawei-Datacom/Experiment/未命名.md': '总部网络部署（Stack）',
+  '计算机网络/Huawei-Datacom/Experiment/基于LDP的VPLS.md': '基于 LDP 的 VPLS 实验',
+  '计算机网络/Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1.md': 'HCIE R&S Lab1 综合实验',
+  '计算机网络/Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1-Topology.md': 'HCIE R&S Lab1 拓扑图集',
+  '计算机网络/Huawei-Datacom/OSPF路由协议.md': 'OSPF 路由协议：报文类型与头部字段',
+  '计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2020.md': 'Huawei ICT 大赛 2020 中国区实验记录',
+  '计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2021.md': 'Huawei ICT 大赛 2021 中国区实验记录',
+  '计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2022.md': 'Huawei ICT 大赛 2022 中国区实验记录',
+  '计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2023.md': 'Huawei ICT 大赛 2023 中国区实验记录',
+  '计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2024.md': 'Huawei ICT 大赛 2024 中国区实验记录',
+  '计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2025.md': 'Huawei ICT 大赛 2025 中国区实验记录',
 };
 
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
@@ -125,13 +125,13 @@ function normalizeHeadings(body, title) {
 }
 
 function deriveCategory(rel) {
-  const p = rel.replace(/\\/g, '/');
+  const p = rel.replace(/\\/g, '/').replace(/^计算机网络\//, '');
   if (p.includes('Huawei-ICT大赛')) return 'Huawei ICT 大赛';
   if (p.includes('HCIE R&S-Lab')) return 'HCIE R&S';
   if (p.includes('Huawei-Datacom/Experiment')) return '华为 Datacom 实验';
-  if (p.startsWith('Huawei-Datacom')) return '华为 Datacom';
-  if (p.startsWith('H3C')) return 'H3C';
-  if (p.startsWith('Cisco-Enterprise Infrastructure')) return 'Cisco 企业基础设施';
+  if (p.includes('Huawei-Datacom')) return '华为 Datacom';
+  if (p.includes('H3C')) return 'H3C';
+  if (p.includes('Cisco-Enterprise Infrastructure')) return 'Cisco 企业基础设施';
   return path.dirname(p) || '网络实验';
 }
 
@@ -277,7 +277,7 @@ function buildPost(rel, raw, stat, usedSlugs) {
   const tags = Array.isArray(fm.tags) ? fm.tags : deriveTags(rel, body, noteKind);
   const pubDate = fm.pubDate || stat.mtime.toISOString().slice(0, 10);
   const sourceUrl = `https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/${slug}.md`;
-  const series = path.dirname(rel) || '根目录';
+  const series = (path.dirname(rel) || '根目录').replace(/^计算机网络\/?/, '') || '根目录';
   const description = fm.description || makeDescription(title, series, body);
 
   const frontmatter = [

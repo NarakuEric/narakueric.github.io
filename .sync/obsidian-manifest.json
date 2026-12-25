@@ -1,77 +1,77 @@
 {
-  "Huawei-Datacom/Experiment/基于LDP的VPLS.md": {
+  "计算机网络/Huawei-Datacom/Experiment/基于LDP的VPLS.md": {
     "target": "基于ldp的vpls.md",
     "hash": "5c484d784031585930466b9a484918a0c51a8b65669897d054653e2688738615",
     "title": "基于 LDP 的 VPLS 实验",
     "category": "华为 Datacom 实验"
   },
-  "Huawei-Datacom/Experiment/未命名.md": {
+  "计算机网络/Huawei-Datacom/Experiment/未命名.md": {
     "target": "未命名.md",
     "hash": "3586bba4ea8b7c511b0ba1917d47c11fd597d486a817489070af610c6819000e",
     "title": "总部网络部署（Stack）",
     "category": "华为 Datacom 实验"
   },
-  "Huawei-Datacom/Experiment/Ensp_Pro设备web页面&SSH登录手册.md": {
+  "计算机网络/Huawei-Datacom/Experiment/Ensp_Pro设备web页面&SSH登录手册.md": {
     "target": "ensp-pro设备web页面-ssh登录手册.md",
     "hash": "a442d5ecb82db1a2fad78696d2ba5eeb2706246a313a744a01bca60e3fbdca41",
     "title": "eNSP Pro 设备 Web 页面与 SSH 登录手册",
     "category": "华为 Datacom 实验"
   },
-  "Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1-Topology.md": {
+  "计算机网络/Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1-Topology.md": {
     "target": "hcie-r-s-lab1-topology.md",
     "hash": "b1d57fc041414f8b6ad1194f280ab12882d54cfd1d6fec7d041d084cb5baf8b2",
     "title": "HCIE R&S Lab1 拓扑图集",
     "category": "HCIE R&S"
   },
-  "Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1.md": {
+  "计算机网络/Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1.md": {
     "target": "hcie-r-s-lab1.md",
     "hash": "e78baaebb7053e65d83e828c99accc0aeb72338ed067b27e4fe538fc0aab368e",
     "title": "HCIE R&S Lab1 综合实验",
     "category": "HCIE R&S"
   },
-  "Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2020.md": {
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2020.md": {
     "target": "huawei-ict-china-2020.md",
     "hash": "a91ba1a43d8bb315dafc5cd539ea7491bd553f9d7b03f49225dad03a2042ea29",
     "title": "Huawei ICT 大赛 2020 中国区实验记录",
     "category": "Huawei ICT 大赛"
   },
-  "Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2021.md": {
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2021.md": {
     "target": "huawei-ict-china-2021.md",
     "hash": "88198f4718ea25944ed1c71f3d5c44eabf61d4de166ef1684c1e603a95ba1f57",
     "title": "Huawei ICT 大赛 2021 中国区实验记录",
     "category": "Huawei ICT 大赛"
   },
-  "Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2022.md": {
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2022.md": {
     "target": "huawei-ict-china-2022.md",
     "hash": "0b2750aea5e62356a319a1069dfa4fdb1eebd2649d136f88fea15cf1df9d647a",
     "title": "Huawei ICT 大赛 2022 中国区实验记录",
     "category": "Huawei ICT 大赛"
   },
-  "Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2023.md": {
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2023.md": {
     "target": "huawei-ict-china-2023.md",
     "hash": "503efff8fb61dbc31d45c3f637cf37878694c954129b70da5bc73bb93260c45f",
     "title": "Huawei ICT 大赛 2023 中国区实验记录",
     "category": "Huawei ICT 大赛"
   },
-  "Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2024.md": {
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2024.md": {
     "target": "huawei-ict-china-2024.md",
     "hash": "3e444f84ee18184bd04bedf4ad7111e109972b67c760de2447aafebb66faf539",
     "title": "Huawei ICT 大赛 2024 中国区实验记录",
     "category": "Huawei ICT 大赛"
   },
-  "Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2025.md": {
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2025.md": {
     "target": "huawei-ict-china-2025.md",
     "hash": "a014ef7c8621961093dc135b53741ada1459ba6a67c0e1a657d2d1f7de138730",
     "title": "Huawei ICT 大赛 2025 中国区实验记录",
     "category": "Huawei ICT 大赛"
   },
-  "Huawei-Datacom/Experiment/iStack.md": {
+  "计算机网络/Huawei-Datacom/Experiment/iStack.md": {
     "target": "istack.md",
     "hash": "f6721a057e1893c8e7c6157ee327eff3eac72fbe588c0e9d6d9686703e3e18b7",
     "title": "iStack 堆叠实验",
     "category": "华为 Datacom 实验"
   },
-  "Huawei-Datacom/OSPF路由协议.md": {
+  "计算机网络/Huawei-Datacom/OSPF路由协议.md": {
     "target": "ospf路由协议.md",
     "hash": "06597b765394cb9683ca258744228cca91cd62fa248a237358d3aecd6caa5718",
     "title": "OSPF 路由协议：报文类型与头部字段",
