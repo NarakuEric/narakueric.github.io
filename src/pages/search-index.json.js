@@ -1,4 +1,4 @@
-import { excerpt, getPublishedPosts, readingTime, slugParam } from '../lib/posts';
+import { getPublishedPosts, readingTime, searchableText, slugParam } from '../lib/posts';
 
 export async function GET() {
   const posts = await getPublishedPosts();
@@ -15,7 +15,7 @@ export async function GET() {
     url: `/posts/${post.id}/`,
     categoryUrl: `/categories/${slugParam(post.data.category)}/`,
     // 实验笔记含大量配置命令，索引保留完整正文以便检索命令与协议关键字
-    content: excerpt(post.body, 50000),
+    content: searchableText(post.body, 50000),
   }));
 
   return new Response(JSON.stringify(index), {

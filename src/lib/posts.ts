@@ -52,6 +52,20 @@ export function excerpt(body: string | undefined, max = 160): string {
   return plain.length > max ? `${plain.slice(0, max)}…` : plain;
 }
 
+/** 提取用于全文检索的纯文本（保留代码块内的命令，仅去掉围栏与标记） */
+export function searchableText(body: string | undefined, max = 50000): string {
+  if (!body) return '';
+  const plain = body
+    .replace(/```[^\n]*\n?/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#>*_`~|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return plain.length > max ? `${plain.slice(0, max)}…` : plain;
+}
+
 /** 分类汇总（按文章数倒序） */
 export function getCategories(posts: Post[]): { name: string; count: number }[] {
   const map = new Map<string, number>();
