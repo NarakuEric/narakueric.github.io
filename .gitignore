@@ -2,6 +2,9 @@
 dist/
 .astro/
 
+# Actions 临时检出的私有笔记库
+vault/
+
 # dependencies
 node_modules/
 
