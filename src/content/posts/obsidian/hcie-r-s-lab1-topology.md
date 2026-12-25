@@ -1,7 +1,7 @@
 ---
 title: "HCIE R&S Lab1 拓扑图集"
 description: "HCIE R&S Lab1 拓扑图集：网络技术笔记，来自 Huawei-Datacom/Experiment/HCIE R&S-Lab。"
-pubDate: 2026-12-25
+pubDate: 2026-05-13
 category: "HCIE R&S"
 tags: [实验笔记, 华为, HCIE, BGP, IS-IS, MPLS, LDP, IPv6]
 type: note

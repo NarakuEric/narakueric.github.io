@@ -13,7 +13,7 @@
 | 文章 | `/` | 手写 `.md` 文章（不含更新日志） | Git 提交即发布 |
 | 实验笔记 | `/notes/experiment/` | Obsidian 笔记库 `O:/Obsidian` | 云端自动同步（也可本地手动同步） |
 | 理论笔记 | `/notes/theory/` | Obsidian 中标记 `noteKind: theory` 的笔记 | 同上，自动进入该栏目 |
-| 更新日志 | `/changelog/` | `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases | GitHub Actions 每 6 小时自动同步 |
+| 更新日志 | `/changelog/` | `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases | GitHub Actions 每 20 分钟随部署同步 |
 
 针对网络工程实验笔记的特点做了专门适配：
 
@@ -42,8 +42,7 @@ Astro 7 · Content Collections（astro/zod 校验）· Shiki 双主题 · @astro
 ```text
 .
 ├── .github/workflows/
-│   ├── deploy.yml              # main 分支提交 -> 构建并部署到 GitHub Pages
-│   └── sync-releases.yml       # 定时/手动同步 EVE-NG-Lab-Exam Releases 并部署
+│   └── deploy.yml              # 统一工作流：同步笔记与更新日志 -> 构建并部署
 ├── .sync/
 │   └── obsidian-manifest.json  # Obsidian 同步清单（哈希增量）
 ├── public/
@@ -131,7 +130,7 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
    - Branch：`main`
    - 开启 `Automatic commit-and-sync`（建议每 10 分钟）与 `Auto pull on startup`
 3. 生成可读取该私有仓库的 PAT（fine-grained token，仅授予 `obsidian-notes` 的 `Contents: Read-only`），在博客仓库 **Settings → Secrets and variables → Actions** 添加密钥 `OBSIDIAN_VAULT_TOKEN`。
-4. 在博客仓库 Actions 页面可手动运行 `Sync Obsidian Notes` 验证；之后每 20 分钟自动检查一次，有变更才提交并部署。
+4. 在博客仓库 Actions 页面可手动运行 `Deploy Blog to GitHub Pages` 验证；之后每 20 分钟自动检查一次，有变更才提交并部署。
 
 > vault 根目录 `O:\Obsidian` 已包含 `Image/`（拓扑图）与 `计算机网络/`、`Inbox/` 等笔记目录；`.gitignore` 排除了任意层级的 `任务手册/` PDF（约 147MB）与 Obsidian 工作区临时文件。Obsidian 笔记新增/修改后，插件会自动推送，无需手动运行脚本。
 
@@ -139,7 +138,7 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
 
 ## 同步项目更新日志
 
-**云端自动同步**（已配置）：`.github/workflows/sync-releases.yml` 每 6 小时及手动触发时，抓取 `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases，生成/更新 `src/content/posts/changelog/*.md`，提交回仓库并自动构建部署。API 不可用时回退到 `releases.atom` 订阅源。
+**云端自动同步**（已配置）：`.github/workflows/deploy.yml` 每 20 分钟及手动触发时，抓取 `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases，生成/更新 `src/content/posts/changelog/*.md`，提交回仓库并自动构建部署。API 不可用时回退到 `releases.atom` 订阅源。
 
 **本地手动同步**：
 

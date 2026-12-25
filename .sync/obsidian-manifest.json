@@ -1,80 +1,93 @@
 {
-  "计算机网络/Huawei-Datacom/Experiment/Ensp_Pro设备web页面&SSH登录手册.md": {
-    "target": "ensp-pro设备web页面-ssh登录手册.md",
-    "hash": "96b94196794d215f4dfd26300ee7d2fd59f94144d30501986a0a9ed4e025cd56",
-    "title": "eNSP Pro 设备 Web 页面与 SSH 登录手册",
-    "category": "华为 Datacom 实验"
-  },
-  "计算机网络/Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1-Topology.md": {
-    "target": "hcie-r-s-lab1-topology.md",
-    "hash": "1024f8c2c0a199fdbd9c11eb63c9182c467696817037a5523e36768012a4b326",
-    "title": "HCIE R&S Lab1 拓扑图集",
-    "category": "HCIE R&S"
-  },
-  "计算机网络/Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1.md": {
-    "target": "hcie-r-s-lab1.md",
-    "hash": "a63b188779520fcdb6de5c096ba209aa3f2887bf0253d8431a9cb0bfac369f1a",
-    "title": "HCIE R&S Lab1 综合实验",
-    "category": "HCIE R&S"
-  },
-  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2020.md": {
-    "target": "huawei-ict-china-2020.md",
-    "hash": "47411bd91d9ac7dbe92ebc18f4e766d5060e6761fbb0c04c74ed483af8beb7b6",
-    "title": "Huawei ICT 大赛 2020 中国区实验记录",
-    "category": "Huawei ICT 大赛"
-  },
-  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2021.md": {
-    "target": "huawei-ict-china-2021.md",
-    "hash": "d3f3da8cf02e9fe52eea3307698a27f1e73f575af2b9b9e12b8ea9f1762471ca",
-    "title": "Huawei ICT 大赛 2021 中国区实验记录",
-    "category": "Huawei ICT 大赛"
-  },
-  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2022.md": {
-    "target": "huawei-ict-china-2022.md",
-    "hash": "0296131c3796606fd6064339c277175f4dccf9c1f7004a40159bf6355ef36450",
-    "title": "Huawei ICT 大赛 2022 中国区实验记录",
-    "category": "Huawei ICT 大赛"
-  },
-  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2023.md": {
-    "target": "huawei-ict-china-2023.md",
-    "hash": "f7ef4c489652ebe58b678c7ff15d9800ae502585605d7891d994a70b371e84a7",
-    "title": "Huawei ICT 大赛 2023 中国区实验记录",
-    "category": "Huawei ICT 大赛"
-  },
-  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2024.md": {
-    "target": "huawei-ict-china-2024.md",
-    "hash": "1decec9f02b5b745db9545939dd88dad935811880cc04ceaebec50c072a5d165",
-    "title": "Huawei ICT 大赛 2024 中国区实验记录",
-    "category": "Huawei ICT 大赛"
-  },
-  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2025.md": {
-    "target": "huawei-ict-china-2025.md",
-    "hash": "922206affde6e68f7db1372ee53e3c226441f702e36854c173729fa2175ae1b3",
-    "title": "Huawei ICT 大赛 2025 中国区实验记录",
-    "category": "Huawei ICT 大赛"
-  },
-  "计算机网络/Huawei-Datacom/Experiment/iStack.md": {
-    "target": "istack.md",
-    "hash": "b59987fa8e11ff80557282a11b33129650311b4ff3736209f57ce3eb74e7a5ea",
-    "title": "iStack 堆叠实验",
-    "category": "华为 Datacom 实验"
-  },
   "计算机网络/Huawei-Datacom/Experiment/基于LDP的VPLS.md": {
     "target": "基于ldp的vpls.md",
-    "hash": "4b2fa6c411be0c6677a95110e9a1ca4bb45fba9a95cad8976271984e05acd707",
+    "hash": "263a5d779fb0ade478e09a60017fdc9704c5f64bdeeaa4f1f4ea4b0d36cfae39",
     "title": "基于 LDP 的 VPLS 实验",
-    "category": "华为 Datacom 实验"
+    "category": "华为 Datacom 实验",
+    "pubDate": "2026-05-20"
   },
   "计算机网络/Huawei-Datacom/Experiment/未命名.md": {
     "target": "未命名.md",
-    "hash": "b0bde9c29f7b92773167f8d34c7e3fb864b6a0785d794f1cccd39d4e19665bbf",
+    "hash": "ff6c59bde59044821ab5a110147955dc44a69fcb5b00110718ebacbd730466b8",
     "title": "总部网络部署（Stack）",
-    "category": "华为 Datacom 实验"
+    "category": "华为 Datacom 实验",
+    "pubDate": "2026-05-26"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/Ensp_Pro设备web页面&SSH登录手册.md": {
+    "target": "ensp-pro设备web页面-ssh登录手册.md",
+    "hash": "474015a890be30d0c5bdbf1a5cb7e5e8bd1277e3e1c816e3f4ed7aacf080882c",
+    "title": "eNSP Pro 设备 Web 页面与 SSH 登录手册",
+    "category": "华为 Datacom 实验",
+    "pubDate": "2026-10-06"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1-Topology.md": {
+    "target": "hcie-r-s-lab1-topology.md",
+    "hash": "5f5ee63ca8f21d59ab1ca28703ef4e379c2cb49246bc5d56500143e72177ebaf",
+    "title": "HCIE R&S Lab1 拓扑图集",
+    "category": "HCIE R&S",
+    "pubDate": "2026-05-13"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/HCIE R&S-Lab/HCIE-R&S-Lab1.md": {
+    "target": "hcie-r-s-lab1.md",
+    "hash": "410ee45d3890ba5dbfbd95101c6a36084129b7606e18510c0015a8cf4f1c9518",
+    "title": "HCIE R&S Lab1 综合实验",
+    "category": "HCIE R&S",
+    "pubDate": "2026-05-15"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2020.md": {
+    "target": "huawei-ict-china-2020.md",
+    "hash": "1b0edd505bbbafb6480e0e13955bd2018112b541a52e4ab3531857ff9efb8312",
+    "title": "Huawei ICT 大赛 2020 中国区实验记录",
+    "category": "Huawei ICT 大赛",
+    "pubDate": "2026-11-27"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2021.md": {
+    "target": "huawei-ict-china-2021.md",
+    "hash": "b9f694186ce573cf27687bd99ee3ec6a291ab3a2d7cb2011c8ec48c2b394a100",
+    "title": "Huawei ICT 大赛 2021 中国区实验记录",
+    "category": "Huawei ICT 大赛",
+    "pubDate": "2026-04-06"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2022.md": {
+    "target": "huawei-ict-china-2022.md",
+    "hash": "6fe882dfee39b8d9812eb792e784da02f0ade50cb7239b1f148e51a53a21bc9f",
+    "title": "Huawei ICT 大赛 2022 中国区实验记录",
+    "category": "Huawei ICT 大赛",
+    "pubDate": "2026-05-06"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2023.md": {
+    "target": "huawei-ict-china-2023.md",
+    "hash": "75196eca89c2f0434f030915c6734ac60a90be218f56d20ba314740b281624bd",
+    "title": "Huawei ICT 大赛 2023 中国区实验记录",
+    "category": "Huawei ICT 大赛",
+    "pubDate": "2026-05-15"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2024.md": {
+    "target": "huawei-ict-china-2024.md",
+    "hash": "71ef1b9276e596c3dcaccee0146d0d824a9c429117312d835f58b09b358f1069",
+    "title": "Huawei ICT 大赛 2024 中国区实验记录",
+    "category": "Huawei ICT 大赛",
+    "pubDate": "2026-03-31"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/Huawei-ICT大赛/Huawei-ICT-China-2025.md": {
+    "target": "huawei-ict-china-2025.md",
+    "hash": "abe74472bde1e52eeb75b3d0cc104a5de08fa5fbae23845cd33c81187b0d5dfc",
+    "title": "Huawei ICT 大赛 2025 中国区实验记录",
+    "category": "Huawei ICT 大赛",
+    "pubDate": "2026-04-06"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/iStack.md": {
+    "target": "istack.md",
+    "hash": "a35c068fb0dee6dc7086043b095da451dcb868cb2560c01ad0c69178812c6714",
+    "title": "iStack 堆叠实验",
+    "category": "华为 Datacom 实验",
+    "pubDate": "2026-05-26"
   },
   "计算机网络/Huawei-Datacom/OSPF路由协议.md": {
     "target": "ospf路由协议.md",
-    "hash": "bcbb2fb728ce7f2b944065779b26109f28ee0dc07ca1c0c7f09aa27e5ba1a907",
+    "hash": "3c308b021522e558b226cde55b5a3e6fdc661a10b3c0d63b80ce5c25e2427876",
     "title": "OSPF 路由协议：报文类型与头部字段",
-    "category": "华为 Datacom"
+    "category": "华为 Datacom",
+    "pubDate": "2026-04-08"
   }
 }

@@ -1,7 +1,7 @@
 ---
 title: Huawei ICT 大赛 2021 中国区实验记录
 description: Huawei ICT 大赛 2021 中国区实验记录：网络技术笔记，来自 Huawei-Datacom/Experiment/Huawei-ICT大赛。
-pubDate: 2026-12-25
+pubDate: 2026-04-06
 category: Huawei ICT 大赛
 tags: [实验笔记, 华为, Huawei ICT 大赛, OSPF, VLAN, MSTP, SSH, Eth-Trunk]
 type: note

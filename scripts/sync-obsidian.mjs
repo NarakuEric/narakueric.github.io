@@ -242,7 +242,7 @@ function convertObsidianSyntax(body, noteDir) {
   return { body: out, copiedImages };
 }
 
-function buildPost(rel, raw, stat, usedSlugs) {
+function buildPost(rel, raw, stat, usedSlugs, existingPubDate) {
   const { fm, body: rawBody } = splitFrontmatter(raw);
   const noteDir = path.dirname(path.join(VAULT, rel));
 
@@ -275,7 +275,11 @@ function buildPost(rel, raw, stat, usedSlugs) {
   const noteKind = deriveNoteKind(rel, fm);
   const category = fm.category || deriveCategory(rel);
   const tags = Array.isArray(fm.tags) ? fm.tags : deriveTags(rel, body, noteKind);
-  const pubDate = fm.pubDate || stat.mtime.toISOString().slice(0, 10);
+  // 发布日期优先级：frontmatter > 文件名日期前缀 > 同步清单已记录日期 > 文件 mtime
+  // Actions 全新检出会把 mtime 重置为当天，因此必须复用清单中的历史日期
+  const filenameDate = path.basename(rel, '.md').match(/^(\d{4}-\d{2}-\d{2})/)?.[1];
+  const pubDate =
+    fm.pubDate || filenameDate || existingPubDate || stat.mtime.toISOString().slice(0, 10);
   const sourceUrl = `https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/${slug}.md`;
   const series = (path.dirname(rel) || '根目录').replace(/^计算机网络\/?/, '') || '根目录';
   const description = fm.description || makeDescription(title, series, body);
@@ -297,7 +301,7 @@ function buildPost(rel, raw, stat, usedSlugs) {
     '',
   ].join('\n');
 
-  return { slug, content: frontmatter, hash: sha256(raw), category, title };
+  return { slug, content: frontmatter, hash: sha256(raw), category, title, pubDate };
 }
 
 function main() {
@@ -324,18 +328,24 @@ function main() {
     const raw = fs.readFileSync(full, 'utf8');
     if (!raw.trim()) { skipped.push(rel); continue; }
     const stat = fs.statSync(full);
-    const post = buildPost(rel, raw, stat, usedSlugs);
+    const post = buildPost(rel, raw, stat, usedSlugs, manifest[rel]?.pubDate);
     if (!post) { skipped.push(rel); continue; }
 
     const target = path.join(POSTS_DIR, `${post.slug}.md`);
     const old = manifest[rel];
-    const hash = sha256(raw + stat.mtime.toISOString().slice(0, 10));
+    const hash = sha256(raw);
     if (old && old.hash === hash && old.target === `${post.slug}.md` && fs.existsSync(target)) {
       nextManifest[rel] = old;
       continue;
     }
     fs.writeFileSync(target, post.content, 'utf8');
-    nextManifest[rel] = { target: `${post.slug}.md`, hash, title: post.title, category: post.category };
+    nextManifest[rel] = {
+      target: `${post.slug}.md`,
+      hash,
+      title: post.title,
+      category: post.category,
+      pubDate: post.pubDate,
+    };
     changed.push(`${post.title} -> ${post.slug}.md`);
   }
 

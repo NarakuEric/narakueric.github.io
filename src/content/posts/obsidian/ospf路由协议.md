@@ -1,7 +1,7 @@
 ---
 title: OSPF 路由协议：报文类型与头部字段
 description: OSPF定义了5种报文格式，不同类型的OSPF报文都拥有相同的头部格式； OSPF采用IP封装，协议号为89，在报文的IP头部中。
-pubDate: 2026-12-25
+pubDate: 2026-04-08
 category: 华为 Datacom
 tags: [实验笔记, 华为, OSPF, IPv6]
 type: note
