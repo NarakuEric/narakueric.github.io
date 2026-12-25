@@ -31,10 +31,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout blog
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Checkout private Obsidian vault
-        uses: actions/checkout@v4
+        id: vault
+        continue-on-error: true
+        uses: actions/checkout@v5
         with:
           repository: NarakuEric/obsidian-notes
           ref: main
@@ -51,6 +53,7 @@ jobs:
         run: npm ci
 
       - name: Sync Obsidian notes
+        if: steps.vault.outcome == 'success'
         env:
           OBSIDIAN_VAULT: vault
           OBSIDIAN_IMAGES: vault/Image
