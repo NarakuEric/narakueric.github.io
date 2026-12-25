@@ -121,7 +121,7 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
 
 ### 云端自动同步（已启用）
 
-流程：`Obsidian 写笔记 → Obsidian Git 插件推送到私有仓库 NarakuEric/obsidian-notes → 博客 Actions 每 20 分钟拉取并转换 → 自动部署`。
+流程：`Obsidian 写笔记 → Obsidian Git 插件推送到私有仓库 NarakuEric/obsidian-notes → 私有仓库工作流立即通知博客 → 博客 Actions 拉取并转换 → 自动部署`；每 20 分钟的定时任务作为兜底（GitHub 定时调度偶有延迟或丢弃）。
 
 一次性配置：
 
@@ -132,6 +132,7 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
    - 开启 `Automatic commit-and-sync`（建议每 10 分钟）与 `Auto pull on startup`
 3. 生成可读取该私有仓库的 PAT（fine-grained token，仅授予 `obsidian-notes` 的 `Contents: Read-only`），在博客仓库 **Settings → Secrets and variables → Actions** 添加密钥 `OBSIDIAN_VAULT_TOKEN`。
 4. 在博客仓库 Actions 页面可手动运行 `Deploy Blog to GitHub Pages` 验证；之后每 20 分钟自动检查一次，有变更才提交并部署。
+5. **即时通知（推荐）**：在私有笔记仓库 `NarakuEric/obsidian-notes` 的 **Settings → Secrets and variables → Actions** 添加 `BLOG_DISPATCH_TOKEN`（fine-grained PAT，仅授予 `NarakuEric/narakueric.github.io` 的 `Actions: Read and write`）。仓库内 `.github/workflows/notify-blog.yml` 会在每次笔记推送后立刻触发博客的 `repository_dispatch`，几秒内开始同步，不再依赖 cron。
 
 > vault 根目录 `O:\Obsidian` 已包含 `Image/`（拓扑图）与 `计算机网络/`、`Inbox/` 等笔记目录；`.gitignore` 排除了任意层级的 `任务手册/` PDF（约 147MB）与 Obsidian 工作区临时文件。Obsidian 笔记新增/修改后，插件会自动推送，无需手动运行脚本。
 
