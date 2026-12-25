@@ -957,6 +957,13 @@ blockquote {
 }
 
 /* ---------- TOC ---------- */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
 .toc {
   position: sticky;
   top: calc(var(--header-h) + 40px);

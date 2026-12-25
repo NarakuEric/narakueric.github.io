@@ -144,28 +144,33 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
   </div>
 
   <script>
-    // 目录高亮：随滚动位置更新当前章节
+    // 目录高亮：以「最后一个已滚过顶部的标题」作为当前章节
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
-    const targets = links
-      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (targets.length > 0) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            links.forEach((link) => {
-              link.classList.toggle(
-                'active',
-                decodeURIComponent(link.hash.slice(1)) === entry.target.id
-              );
-            });
-          }
-        },
-        { rootMargin: '-80px 0px -65% 0px', threshold: 0 }
+    const items = links
+      .map((link) => ({
+        link,
+        target: document.getElementById(decodeURIComponent(link.hash.slice(1))),
+      }))
+      .filter((item): item is { link: HTMLAnchorElement; target: HTMLElement } =>
+        Boolean(item.target)
       );
-      targets.forEach((target) => observer.observe(target));
+
+    const updateActive = () => {
+      const threshold = 140;
+      let activeId = items[0]?.target.id ?? '';
+      for (const item of items) {
+        if (item.target.getBoundingClientRect().top <= threshold) activeId = item.target.id;
+        else break;
+      }
+      for (const item of items) {
+        item.link.classList.toggle('active', item.target.id === activeId);
+      }
+    };
+
+    if (items.length > 0) {
+      updateActive();
+      window.addEventListener('scroll', updateActive, { passive: true });
+      window.addEventListener('resize', updateActive, { passive: true });
     }
 
     // 为代码块添加复制按钮
