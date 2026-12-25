@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "sync:notes": "node scripts/sync-obsidian.mjs",
-    "sync:releases": "node scripts/sync-releases.mjs"
+    "sync:releases": "node scripts/sync-releases.mjs",
+    "sync:manual": "node scripts/sync-manual.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

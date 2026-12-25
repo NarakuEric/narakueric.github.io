@@ -34,4 +34,15 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+/** 项目使用手册：仅同步 EVE-NG-Lab-Exam 仓库中的最新版使用手册 */
+const manual = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/manual' }),
+  schema: z.object({
+    title: z.string(),
+    version: z.string().optional(),
+    updatedDate: z.coerce.date().optional(),
+    source: z.string().optional(),
+  }),
+});
+
+export const collections = { posts, manual };

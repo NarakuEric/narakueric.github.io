@@ -8,6 +8,7 @@ export const siteConfig = {
     { label: '文章', href: '/', match: 'posts' },
     { label: '实验笔记', href: '/notes/experiment/', match: 'experiment' },
     { label: '理论笔记', href: '/notes/theory/', match: 'theory' },
+    { label: '使用手册', href: '/manual/', match: 'manual' },
     { label: '更新日志', href: '/changelog/', match: 'changelog' },
     { label: '分类', href: '/categories/', match: 'categories' },
     { label: '标签', href: '/tags/', match: 'tags' },

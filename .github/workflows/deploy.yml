@@ -64,12 +64,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sync-releases.mjs
 
+      - name: Sync EVE-NG manual
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-manual.mjs
+
       - name: Commit synced content
         run: |
           rm -rf vault
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/posts public/notes/images .sync
+          git add src/content/posts src/content/manual public/notes/images public/manual/images .sync
           git diff --cached --quiet || git commit -m "chore(sync): 自动同步 Obsidian 笔记与项目更新日志"
           git push
 

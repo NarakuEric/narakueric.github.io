@@ -13,6 +13,7 @@
 | 文章 | `/` | 手写 `.md` 文章（不含更新日志） | Git 提交即发布 |
 | 实验笔记 | `/notes/experiment/` | Obsidian 笔记库 `O:/Obsidian` | 云端自动同步（也可本地手动同步） |
 | 理论笔记 | `/notes/theory/` | Obsidian 中标记 `noteKind: theory` 的笔记 | 同上，自动进入该栏目 |
+| 使用手册 | `/manual/` | `NarakuEric/EVE-NG-Lab-Exam` 仓库最新版使用手册 | GitHub Actions 每 20 分钟随部署同步 |
 | 更新日志 | `/changelog/` | `NarakuEric/EVE-NG-Lab-Exam` 的 GitHub Releases | GitHub Actions 每 20 分钟随部署同步 |
 
 针对网络工程实验笔记的特点做了专门适配：
@@ -148,6 +149,12 @@ node scripts/sync-releases.mjs --from .sync/releases.json   # 从本地 JSON 导
 ```
 
 版本标题按语义化版本倒序展示，附件下载链接与原始 Release 链接一并保留。
+
+### 同步项目使用手册
+
+`npm run sync:manual` 自动查找 `NarakuEric/EVE-NG-Lab-Exam` 仓库中版本号最高的 `EVE-NG-Lab-Exam-使用手册-vX.Y.Z.md`，下载正文与 `docs/images/` 配图，生成独立页面 `/manual/`；同样已接入 `deploy.yml`，项目发版后博客手册自动更新。
+
+本地预览可用：`node scripts/sync-manual.mjs --from "W:/WorkBuddy/EVE-NG Lab Exam/EVE-NG-Lab-Exam-使用手册-v4.0.1.md"`。
 
 ---
 
