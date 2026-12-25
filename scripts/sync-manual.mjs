@@ -26,7 +26,7 @@ const NL = String.fromCharCode(10);
 
 function fetchText(url, headers = {}) {
   if (process.env.HTTPS_PROXY || process.env.https_proxy) {
-    const args = ['-fsSL', '--max-time', '40'];
+    const args = ['-fsSL', '--max-time', '90'];
     for (const [k, v] of Object.entries(headers)) args.push('-H', `${k}: ${v}`);
     args.push(url);
     return execFileSync('curl', args, { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
@@ -39,7 +39,7 @@ function fetchText(url, headers = {}) {
 
 function fetchBinary(url, dest, headers = {}) {
   if (process.env.HTTPS_PROXY || process.env.https_proxy) {
-    const args = ['-fsSL', '--max-time', '40', '-o', dest];
+    const args = ['-fsSL', '--max-time', '90', '-o', dest];
     for (const [k, v] of Object.entries(headers)) args.push('-H', `${k}: ${v}`);
     args.push(url);
     execFileSync('curl', args, { stdio: 'inherit' });
@@ -133,7 +133,7 @@ async function main() {
   const source = `https://github.com/${REPO}/blob/main/${encodeURIComponent(filename)}`;
   const content = [
     '---',
-    'title: "EVE-NG Lab Exam 使用手册"',
+    'title: "EVE-NG Lab Exam使用手册"',
     `version: ${yamlValue(version ? `v${version}` : '')}`,
     `updatedDate: ${new Date().toISOString().slice(0, 10)}`,
     `source: ${yamlValue(source)}`,

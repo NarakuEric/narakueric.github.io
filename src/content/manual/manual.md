@@ -1,5 +1,5 @@
 ---
-title: "EVE-NG Lab Exam 使用手册"
+title: "EVE-NG Lab Exam使用手册"
 version: v4.0.1
 updatedDate: 2026-12-25
 source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.0.1.md"
