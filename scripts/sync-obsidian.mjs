@@ -353,6 +353,7 @@ function main() {
   console.log(`扫描 ${files.length} 个 .md 文件，跳过 ${skipped.length} 个空文件`);
   console.log(`同步 ${Object.keys(nextManifest).length} 篇笔记，本次变更 ${changed.length} 项`);
   changed.forEach((line) => console.log('  -', line));
+  console.log(`changed=${changed.length > 0 ? 'true' : 'false'}`);
 
   if (process.argv.includes('--push') && changed.length > 0) {
     execFileSync('git', ['add', 'src/content/posts/obsidian', 'public/notes/images', '.sync'], { stdio: 'inherit' });

@@ -52,7 +52,7 @@ jobs:
         run: |
           output=$(node scripts/sync-obsidian.mjs)
           echo "$output"
-          echo "$output" | grep '^changed=' >> "$GITHUB_OUTPUT"
+          echo "$output" | grep '^changed=' >> "$GITHUB_OUTPUT" || echo 'changed=false' >> "$GITHUB_OUTPUT"
 
       - name: Commit changes
         if: steps.sync.outputs.changed == 'true'
