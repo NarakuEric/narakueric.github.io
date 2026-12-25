@@ -383,6 +383,7 @@ blockquote {
 
 /* ---------- Featured post ---------- */
 .featured {
+  display: block;
   margin-top: 64px;
   padding: 36px 40px;
   background: var(--bg-elevated);
@@ -846,6 +847,7 @@ blockquote {
 }
 
 .adjacent-card {
+  display: block;
   padding: 20px 22px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1050,6 +1052,10 @@ blockquote {
 .search-result:hover {
   border-color: var(--accent);
   transform: translateY(-1px);
+}
+
+.search-result > a {
+  display: block;
 }
 
 .search-result-title {
