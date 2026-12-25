@@ -1,5 +1,5 @@
 export const siteConfig = {
-  title: '留白',
+  title: 'Naraku',
   author: 'NarakuEric',
   tagline: '慢下来，写点值得留下的东西。',
   description:

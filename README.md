@@ -1,4 +1,4 @@
-# 留白 · Markdown 个人博客
+# Naraku · Markdown 个人博客
 
 一个简约、克制、以阅读体验为核心的静态个人博客。所有内容都是 `src/content/posts/` 下的 `.md` 文件，**提交 Markdown 即自动发布**，无需后台或数据库。
 
