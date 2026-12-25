@@ -1,34 +1,501 @@
 ---
 title: OSPF路由协议
-description: OSPF定义了5种报文格式，不同类型的OSPF报文都拥有相同的头部格式； OSPF采用IP封装，协议号为89，在报文的IP头部中。
+description: 距离矢量协议让路由器周期性交换「目的网段—下一跳—距离」的路由结论，设备并不知道完整网络形状，只能依赖邻居提供的二手信息逐跳推断，因而收敛缓慢、环路防护复杂，规模也受跳数限制。
 pubDate: 2026-04-08
 category: 华为 Datacom
-tags: [理论笔记, 华为, OSPF, IPv6]
+tags: [理论笔记, 华为, OSPF, BGP, IS-IS, IPv6, 拓扑]
 type: note
 noteKind: theory
 series: Huawei-Datacom/Theory
 source: "https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/ospf路由协议.md"
 ---
 
-### OSPF报文类型
+### 1. 协议定位与工作模型
 
-- OSPF定义了5种报文格式，不同类型的OSPF报文都拥有相同的头部格式；
-- OSPF采用IP封装，协议号为89，在报文的IP头部中。
+#### 1.1 设计动因
 
-| 报文类型（Type） | 报文名称                        | 报文功能                              |
-| :--------: | :-------------------------- | :-------------------------------- |
-|     1      | Hello （Hello报文）             | 周期性发送，用于发现和维护邻居关系                 |
-|     2      | Database Description （DD报文） | 选举主从；描述本地LSDB的摘要信息，用于两台设备进行LSDB同步 |
-|     3      | Link State Request （LSR报文）  | 根据邻居的DD报文摘要信息，向邻居请求所需的LSA         |
-|     4      | Link State Update （LSU报文）   | 发送邻居所需要的LSA                       |
-|     5      | Link State Ack （LSAck报文）    | 对接收到的LSA进行确认                      |
-![Pasted image 20260408164921](/notes/images/Pasted%20image%2020260408164921.png)
+距离矢量协议让路由器周期性交换「目的网段—下一跳—距离」的路由结论，设备并不知道完整网络形状，只能依赖邻居提供的二手信息逐跳推断，因而收敛缓慢、环路防护复杂，规模也受跳数限制。OSPF 采用链路状态思路扭转了这一模式：相邻设备先交换各自直连接口的客观状态（连着谁、开销多少、链路类型是什么），在同区域范围内形成一份内容一致的链路状态数据库；随后每台设备以自身为树根、以数据库为输入独立执行 Dijkstra 最短路径优先计算。由于区域内所有设备看到的是同一张拓扑图，且计算生成的树是单向无环的，路由环路在区域内从机制上被消除，链路事件也以触发方式扩散而非全表周期刷新。
 
-1. Version：OSPF版本信息，2为OSPFv2；3为OSPFv3（IPv6）；
-2. Type：OSPF报文类型；
-3. Packet Lenght：OSPF报文的总长度，包括报文头部在内，单位为字节；
-4. Router ID：发送该报文的路由器Router ID；
-5. Area ID：发送该报文的所属区域；
-6. Checksum：校验和，校验的范围是整个OSPF报文，包括OSPF报文头部；
-7. Auth Type：验证类型，0为不认证、1为明文验证、2为MD5认证；
-8. Authentication：验证字段，其数值根据验证类型决定，验证字段为0时该数值为空、为1时该数值为密码信息、为2时该数值为Key ID、MD5验证数据长度和序列号信息。
+#### 1.2 协议封装与版本
+
+OSPF 报文直接置于 IP 报文的数据部分，IP 头部协议号为 89，不依赖 TCP 或 UDP，因此协议自身必须设计确认与重传机制来保证链路状态信息可靠同步。
+
+| 项目 | OSPFv2 | OSPFv3 |
+|---|---|---|
+| 承载网络 | IPv4 | IPv6 |
+| IP 头标识 | Protocol = 89 | Next Header = 89 |
+| 组播目的地址 | 224.0.0.5（所有 OSPF 路由器）、224.0.0.6（DR/BDR） | FF02::5、FF02::6 |
+| 兼容性 | 与 OSPFv3 不兼容 | 与 OSPFv2 不兼容 |
+
+不支持组播的链路（如 NBMA）需手工指定邻居并改用单播发送协议报文。
+
+#### 1.3 链路状态协议的工作闭环
+
+无论具体版本，OSPF 的运行都可拆解为四个首尾相接的阶段：通过 Hello 报文发现直连邻居并协商参数；交互链路状态通告直至 LSDB 同步一致；基于 LSDB 运行 SPF 得到最短路径树；把树上的网段信息转换为路由表项并择优装入全局路由表与转发表。理解这四个阶段，是后续理解状态机、LSA 分类与排障顺序的前提。
+
+#### 1.4 主要能力特征
+
+支持区域分层与路由汇总以控制规模；以 Cost 为度量并支持等价负载分担；提供末梢类区域裁剪外部信息；支持明文与加密认证；具备触发更新、部分路由计算、快速重路由、BFD 联动、平滑重启等收敛与可靠性增强；作为开放标准在多厂商环境中互通良好。
+
+---
+
+### 2. 标识体系、区域与设备角色
+
+#### 2.1 Router ID：域内身份
+
+Router ID 是 32 位无符号整数，在一个 OSPF 域内唯一标识一台设备，也是邻居表索引与 LSA 通告者字段的取值来源。缺省选取顺序为：手工配置优先；其次取 Loopback 接口中最大 IP；若无 Loopback，则取物理接口中最大 IP。
+
+该值一旦选定便参与邻居关系与数据库条目标识，运行期间修改需要重启 OSPF 进程，会造成邻接重建与短暂路由波动。工程惯例是预先规划一段私有地址（如 `192.168.1.0/24`）专用于 Router ID，在 Loopback0 上配置 32 位地址并手工指定，该地址本身可不发布进 OSPF。同一域内 Router ID 冲突会引起邻居反复震荡与 LSA 相互覆盖，是排障时的重点核对项。
+
+#### 2.2 区域与 Area ID
+
+区域是逻辑上把设备分组的手段，用 32 位非负整数标识，支持十进制与点分十进制两种写法：`Area 1` 等价于 `Area 0.0.0.1`，`Area 256` 等价于 `Area 0.0.1.0`。划分区域的价值在于把 LSA 泛洪限制在区域内、缩小单台设备的 LSDB 与路由表、把拓扑震荡的影响范围局部化，并在区域边界提供聚合点。
+
+**Area 0 被固定为骨干区域**。所有非骨干区域必须直接与 Area 0 相连，区域间路由必须经由骨干中转，任意两个非骨干区域之间不得直接传递区域间路由，由此形成星型逻辑拓扑。这条约束是区域间防环的根基，因为 3 类 LSA 传递的是距离型摘要而非完整拓扑。
+
+#### 2.3 四类路由器角色
+
+| 角色 | 判定依据 | 维护的数据库 | 在分层中的作用 |
+|---|---|---|---|
+| 内部路由器 IR | 所有接口属于同一区域 | 该区域 LSDB | 负责区域内转发 |
+| 骨干路由器 BR | 至少一个接口属于 Area 0 | 所属区域 LSDB | 构成骨干转发路径 |
+| 区域边界路由器 ABR | 连接多个区域且至少一接口在 Area 0 | 每个相连区域各一份 LSDB | 区域间路由的生成与汇总点 |
+| 自治系统边界路由器 ASBR | 引入了外部路由 | 所属区域 LSDB | 把外部可达性注入 OSPF 域 |
+
+角色由接口归属与配置行为决定，可以叠加：一台 ABR 若同时引入外部路由，也具备 ASBR 身份。特别注意 ABR 的判定要求「至少有一个接口属于骨干区域」，非骨干区域之间的转折设备并不构成合法 ABR。
+
+#### 2.4 Cost 度量与路径开销
+
+每个激活 OSPF 的接口维护一个 Cost，缺省按 `100 Mbit/s ÷ 接口带宽` 取整、最小为 1；100 Mbit/s 为可配置的参考带宽。路径开销等于从源到目的沿途所有出接口 Cost 的累加。缺省算法下，FE 与 GE 及更高带宽接口的 Cost 均为 1，无法体现链路差异；因此工程上推荐依据实际带宽与层次关系手工设定接口 Cost，而不是全局抬高参考带宽（后者会连带改变全网既有路径计算结果）。
+
+在层次化流量规划中，常使汇聚层直连链路的 Cost 大于接入环所有链路 Cost 之和，避免跨环流量误入接入环。
+
+#### 2.5 三张核心表与协议优先级
+
+| 表项 | 查看命令 | 用途 |
+|---|---|---|
+| 邻居表 | `display ospf peer` | 查看邻居 Router ID、接口地址、状态、DR/BDR、定时器、GR 状态 |
+| LSDB | `display ospf lsdb` | 查看区域内各类 LSA 的类型、链路状态 ID、通告者、序列号、老化时间、度量 |
+| OSPF 路由表 | `display ospf routing` | 查看 Destination、Cost、Type、NextHop、AdvRouter、Area |
+
+OSPF 路由表与设备全局路由表是两张不同的表；只有经过协议优先级与开销比较胜出的路由才会进入全局路由表与 FIB。华为 VRP 缺省优先级为：直连 0、静态 60、OSPF 内部路由 10、OSPF 外部路由 150，数值越小越优。
+
+---
+
+### 3. 报文家族与字段语义
+
+OSPF 共定义五种报文，共用 24 字节通用头部，直接由 IP 承载。
+
+#### 3.1 通用报文头
+
+| 字段 | 长度 | 含义 |
+|---|---|---|
+| Version | 1 B | 协议版本，v2 为 2 |
+| Type | 1 B | 1 Hello、2 DD、3 LSR、4 LSU、5 LSAck |
+| Packet Length | 2 B | 含头部的总长度（字节） |
+| Router ID | 4 B | 始发设备的 Router ID |
+| Area ID | 4 B | 报文所属区域 |
+| Checksum | 2 B | 含头部在内的整包校验 |
+| Auth Type | 2 B | 0 不认证、1 简单明文、2 MD5 加密 |
+| Authentication | 8 B | 认证数据，格式随 Auth Type 变化 |
+
+#### 3.2 五种报文的分工
+
+| Type | 名称 | 功能 |
+|---|---|---|
+| 1 | Hello | 发现邻居、协商参数、周期性维持邻居存活 |
+| 2 | Database Description (DD) | 交互 LSDB 摘要，协商主从并驱动数据库同步 |
+| 3 | Link State Request (LSR) | 向邻居索取本地缺失或较旧的 LSA |
+| 4 | Link State Update (LSU) | 携带完整 LSA 集合，是链路状态信息的实际载体 |
+| 5 | Link State Ack (LSAck) | 显式确认收到的 LSA |
+
+Hello 报文的关键字段包括网络掩码、HelloInterval（Broadcast/P2P 缺省 10s，NBMA/P2MP 缺省 30s）、RouterDeadInterval（通常为 Hello 的 4 倍，缺省 40s / 120s）、Options（E 外部路由能力、MC 组播转发能力、N/P NSSA 能力）、Router Priority（DR 优先级，默认 1）、DR 与 BDR 的接口 IP 地址，以及 Neighbor 列表（以 Router ID 表示）。其中 Options 中的 E 与 N/P 位直接决定区域属性是否匹配，是特殊区域邻居能否建立的关键检查项。
+
+DD 报文通过三个标志位控制同步节奏：I 位表示首个 DD 报文（用于主从协商）；M 位表示后续还有摘要；MS 位宣告自己为 Master 或 Slave。序列号由 Master 维护并递增，Slave 以相同序列号回送空 DD 作为确认。
+
+---
+
+### 4. 邻居协商、邻接建立与数据库维护
+
+#### 4.1 建立邻居的前提条件
+
+两台直连设备要进入邻居关系，Hello 报文中的以下要素必须一致或兼容：Area ID、HelloInterval 与 RouterDeadInterval、认证类型与口令、Broadcast/NBMA 网络中的接口掩码、Options 中的 E 与 N/P 位、接口网络类型；同时 Router ID 不得冲突，链路本身需通且未过滤协议号 89 的报文。
+
+#### 4.2 七个邻居状态与迁移逻辑
+
+| 状态 | 触发条件与含义 |
+|---|---|
+| Down | 初始状态，尚未收到任何邻居 Hello |
+| Init | 已收到邻居 Hello，但自身 Router ID 未出现在对方邻居列表中，说明通信尚为单向 |
+| 2-way | 对方 Hello 的 Neighbor 列表中出现自身 Router ID，双向邻居成立；MA 网中 DRother 长期停留于此 |
+| ExStart | 互发空 DD（I=M=MS=1、随机序列号），协商 Master/Slave |
+| Exchange | 交换带 LSDB 摘要的 DD，Master 以序列号驱动、Slave 逐包确认 |
+| Loading | 发送 LSR 请求缺失 LSA，接收 LSU 并以 LSAck 确认 |
+| Full | LSDB 同步完成，邻接关系建立 |
+
+从协商细节看，ExStart 阶段双方都宣称自己是 Master，Router ID 较大者胜出；较小者产生 Negotiation-Done 事件转入 Exchange。随后 Master 用序列号 Y 发出摘要，Slave 用 Y 回送摘要，Master 以 Y+1 继续，Slave 以空 DD（序列号 Y+1）确认，摘要交互结束即进入 Loading。Routing 计算并不属于报文交互，而是在 Full 之后由每台设备各自独立完成。
+
+#### 4.3 LSA 泛洪与新旧判定
+
+同一条 LSA 由 `<LS Type, Link State ID, Advertising Router>` 三元组唯一标识。设备收到 LSA 后的处理原则是：本地不存在则收录并继续泛洪；本地存在但收到的实例更新则替换并泛洪；两者一致则忽略并终止泛洪；校验和错误则丢弃。
+
+新旧比较按固定优先级依次进行：序列号更大者更优（取值范围 `0x80000001`～`0x7FFFFFFF`，每次更新加 1，达到上限后重新从初始值始发）；序列号相同则校验和更大者更优；校验和相同则比较 LS Age，若两者相差超过 MaxAgeDiff（15 分钟）则 Age 更小者更优，否则视为相同并保留先收到的实例。LS Age 从 0 起随时长累加，到达 MaxAge（缺省 3600 秒）后该 LSA 不再参与路由计算并被清除。
+
+---
+
+### 5. 多路访问网络与 DR/BDR 机制
+
+#### 5.1 问题的由来
+
+在广播或 NBMA 多路访问网络中，若 n 台设备两两建立邻接，将产生 n(n−1)/2 个邻接关系，拓扑变更时同一份 LSA 会被重复泛洪多次，带宽与设备内存都被浪费。OSPF 的解决办法是在网段内选出一个指定路由器（DR）承担集中同步职责，并选举备份指定路由器（BDR）降低 DR 故障影响。DR 与本网段所有路由器建立邻接，BDR 同样与所有路由器建立邻接，DRother 之间只保持 2-way 邻居、不交换 LSA，邻接数量降至 2n−3。
+
+#### 5.2 选举规则与时序
+
+DR/BDR 选举**基于接口、非抢占**：先比较接口 DR 优先级（0～255，默认 1），相同则比较 Router ID，大者优先；**优先级设为 0 表示不参与选举，只能成为 DRother**。接口 UP 后进入 Waiting 状态并启动与 DeadTimer 等长的 WaitingTimer（缺省 40 秒，不可调）；若其间收到已包含 DR/BDR 字段的 Hello，则直接承认现网角色而不再选举。新加入设备即便优先级或 Router ID 更高，也不会抢占现有 DR；DR 失效后 BDR 接替，其余优先级大于 0 的设备竞争新 BDR。
+
+由此可推出两个常见工程结论：一是优先级调整不会立即生效，需重启相关进程；二是若把网段内所有接口优先级都设为 0，则没有 DR/BDR，邻接无法建立，OSPF 不能正常工作。
+
+#### 5.3 四种网络类型
+
+| 网络类型 | 典型链路层 | 是否选 DR | 邻接建立方式 |
+|---|---|---|---|
+| P2P | PPP、HDLC | 否 | 邻居直接建立 Full 邻接 |
+| Broadcast | 以太网 | 是 | DR/BDR 与所有路由器 Full；DRother 间 2-way |
+| NBMA | 帧中继 | 是 | 需手工指定邻居，单播发送 Hello |
+| P2MP | 无缺省类型，手工修改 | 否 | 邻居直接建立 Full 邻接 |
+
+网络类型由接口数据链路层封装自动决定，可用 `ospf network-type { p2p | p2mp | broadcast | nbma }` 修改。两台设备以以太网口直连、逻辑上为点对点链路时，缺省 Broadcast 类型会引入 DR 选举等待，改为 P2P 可加快邻接建立。
+
+---
+
+### 6. LSA 类型体系与信息分工
+
+#### 6.1 LSA 通用头部
+
+| 字段 | 长度 | 说明 |
+|---|---|---|
+| LS Age | 2 B | 产生后经过的秒数，MaxAge 缺省 3600s |
+| Options | 1 B | 可选能力位（E、MC、N/P 等） |
+| LS Type | 1 B | 类型编号 |
+| Link State ID | 4 B | 随 LSA 类型变化而含义不同 |
+| Advertising Router | 4 B | 始发设备的 Router ID |
+| LS Sequence Number | 4 B | 序列号 |
+| LS Checksum | 2 B | 除 LS Age 外的校验和 |
+| Length | 2 B | 含头部的总长度 |
+
+#### 6.2 常用类型总览
+
+| 类型 | 名称 | 产生者 | 泛洪范围 | Link State ID | 核心信息 |
+|---|---|---|---|---|---|
+| 1 | Router LSA | 每台路由器 | 区域内 | 始发者 Router ID | 直连链路、链路类型与开销；V/E/B 标志位 |
+| 2 | Network LSA | DR | 区域内 | DR 接口 IP 地址 | MA 网段掩码与所有邻接路由器 Router ID |
+| 3 | Network Summary LSA | ABR | 区域间 | 通告网段的网络地址 | 区域间路由与 ABR 到该网段的开销 |
+| 4 | ASBR Summary LSA | ABR | 除 ASBR 所在区域外 | ASBR 的 Router ID | 到达 ASBR 的路径与开销 |
+| 5 | AS External LSA | ASBR | 全 AS（Stub/NSSA 除外） | 外部网段地址 | 外部路由，含 E 位、Metric、FA、Tag |
+| 7 | NSSA LSA | NSSA 内 ASBR | 仅始发 NSSA | 外部网段地址 | NSSA 引入的外部路由，由 ABR 转换为 5 类 |
+| 6 | Group Membership LSA | MOSPF 设备 | 区域内 | 组播组地址 | 组播 OSPF 扩展，现网较少 |
+| 8 | External Attributes LSA | ASBR | AS 范围 | — | 承载外部路由属性 |
+| 9/10/11 | Opaque LSA | 扩展功能 | 链路本地/区域/AS | — | 通用扩展；Type9 用于 GR 的 Grace-LSA |
+
+#### 6.3 1 类与 2 类：还原区域内拓扑
+
+Router LSA 中的 V、E、B 位分别表明始发者是虚连接端点、ASBR、ABR。它通过多条 Link 描述接口，Link Type 主要有：
+
+- **P-2-P**：Link ID 为邻居 Router ID，Link Data 为本端接口 IP，并附带一条 StubNet Link 描述网段与掩码；
+- **TransNet**：Link ID 为 DR 接口 IP，Link Data 为本端接口 IP，只描述拓扑与开销、**不含掩码**，需要结合 2 类 LSA 才能还原完整网段；
+- **StubNet**：Link ID 为网段地址，Link Data 为掩码；
+- **Virtual Link**：描述虚连接链路。
+
+Network LSA 由 DR 产生，携带 `Network Mask` 与若干 `Attached Router`（所有与 DR 建立邻接的路由器 Router ID，含 DR 自身）。两者配合的含义是：1 类 LSA 给出「谁连到 DR、开销多少」，2 类 LSA 给出「这个 DR 代表的子网掩码和网段内全部成员」。
+
+#### 6.4 3 类与 4 类：区域间传递
+
+3 类 Network Summary LSA 由 ABR 产生，把区域内已算出的最优网段以路由形式注入其他区域，Metric 为 ABR 到该网段的开销。它不包含完整拓扑，因此区域间路由带有距离矢量特征，依靠星型区域结构防环。4 类 ASBR Summary LSA 同样由 ABR 产生，Link State ID 为 ASBR 的 Router ID，Metric 为 ABR 到 ASBR 的开销，用于帮助跨区域设备定位外部路由入口。
+
+#### 6.5 5 类与 7 类：外部路由与转发地址
+
+5 类 LSA 的关键字段包括 `Network Mask`、E 位（0 表示 Type1，1 表示 Type2）、`Metric`、`Forwarding Address` 和 `External Route Tag`（供路由策略匹配）。
+
+FA 字段是解决次优路径的关键设计：FA 为 `0.0.0.0` 时，流量被送往始发该 LSA 的 ASBR；FA 非 0 时，流量直接发往 FA 所指地址。典型场景是 R2、R3 与外部路由器 R1 同处一个以太网段，仅 R2 引入通往 R1 后端的静态路由；若 FA 为 0，R3 要先绕到 R2 再转给 R1，而把 FA 设为 R2 访问该外部网段的下一跳（R1 接口地址）后，R3 可直接把报文交给 R1。7 转 5 时，若 NSSA ASBR 为引入路由设置了 FA，该 FA 会继续随 5 类 LSA 传播，避免其他区域访问外部网络时绕行。
+
+7 类 LSA 只在本 NSSA 内泛洪，不能直接进入 Area 0；由 NSSA 的 ABR（缺省取 NSSA 内 Router ID 最大的 ABR）转换为 5 类后注入骨干，向全网通告。
+
+---
+
+### 7. 区域内最短路径计算
+
+区域内路由计算围绕 1 类与 2 类 LSA 展开，分为两个清晰阶段。
+
+**阶段一：构建最短路径树（SPT）**。路由器以自身为根，检查自己的 Router LSA，将非 StubNet 类型的 Link ID 放入候选列表，记录「父节点到根的开销 + 本 Link 的 Metric」作为候选总开销；每次从候选列表中选出总开销最小的节点移入 SPT，再检查该节点 LSA 中尚未入树的新邻居并加入候选列表，如此循环直至列表为空。广播网络中，DR 与所连路由器之间的 Cost 视为 0；树中只保留单向最短路径，这正是区域内无环的 algorithmic 保证。树节点以 Router ID 或 DR 标识。
+
+**阶段二：挂接路由叶子**。按照节点加入 SPT 的先后顺序，依次把各节点 Router LSA 中的 StubNet 与 Network LSA 中的网络前缀作为叶子挂到树上，累加得出各网段最优 Cost；已出现过的网段忽略。例如根到某 DR 的代价为 1，DR 到某路由器的代价为 0，该路由器 StubNet 的 Metric 为 48，则对应网段的最终 Cost 为 49。
+
+这一「先算拓扑、再挂网段」的两段式设计，使拓扑变化与网段增删可以不同代价处理：节点变化触发 I-SPF/全量 SPF，仅叶子变化则可通过部分路由计算快速更新。
+
+#### 7.1 候选列表演进示例
+
+以 R1 为根，假设其 Router LSA 中有两条非 StubNet 链路：到 DR（10.0.12.2）的 TransNet 开销 1，到 R3（10.0.3.3）的 P-2-P 开销 48。初始候选列表为 `{DR: 1, R3: 48}`，取最小者 DR 入树。检查 DR 的 Network LSA 得到所连路由器 R2（DR 到 R2 的代价为 0），于是把 R2 以总开销 `1 + 0 + 1 = 2` 加入候选列表；此时候选为 `{R3: 48, R2: 2}`，取 R2 入树。再检查 R2 的 Router LSA，发现通往另一 DR 的 TransNet 开销 1 与通往 R4 的 P-2-P 开销 48，分别以 `2 + 1 = 3`、`2 + 48 = 50` 入候选，继续取最小值入树，直至候选为空。
+
+树建成后进入挂叶子阶段：R1 的 StubNet 直接以本地开销入表；DR（10.0.12.2）的 Network LSA 给出网段 `10.0.12.0/24`，代价 `1 + 0 = 1`；R2 的 StubNet 给出 `10.0.24.0/24`，代价 `1 + 0 + 48 = 49`；后续节点已在树上的网段若重复出现则忽略。通过这一推演可以看出，广播网中「DR 到成员代价为 0」与「候选列表只记录非 StubNet 链路」是两个关键简化，既保证无环，又使计算复杂度可控。
+
+---
+
+### 8. 区域间与外部路由的推导
+
+#### 8.1 区域间路由与防环
+
+ABR 把本区域内已计算出的最优路由以 3 类 LSA 注入其他区域。接收方把「本设备到 ABR 的区域内 Cost + 3 类 LSA 的 Metric」作为该区域间路由的开销，下一跳指向 ABR。
+
+区域间路由的传递过程类似距离矢量，因此必须依靠拓扑约束防环：所有非骨干区域必须与 Area 0 直连，区域间路由须经 Area 0 中转，不得在两个非骨干区域间直接传播；ABR 至少有一个接口属于骨干区域。只要遵守这套星型规则，区域间就不存在环路。
+
+#### 8.2 外部路由的两种度量语义
+
+设备一旦执行 `import-route`（可引入 BGP、IS-IS、OSPF 其他进程、直连、静态、RIP 等），即成为 ASBR，并以 5 类 LSA 在整个 OSPF 域（特殊区域除外）宣告外部路由。
+
+- **Type1（E=0）**：总开销 = 到 ASBR（或 FA）的内部路径 Cost + ASBR 到外部目的的 Metric，能反映内部路径差异，可信度高；
+- **Type2（E=1，缺省）**：总开销只取 ASBR 到外部目的的 Metric，忽略内部路径开销。这一语义适合多出口场景，管理员可通过在不同 ASBR 上设置不同外部 Metric 来决定主备出口，而不受出口位置远近干扰。
+
+#### 8.3 同区域与跨区域的计算差异
+
+与 ASBR 同区域的设备，外部路由以叶子形式挂在 ASBR 上，依据区域内 SPF 结果即可确定下一跳（FA 非 0 时指向 FA）。与 ASBR 不同区域的设备，在自身 SPT 中找不到 ASBR 节点，需先通过 ABR 产生的 4 类 LSA 获知到达 ASBR 的路径与开销，再把外部路由的下一跳指向本区域 ABR。
+
+#### 8.4 路由优选与路由表类型
+
+同一目的网段存在多条来源时，优选顺序为：**区域内（Intra-Area） > 区域间（Inter-Area） > Type1 外部 > Type2 外部**；同类型比较 Cost，Cost 相同可形成等价路由。`display ospf routing` 中常见 Type 字段：`Stub`（区域内末端网段）、`Transit`（区域内传输网段）、`Inter-area`（3 类区域间）、`Type1`/`Type2`（外部）、`NSSA`（7 类引入）。
+
+---
+
+### 9. 区域类型与特殊区域设计
+
+#### 9.1 区域分类的动机
+
+即便划分了区域，位于边缘的末端区域仍可能因接收大量外部 LSA 而超出低端设备的存储与计算能力。如果某区域不承担穿越流量，它就没有必要知道外部网络的具体拓扑与逐条路径，只需知道「离开本区域该找谁」。特殊区域正是围绕这一判断设计的 LSA 裁剪机制。
+
+区域可按流量角色分为**传输区域**（承载穿越型流量，典型如 Area 0）与**末端区域**（只承载本区域发起或终结的流量）。
+
+#### 9.2 五类区域的 LSA 过滤矩阵
+
+| 区域类型 | 1/2 类 | 3 类明细 | 4/5 类 | 7 类 | 缺省路由 | 配置位置与命令 |
+|---|---|---|---|---|---|---|
+| 普通区域 | 允许 | 允许 | 允许 | 不适用 | 不自动产生 | 缺省 |
+| Stub | 允许 | 允许 | 禁止 | 不适用 | ABR 注入 3 类 | 区域内全部设备 `stub` |
+| Totally Stub | 允许 | 禁止 | 禁止 | 不适用 | ABR 注入 3 类 | ABR 上 `stub no-summary` |
+| NSSA | 允许 | 允许 | 禁止 | 可引入本区域外部 | ABR 注入 7 类 | 区域内全部设备 `nssa` |
+| Totally NSSA | 允许 | 禁止 | 禁止 | 可引入本区域外部 | ABR 注入 3 类 | ABR 上 `nssa no-summary` |
+
+**Stub 与 Totally Stub**：ABR 不向区域内传播 4/5 类外部 LSA，并注入一条 3 类缺省路由保证对外可达；Totally Stub 再阻挡 3 类明细，使外部与其他区域拓扑变化完全不会触发本区域重算。二者均不允许在本区域引入外部路由。
+
+**NSSA 与 Totally NSSA**：为解决「末端区域需要引入少量外部路由（如直连服务器网段）」而生。本区域 ASBR 用 7 类 LSA 引入外部路由，7 类不进入普通区域，需由 ABR 转为 5 类注入骨干；同时 ABR 阻挡来自其他区域的 4/5 类，并自动注入缺省路由（NSSA 为 7 类，Totally NSSA 因阻挡 3 类明细而注入 3 类缺省）。Totally NSSA 的 `no-summary` 参数同样只需在 ABR 上配置，非 ABR 设备无需追加。
+
+#### 9.3 必须遵守的约束
+
+1. Area 0 不能被设为 Stub 或 NSSA；
+2. 特殊区域内所有路由器必须一致配置，否则 Hello 的 Options 能力位不匹配导致邻居无法建立；
+3. Stub 区域内不能引入也不接收 AS 外部路由；
+4. 虚连接不能穿越 Stub 区域；
+5. 缺省路由优先级上，3 类缺省优于 5 类或 7 类缺省。
+
+#### 9.4 虚连接的作用与风险
+
+虚连接用于在共享同一个非骨干区域的两台 ABR 之间建立逻辑通道，使不连续的 Area 0 在逻辑上连通，或临时修复非骨干区域未直连骨干的规划失误。配置在双方共同的 transit area 视图下，例如 `vlink-peer 10.0.3.3`。
+
+它的问题在于：虚连接让 OSPF 得以穿过非骨干区域通信，绕开了星型防环规则，在特定拓扑下会产生路由环路，并增加排障复杂度。因此仅作为过渡补救手段，不应纳入常规网络设计。
+
+---
+
+### 10. 汇总、缺省路由与路由控制
+
+#### 10.1 路由汇总
+
+汇总把前缀相同的多条明细合并为一条通告，既压缩 LSDB 与路由表，又屏蔽明细路由震荡。
+
+| 汇总类型 | 配置视图与命令 | 作用对象 |
+|---|---|---|
+| ABR 汇总 | 区域视图 `abr-summary <ip> <mask>` | 区域间路由，减少注入其他区域的 3 类 LSA |
+| ASBR 汇总 | 进程视图 `asbr-summary <ip> <mask>` | 引入的外部路由，减少 5 类/7 类 LSA |
+
+NSSA 区域的 ASBR 可以对引入 NSSA 的外部路由汇总；NSSA ABR 执行 7 转 5 时也可对转换后的 5 类 LSA 汇总。汇总设备上会形成指向空接口的防环路由，避免落入汇总范围却无明细匹配的流量形成环路。
+
+#### 10.2 缺省路由的产生方式
+
+普通区域缺省不会自动产生缺省路由。ASBR 上执行 `default-route-advertise` 可发布 5 类缺省，缺省要求本机路由表中已存在激活的非本 OSPF 缺省路由；加 `always` 参数则无条件发布。ABR 还可按需发布 3 类缺省。Stub/Totally Stub 与 NSSA/Totally NSSA 的缺省路由由 ABR 按区域类型自动注入，无需额外命令。
+
+#### 10.3 路由控制手段
+
+1. **度量调整**：通过 `ospf cost` 改接口开销，是引导路径选择的常规手段；
+2. **等价负载分担**：相同目的、类型与 Cost 的多条路径形成 ECMP，可用 `maximum load-balancing` 调整上限；
+3. **外部路由引入**：`import-route` 配合 `cost`、`type`、`tag` 与 `route-policy` 控制引入范围与属性；
+4. **LSA 过滤**：`filter-policy` 过滤路由；ABR 上 `filter` 可按 `summary | ase | nssa` 配合 ACL 过滤 3/5/7 类 LSA。典型用法是 ABR 不向某区域注入 3 类明细而仅发布缺省，从而大幅精简末端区域数据库；
+5. **数据库超限保护**：设置非缺省外部 LSA 上限，达到上限后进入 Overflow 状态并启动定时器，防止外部路由过多压垮设备；全网宜配置相同上限值。
+
+---
+
+### 11. 认证、静默接口与多进程
+
+#### 11.1 认证机制
+
+| 方式 | 配置视图 | 约束 | 命令示例 |
+|---|---|---|---|
+| 区域认证 | OSPF 区域视图 | 区域内所有路由器认证模式与口令一致 | `authentication-mode simple cipher Huawei` |
+| 接口认证 | 接口视图 | 相邻路由器直连接口认证模式与口令一致 | `ospf authentication-mode md5 1 cipher Huawei` |
+
+支持简单明文与 MD5/HMAC-MD5 类加密；`plain` 表示明文口令，`cipher` 表示密文形式（MD5/HMAC-MD5 缺省为 cipher）。**两种认证并存时优先采用接口认证**，便于在不改动整区配置的情况下逐链路升级。
+
+#### 11.2 Silent-Interface
+
+配置为静默的接口既不发送也不接收 OSPF 报文，不会与该接口对端建立邻居，但**该接口的直连网段仍可被发布到 OSPF 中**。常用于连接服务器或终端用户的接口，避免无意义 Hello 交互与邻接资源消耗：`silent-interface GigabitEthernet 0/0/1`。
+
+#### 11.3 Loopback 发布方式与多进程
+
+缺省情况下，OSPF 以 **32 位主机路由**对外发布 Loopback 接口 IP，与接口实际掩码无关；若需按实际网段发布，应将 Loopback 接口网络类型改为 NBMA 或 Broadcast。
+
+OSPF 支持在同一台设备上运行多个进程，进程号是本地概念，彼此独立、**不同进程号的设备之间仍可建立邻接**；创建进程时若绑定 VPN 实例，则进程属于该 VPN 的路由表，否则属于全局实例。
+
+---
+
+### 12. 收敛加速与可靠性扩展
+
+| 特性 | 机制与价值 |
+|---|---|
+| **PRC（部分路由计算）** | 拓扑未变、仅叶子路由变化时，不重算 SPF 树，只更新变化的叶子；华为设备默认开启 |
+| **智能定时器** | 用于 SPF 计算与 LSA 生成/接收，首次超时固定，若超时前再次触发则按 start-interval → hold-interval → max-interval 指数退避，兼顾快速响应与震荡抑制 |
+| **OSPF IP FRR** | 利用 LFA 算法预先算出备份下一跳与出接口并下发转发表，主链路故障时流量快速切换，故障恢复可控制在 50ms 内；支持链路保护与节点链路双保护 |
+| **BFD 联动** | Hello/Dead 缺省 40s 检测偏慢，BFD 提供毫秒级探测；接口级 BFD 配置优先级高于进程级，可与 IP FRR 组合 |
+| **与 BGP 联动** | IGP 收敛快于 BGP，设备重启时易出现流量黑洞；`stub-router on-startup 500` 使设备在启动阶段保持 Stub 角色（通告路由 Cost 设为最大），待 BGP 收敛后再恢复正常 |
+| **GR（平滑重启）** | 借助 Grace-LSA（Type9 Opaque LSA）通知邻居进入 Helper，控制面重启或主备倒换期间转发面继续工作；需先使能 `opaque-lsa`；成功退出条件包括与所有邻居重建邻接、收到 Age=3600s 的 Grace-LSA 或超时 |
+| **NSR（不中断路由）** | 双主控设备通过批量备份与实时备份把邻居状态与路由信息同步到备板，主备倒换后备板直接接管，无需依赖邻居重建 |
+
+---
+
+### 13. OSPFv3：面向 IPv6 的演进
+
+#### 13.1 保持不变的部分
+
+区域划分与路由器类型、Cost 与优先级、Broadcast/NBMA/P2P/P2MP 四种网络类型、Hello/DD/LSR/LSU/LSAck 五种报文、邻居状态转换、DR/BDR 选举、LSA 泛洪与 SPF 流程，以及对特殊区域、虚连接、多进程的支持，均与 OSPFv2 一致。
+
+#### 13.2 关键差异
+
+| 维度 | OSPFv2 | OSPFv3 |
+|---|---|---|
+| 承载与兼容性 | IPv4，与 v3 不兼容 | IPv6，与 v2 不兼容 |
+| 运行基础 | 基于网段，邻居须同网段 | 基于链路，同链路即可建邻，不要求相同 IPv6 前缀 |
+| 邻居标识 | 虚连接外由 IPv4 接口地址标识 | 仅由 Router ID 标识；**Router ID 必须手工配置**，否则进程无法运行 |
+| 多实例 | 不支持 | 单链路多实例，报文头含 Instance ID（缺省 0） |
+| 报文源与下一跳 | 接口 IPv4 地址 | 除虚连接外使用链路本地地址 FE80::/10；虚连接用全球单播或站点本地地址 |
+| 组播地址 | 224.0.0.5 / 224.0.0.6 | FF02::5 / FF02::6 |
+| 认证 | 报文头 Auth Type + Authentication | 移除认证字段，改由 IPSec 或 Hello 的 AT 位附加认证尾部 |
+| 地址信息 | Router/Network LSA 含地址与掩码 | 拓扑与前缀分离，上述两类 LSA 不再含 IP 地址 |
+| 泛洪范围 | 由 LS Type 隐含 | LS Type 高 3 位 U/S2/S1 显式声明：链路本地 00、区域 01、AS 10 |
+
+#### 13.3 LSA 对照与链路本地地址的意义
+
+| OSPFv2 | OSPFv3 | 泛洪范围 | 说明 |
+|---|---|---|---|
+| 1 Router-LSA | 0x2001 Router-LSA | 区域 | 仅描述拓扑（Link Type、Interface ID、Neighbor Interface ID、Neighbor Router ID、Metric），含 W/V/E/B 位 |
+| 2 Network-LSA | 0x2002 Network-LSA | 区域 | 删除 Network Mask，仅列 Attached Router 的 Router ID |
+| 3 Network-Summary | 0x2003 Inter-Area-Prefix-LSA | 区域 | 区域间前缀 |
+| 4 ASBR-Summary | 0x2004 Inter-Area-Router-LSA | 区域 | 到达 ASBR 的路径 |
+| 5 AS-External | 0x4005 AS-External-LSA | AS | 作用与名称一致 |
+| 7 NSSA-LSA | 0x2007 NSSA-LSA | 区域 | 作用一致 |
+| — | 0x0008 Link-LSA | 链路本地 | 新增，承载接口的所有 IPv6 前缀与链路本地地址 |
+| — | 0x2009 Intra-Area-Prefix-LSA | 区域 | 新增，承载区域内 IPv6 前缀并与 Router/Network LSA 关联 |
+
+OSPFv3 使用 FE80::/10 作为报文源地址与路由下一跳，使设备即使尚未配置全球单播地址也能先建立拓扑并同步数据库；同时 OSPFv3 报文不会被转发到始发链路以外，减少无效泛洪。链路本地地址仅出现在 Link-LSA 中。Hello 报文也相应调整：移除 Network Mask，Options 扩展为 3 字节（含 AT、DC、R、NP、MC、E、V6 位），DR/BDR 与 Neighbor 字段均改为 Router ID。
+
+---
+
+### 14. 华为 VRP 配置参考
+
+```text
+# 基础使能与接口参数
+[Huawei] ospf 1 router-id 1.1.1.1
+[Huawei-ospf-1] area 0
+[Huawei-ospf-1-area-0.0.0.0] network 10.0.0.0 0.0.0.255
+[Huawei-ospf-1-area-0.0.0.0] abr-summary 172.16.0.0 255.255.248.0
+[Huawei-ospf-1-area-0.0.0.0] stub no-summary
+[Huawei-ospf-1-area-0.0.0.0] nssa
+[Huawei-ospf-1-area-0.0.0.0] authentication-mode simple cipher Huawei
+[Huawei-ospf-1-area-0.0.0.0] vlink-peer 10.0.3.3
+[Huawei-GigabitEthernet0/0/0] ospf enable 1 area 0
+[Huawei-GigabitEthernet0/0/0] ospf cost 10
+[Huawei-GigabitEthernet0/0/0] ospf dr-priority 100
+[Huawei-GigabitEthernet0/0/0] ospf network-type p2p
+[Huawei-GigabitEthernet0/0/0] ospf authentication-mode md5 1 cipher Huawei
+
+# 外部路由、缺省与运行控制
+[Huawei-ospf-1] import-route static cost 10 type 1 tag 100 route-policy POL1
+[Huawei-ospf-1] asbr-summary 172.17.0.0 255.255.248.0
+[Huawei-ospf-1] default-route-advertise always
+[Huawei-ospf-1] silent-interface GigabitEthernet 0/0/1
+[Huawei-ospf-1] bandwidth-reference 1000
+[Huawei-ospf-1] spf-schedule-interval intelligent-timer 100 10 1000
+[Huawei-ospf-1] frr
+[Huawei-ospf-1-frr] loop-free-alternate
+[Huawei-ospf-1] bfd all-interfaces enable
+[Huawei-ospf-1] opaque-lsa enable
+[Huawei-ospf-1] graceful-restart enable
+[Huawei-ospf-1] stub-router on-startup 500
+
+# 常用验证
+display ospf peer { | brief }
+display ospf lsdb { router self-originate | summary | asbr | ase | nssa }
+display ospf routing
+display ospf interface { all | verbose }
+display ospf 1 graceful-restart
+display ip routing-table protocol ospf
+```
+
+`network` 命令使用反掩码，接口 IP 掩码长度须不小于 `network` 指定掩码长度且主 IP 落在指定网段内才会激活 OSPF；接口视图的 `ospf enable` 优先级高于 `network`。
+
+#### 14.1 多区域综合配置逻辑示例
+
+假设 R1 与 R2 同属 Area 1，R2 作为 ABR 同时接入 Area 0，R2 在 Area 1 侧发布汇总并下发缺省，Area 1 设为 Totally Stub，Area 0 启用接口认证。其配置逻辑可按「进程与身份 → 区域与接口激活 → 汇总与区域裁剪 → 认证与验证」四步展开：
+
+```text
+# R1：末端区域设备，仅需声明自身为 Stub 成员
+[Huawei] ospf 1 router-id 1.1.1.1
+[Huawei-ospf-1] area 1
+[Huawei-ospf-1-area-0.0.0.1] stub
+[Huawei-ospf-1-area-0.0.0.1] network 10.1.12.0 0.0.0.255
+[Huawei-ospf-1-area-0.0.0.1] network 1.1.1.1 0.0.0.0
+
+# R2：ABR，Area 1 侧汇总并加 no-summary，Area 0 侧启用认证
+[Huawei] ospf 1 router-id 2.2.2.2
+[Huawei-ospf-1] area 1
+[Huawei-ospf-1-area-0.0.0.1] stub no-summary
+[Huawei-ospf-1-area-0.0.0.1] abr-summary 172.16.0.0 255.255.248.0
+[Huawei-ospf-1-area-0.0.0.1] network 10.1.12.0 0.0.0.255
+[Huawei-ospf-1] area 0
+[Huawei-ospf-1-area-0.0.0.0] authentication-mode md5 cipher Huawei
+[Huawei-ospf-1-area-0.0.0.0] network 10.0.23.0 0.0.0.255
+```
+
+验证时先确认 `display ospf peer` 中 R1 与 R2 状态为 Full，再在 R1 上查看 `display ospf lsdb` 是否只有 1/2 类 LSA 与一条描述缺省路由的 3 类 LSA，最后用 `display ip routing-table protocol ospf` 确认缺省路由指向 R2、区域外明细已被汇总替代。若 R1 上出现 4/5 类 LSA，说明区域类型配置未在全区域一致生效；若 R1 学不到缺省，则应检查 ABR 是否正确配置了 `stub no-summary`。
+
+---
+
+### 15. 分层排障与典型故障
+
+建议按「接口与使能 → 邻居 → 数据库 → 路由表 → 协议交互细节」逐层推进，避免直接怀疑路由计算。
+
+| 现象 | 主要排查方向 |
+|---|---|
+| 邻居停在 Down/Init | 接口未使能、物理不通或 ACL 阻断协议号 89；Area ID、掩码、Hello/Dead 定时器、认证、Options(E/N-P) 不匹配；Router ID 冲突 |
+| 邻居反复 Up/Down | 定时器不一致、链路质量差、Router ID 冲突、BFD 震荡、设备 CPU 过载 |
+| 卡在 ExStart/Exchange | 两端接口 MTU 不一致导致 DD 报文被丢弃；网络类型不兼容 |
+| 广播网邻居停在 2-way | 双方均为 DRother 属正常；若期望 Full，需核对 DR/BDR 是否存在及优先级配置 |
+| 新设备未成为 DR | 选举非抢占，需重启 OSPF 进程或重新触发选举 |
+| 路由缺失 | 非骨干区域未直连 Area 0、特殊区域类型两端不一致、ABR 非合法骨干成员、汇总或 LSA 过滤误伤 |
+| 路由次优 | Cost 规划不合理、特殊区域缺省掩盖明细、Type1/Type2 选择不当、FA 为 0 引起绕行 |
+| 路由震荡 | LSA 频繁刷新、未配置汇总与智能定时器、Database Overflow 阈值触发、物理链路闪断 |
+| 主备倒换中断 | 未部署 GR/NSR 或 Helper 能力不匹配 |
+
+辅助定位可结合 `display ospf error` 与 `debugging ospf packet / hello / dd / lsa` 观察协议交互细节。
+
+#### 15.1 两个高频故障的时序推演
+
+**场景一：邻接停在 ExStart 反复超时**。双方 Hello 参数一致且已进入 ExStart，各自发送空 DD 协商主从，但随后始终收不到对方携带摘要的 DD。若两端接口 MTU 不一致，较大的 DD 报文在接收端被丢弃，主从协商虽可完成，摘要交换却无法推进，邻居状态在 ExStart 与 Exchange 之间反复回退。处理方式是核对两端接口 MTU 与 `ospf mtu-enable` 配置，使链路层允许相同大小的协议报文通过。
+
+**场景二：Router ID 冲突引发 intermittently Full**。两台设备如果配置了相同的 Router ID，数据库里来自不同物理设备的 LSA 会带有相同的通告者标识，彼此覆盖；邻居表可能出现短暂的 Full 后迅速震荡，路由下一跳在两台设备间来回切换。定位时可对比 `display ospf peer` 中的邻居 Router ID 与规划表，并在故障时段抓取 Hello 报文核对源 Router ID，随后按规划修正并重启相关进程。
+
+这两类案例说明，排障不能只看最终路由表：状态机停滞位置本身已经指出了协议交互失败发生在哪个阶段，据此回溯对应报文与字段，比盲目检查全部配置更高效。

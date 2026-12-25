@@ -960,7 +960,12 @@ blockquote {
 .toc {
   position: sticky;
   top: calc(var(--header-h) + 40px);
+  max-height: calc(100vh - var(--header-h) - 80px);
+  overflow-y: auto;
   padding-top: 8px;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 .toc-title {

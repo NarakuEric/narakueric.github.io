@@ -1,0 +1,167 @@
+---
+title: DHCP协议
+description: 手工为终端配置 IP 地址、子网掩码、网关与 DNS 服务器，在终端频繁移动、规模不断扩大的网络中暴露出明显问题：工作量大、容易出错、地址利用率低、灵活性差。
+pubDate: 2026-12-25
+category: 华为 Datacom
+tags: [理论笔记, 华为, VLAN]
+type: note
+noteKind: theory
+series: Huawei-Datacom/Theory
+source: "https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/dhcp协议.md"
+---
+
+### 1. 产生背景与协议定位
+
+手工为终端配置 IP 地址、子网掩码、网关与 DNS 服务器，在终端频繁移动、规模不断扩大的网络中暴露出明显问题：工作量大、容易出错、地址利用率低、灵活性差。DHCP（Dynamic Host Configuration Protocol，动态主机配置协议，1993 年由 IETF 发布）采用 **C/S 架构**，由服务器集中管理地址池并动态下发网络参数，终端即插即用，显著降低配置与维护成本。
+
+DHCP 基于 UDP 交互，服务器端口 **67**、客户端端口 **68**。相对于手工配置，其价值体现在统一管理、自动回收与租期机制带来的高地址利用率，以及配合中继实现跨网段集中分配。
+
+---
+
+### 2. 报文格式与关键字段
+
+DHCP 报文由固定长度字段与可变长 Options 组成：
+
+| 字段 | 含义 |
+|---|---|
+| Op | 报文类型：1 客户端请求、2 服务器响应 |
+| Htype / Hlen | 硬件地址类型与长度 |
+| Hops | 经过的 DHCP 中继数量，客户端置 0，每经一个中继加 1，用于限制中继跳数（上限 16） |
+| Xid | 客户端选取的随机数，用于关联请求与响应 |
+| Secs | 从开始获取或续借地址起经过的秒数 |
+| Flags | 仅最高位有意义，指示服务器以单播（0）还是广播（1）方式回应 |
+| Ciaddr / Yiaddr / Siaddr / Giaddr | 客户端 IP / 服务器分配给客户端的 IP / 下一跳服务器 IP / **第一个 DHCP 中继的 IP** |
+| Chaddr | 客户端硬件地址 |
+| Sname / File | 可选的服务器主机名与启动配置文件名 |
+| Options | 可变长（最多 312 字节），TLV 结构，承载报文类型与各类下发参数 |
+
+常见预定义 Options：
+
+| Option | 作用 |
+|---|---|
+| 1 / 3 | 子网掩码 / 默认网关 |
+| 6 | DNS 服务器地址 |
+| 50 / 51 | 客户端请求的地址 / IP 地址租期 |
+| 53 | 报文类型（1～8） |
+| 54 | DHCP Server Identifier，用于客户端区分多服务器 |
+| 55 | 参数请求列表，客户端声明需要哪些参数 |
+| 58 / 59 | T1（续租，约租期 50%）/ T2（重绑定，约租期 87.5%） |
+
+自定义选项中，**Option 82**（中继代理信息选项）常用于记录客户端接入位置：Sub-Option 1 为 Circuit ID（如 VLAN 与二层端口），Sub-Option 2 为 Remote ID（中继设备 MAC），Sub-Option 5 为 Link Selection（中继添加的 IP，供服务器选择对应网段地址池）。**Option 43** 在 WLAN 三层组网中用于向 AP 下发 AC 的 IP 地址，使 AP 能跨越广播域建立 CAPWAP 隧道。
+
+---
+
+### 3. 八种报文类型
+
+由 Option 53（Type=53, Length=1, Value=01～08）标识：
+
+| 值 | 报文 | 作用 |
+|---|---|---|
+| 1 | DISCOVER | 客户端首次接入广播发现服务器 |
+| 2 | OFFER | 服务器响应，携带候选地址与配置参数 |
+| 3 | REQUEST | 客户端广播声明选定某服务器；重启时确认旧地址；续租时单播/广播请求 |
+| 4 | DECLINE | 客户端发现地址冲突，通知服务器该地址不可用 |
+| 5 | ACK | 服务器确认分配，正式生效 |
+| 6 | NAK | 服务器拒绝请求，客户端需重新 DISCOVER |
+| 7 | RELEASE | 客户端主动释放地址租约 |
+| 8 | INFORM | 客户端已有地址，仅请求其他配置信息 |
+
+---
+
+### 4. 首次接入四步交互（DORA）
+
+1. **发现（Discover）**：客户端广播 DHCP DISCOVER，携带 MAC 地址（Chaddr）、参数请求列表（Option 55）与广播标志位；
+2. **提供（Offer）**：服务器收到后选择与该接口 IP 同网段的地址池，挑一个可用地址，以 DHCP OFFER 返回候选配置；
+3. **选择（Request）**：客户端通常接受**第一个到达**的 OFFER，以**广播**发送 DHCP REQUEST，其中包含选定服务器标识（Option 54）与请求地址（Option 50）。广播的目的是让其他服务器得知客户端已作选择，及时释放它们预留的地址；
+4. **确认（Ack）**：被选中的服务器回送 DHCP ACK，客户端据此配置 IP、掩码、网关、DNS 与租期。
+
+**冲突检测**有两个环节：服务器在分配前可先 Ping 探测候选地址，能 Ping 通则另选；客户端获取地址后立即发送**免费 ARP**，若收到响应则发 DHCP DECLINE 通知服务器标记该地址冲突，重新发起申请。
+
+---
+
+### 5. 租期管理、续租与地址重用
+
+DHCP 服务器为每个地址设定租期（租约）。客户端在 **T1 = 50% 租期**时以**单播**向原服务器发送 DHCP REQUEST 续租，收到 ACK 则刷新租期；若 T1 未获回应，则在 **T2 = 87.5% 租期**时以**广播**发送 DHCP REQUEST 重绑定，任意一台可用服务器均可回应；若在租期到期前仍无 ACK，客户端必须停止使用该地址并重新 DISCOVER。T1 或 T2 收到 NAK 时同样重新开始申请。客户端不再需要地址时发送 RELEASE 主动释放，服务器保留历史租约记录以便后续优先再分配。
+
+**客户端非首次接入**时，可在广播 REQUEST 的 Option 50 中填入上次使用的地址请求重用；服务器根据 MAC 查找租约记录，有则 ACK 确认，无则不响应，客户端转入正常申请流程。
+
+**服务器分配地址优先级**依次为：与客户端 MAC 静态绑定的地址 → 客户端曾使用过的地址 → 地址池中顺序查到的空闲地址 → 超期地址 → 冲突地址（若仍无可用则报错）。地址池中地址状态分为 Used（已用）、Idle（空闲）、Expired（租期已过空闲）、Conflict（冲突）、Disable（不可用）。
+
+---
+
+### 6. DHCP 中继（Relay）
+
+DHCP 请求以广播为主，无法跨越广播域，而企业用户常分布在多个网段。DHCP Relay 部署在网关设备上，把广播请求透明转发到远端服务器，并把服务器应答回传客户端，实现集中地址管理。
+
+中继处理的关键字段是 **Hops** 与 **Giaddr**：
+
+- 收到 DISCOVER 后，若 `Hops > 16` 则丢弃，否则 Hops 加 1；
+- 若 `Giaddr = 0`，将其设置为接收该请求的接口 IP；若已非 0（说明经过多个中继），保持不变；
+- 将报文目的 IP 改为 DHCP 服务器或下一跳中继 IP、源 IP 改为中继面向客户端的接口 IP，单播转发；
+- 服务器依据 Giaddr 判断客户端所在网段，选择对应地址池，向 Giaddr 标识的中继单播回送 OFFER；
+- 中继检查回包 Giaddr 是否为自身接口地址（否则丢弃），再依据广播标志位决定广播还是单播交付客户端。
+
+---
+
+### 7. DHCP Snooping 与安全防护
+
+DHCP 协议缺乏内建认证，易受仿冒服务器、仿冒报文与地址耗尽攻击。DHCP Snooping 是二层接入设备上的安全特性，通过**信任接口**与**绑定表**防护：
+
+- **信任接口**：连接合法 DHCP 服务器或中继，允许其 OFFER/ACK/NAK 响应通过；非信任接口（普通接入端口）收到服务器响应报文直接丢弃，防仿冒服务器；客户端请求只经信任接口上送。
+- **绑定表**：设备侦听 DHCP ACK，提取客户端 MAC、分配 IP、租期、接口与 VLAN，生成 IP-MAC 绑定表并随租期老化或 RELEASE 删除；该表可供 IP Source Guard、ARP 防护等模块调用，防御仿冒 IP/MAC 的中间人攻击。
+- **防饿死攻击**：攻击者伪造大量不同 CHADDR 申请地址耗尽地址池；可通过限制端口允许学习的绑定表项最大数量、检查 Ethernet 帧源 MAC 与 DHCP 报文中 CHADDR 一致性，以及检查 giaddr 非零报文来缓解。
+- 上述安全机制常与 DAI（动态 ARP 检测）、IPSG 联动，构成园区接入层可信访问控制的基础。
+
+---
+
+### 8. 华为 VRP 配置参考
+
+```text
+dhcp enable
+
+# 方式一：接口地址池
+interface GigabitEthernet0/0/0
+ ip address 10.1.1.1 24
+ dhcp select interface
+ dhcp server dns-list 10.1.1.2
+ dhcp server excluded-ip-address 10.1.1.2
+ dhcp server lease day 3
+
+# 方式二：全局地址池 + MAC 静态绑定
+ip pool HW
+ network 192.168.1.0 mask 24
+ gateway-list 192.168.1.1
+ dns-list 10.1.1.2
+ excluded-ip-address 192.168.1.200 192.168.1.254
+ lease day 10
+ static-bind ip-address 192.168.1.10 mac-address 00e0-fc00-00aa
+interface GigabitEthernet0/0/1
+ dhcp select global
+
+# DHCP 中继（跨网段）
+interface GigabitEthernet0/0/0
+ dhcp select relay
+ dhcp relay server-ip 10.1.1.2
+
+# 接入层 DHCP Snooping
+dhcp snooping enable ipv4
+interface GigabitEthernet0/0/3
+ dhcp snooping enable
+interface GigabitEthernet0/0/24
+ dhcp snooping trusted
+```
+
+验证命令：`display ip pool`、`display ip pool name <name> used`、`display dhcp relay all`、`display dhcp relay statistics`、`display dhcp client`、`display dhcp snooping user-bind all`。
+
+---
+
+### 9. 分层排障
+
+| 现象 | 排查方向 |
+|---|---|
+| 客户端获取不到地址 | 未全局 `dhcp enable`；接口未 `dhcp select interface/global/relay`；地址池耗尽或网段与接口不匹配；UDP 67/68 被 ACL 阻断；DHCP Snooping 非信任接口丢弃了服务器响应 |
+| 跨网段分配失败 | 未配置 Relay 或服务器 IP 错误；Hops 超过 16；服务器侧无对应 Giaddr 网段的地址池；服务器到客户端网段缺少回程路由 |
+| 获取的网关/DNS 不对 | 地址池 `gateway-list` / `dns-list` 配置错误；同一广播域存在多台服务器，客户端选到了非预期服务器 |
+| 地址冲突频发 | 手工地址未加入 `excluded-ip-address`；同一网段存在多个重叠地址池；免费 ARP 被阻断 |
+| AP 无法上线 AC | 跨网段时缺少 Option 43 下发 AC IP；CAPWAP 端口或路由不通 |
+| 租期异常、频繁掉线 | 租期设置过短；T1/T2 续租报文被过滤；服务器时间与客户端时钟偏差 |

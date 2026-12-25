@@ -1,0 +1,126 @@
+---
+title: AAA
+description: 任何网络都需要回答三个基本安全问题：来者是谁、能做什么、做了什么。
+pubDate: 2026-12-25
+category: 华为 Datacom
+tags: [理论笔记, 华为, VLAN, SSH]
+type: note
+noteKind: theory
+series: Huawei-Datacom/Theory
+source: "https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/aaa.md"
+---
+
+### 1. 产生背景与基本概念
+
+任何网络都需要回答三个基本安全问题：来者是谁、能做什么、做了什么。AAA 是 **Authentication（认证）、Authorization（授权）、Accounting（计费）** 三项安全管理功能的统称，是一种可集中管理用户身份与访问行为的安全框架，广泛应用于宽带接入、VPN 接入、网络设备管理登录等场景。
+
+| 功能 | 要解决的问题 | 典型信息 |
+|---|---|---|
+| 认证 Authentication | 验证用户身份是否合法，决定是否允许访问 | 用户名、密码、证书等身份标识 |
+| 授权 Authorization | 决定已认证用户可使用哪些服务与资源 | 用户组、VLAN、ACL 编号、管理员权限级别 |
+| 计费 Accounting | 记录用户使用网络资源的情况，用于审计与计费 | 上线/下线时间、流量、时长、用户 IP/MAC |
+
+AAA 并非单一协议，而是可通过多种协议实现的管理框架；实际部署中最常用的是 **RADIUS**，此外还有 HWTACACS 等。
+
+---
+
+### 2. 体系架构与域管理
+
+AAA 典型架构包含三类角色：**用户**、**NAS（Network Access Server，网络接入服务器）** 与 **AAA 服务器**。NAS 负责集中收集用户的访问请求，作为客户端与 AAA 服务器交互；AAA 服务器维护用户信息与策略，完成认证、授权与计费处理。
+
+NAS 基于**域（Domain）** 管理用户，每个域可绑定不同的认证、授权与计费方案。用户所属域由用户名中域名分隔符 `@` 后的字符串决定：例如 `user1@domain1` 属于 `domain1` 域；用户名不含 `@` 时归入系统缺省域。华为设备提供两个缺省域：`default` 为普通用户缺省域，`default_admin` 为管理用户缺省域。当用户接入时，NAS 先按用户名识别域，再按该域绑定的方案执行对应处理，从而实现不同用户群体差异化策略。
+
+---
+
+### 3. 认证、授权与计费的实现方式
+
+#### 3.1 认证方式
+
+| 方式   | 机制                                          | 优缺点与适用场景                                              |
+| ---- | ------------------------------------------- | ----------------------------------------------------- |
+| 不认证  | 完全信任用户，不做身份检查                               | 安全性极低，很少采用                                            |
+| 本地认证 | 用户名、密码与属性保存在 NAS 本地，NAS 自身充当 AAA Server     | 处理速度快、成本低、无需外部服务器；受设备存储容量限制，常用于 Telnet/SSH/FTP 设备登录管理 |
+| 远端认证 | 用户信息保存在 RADIUS 或 HWTACACS 服务器，NAS 作为客户端与其通信 | 集中管理、扩展性好，适合大量用户与多设备场景                                |
+
+#### 3.2 授权方式
+
+同样分为不授权、本地授权与远端授权，授权信息包括用户组、所属 VLAN、ACL 编号、管理员权限级别等。需要注意协议差异：**RADIUS 的认证与授权绑定在一起，只能对通过 RADIUS 认证的用户授权，不能单独使用 RADIUS 授权**；HWTACACS 的认证与授权相互独立，可单独授权。采用远端授权时，用户可同时从服务器和 NAS 获取授权信息，且 **NAS 本地配置的授权信息优先级低于服务器下发的授权信息**——这一优先级方向与许多管理员的直觉相反，排障时应特别留意。
+
+#### 3.3 计费方式
+
+分为不计费与远端计费（RADIUS 或 HWTACACS）。计费用于监控授权用户的上网行为与资源使用情况，典型流程包含计费开始请求/响应、计费更新与计费结束请求/响应。
+
+---
+
+### 4. RADIUS 协议
+
+RADIUS（Remote Authentication Dial-In User Service）是分布式 C/S 结构协议，通常 NAS 充当 RADIUS 客户端，中心服务器维护用户认证与网络服务访问信息。它采用 **UDP** 传输，规定 **1812 为认证端口、1813 为计费端口**（部分旧实现使用 1645/1646），兼具实时性，并通过重传机制与备用服务器机制提升可靠性。
+
+典型交互流程：
+
+1. 用户向 NAS 提交用户名与密码；
+2. NAS 封装认证请求报文发送至 RADIUS 服务器；
+3. 服务器校验身份，合法则返回认证通过及所需的授权信息，非法则返回认证失败；
+4. NAS 通知用户结果并据此允许或拒绝接入；
+5. 若允许接入，NAS 向 RADIUS 服务器发送计费开始请求，服务器回送计费开始响应；
+6. 用户下线时，NAS 发送计费结束请求，服务器确认并归档会话记录。
+
+RADIUS 把认证与授权合并传输，报文结构简洁、效率高，适合宽带与上网用户管理；TACACS+（华为实现为 HWTACACS）使用 TCP 49 端口，将认证、授权、计费分离且对报文体加密，更适合网络设备管理场景的细粒度命令授权与审计。
+
+---
+
+### 5. 典型应用场景
+
+| 场景 | 方案 | 说明 |
+|---|---|---|
+| 上网用户集中接入 | NAS + RADIUS 服务器，远端认证/授权/计费 | 用户在客户端输入账号密码，NAS 转发至 RADIUS 认证；通过后下发 Internet 访问权并记录时长流量 |
+| 网络设备管理登录 | 路由器/交换机本地 AAA 方案 | 管理员通过 Telnet/SSH 登录设备，设备用本地用户名密码比对认证并授予相应权限级别 |
+| 企业分支与 VPN 接入 | AAA + RADIUS + 证书/二次认证 | 与 802.1X、L2TP/IPsec、SSL VPN 配合，实现入职离职统一账号治理 |
+
+---
+
+### 6. 华为 VRP 配置参考
+
+```text
+# 创建认证方案并指定认证方式
+aaa
+ authentication-scheme auth1
+  authentication-mode radius local      # 优先RADIUS，失败可回退本地
+ authentication-scheme local_auth
+  authentication-mode local
+
+# 配置RADIUS服务器模板（示例）
+radius-server template rd1
+ radius-server authentication 10.1.1.10 1812
+ radius-server accounting 10.1.1.10 1813
+ radius-server shared-key cipher Huawei@123
+
+# 创建域并绑定方案与服务器模板
+aaa
+ domain domain1
+  authentication-scheme auth1
+  accounting-scheme acc1
+  radius-server rd1
+
+# 创建本地管理用户并指定接入类型与权限
+aaa
+ local-user admin password cipher Huawei@123
+ local-user admin service-type ssh telnet
+ local-user admin privilege level 15
+user-interface vty 0 4
+ authentication-mode aaa
+```
+
+验证命令：`display domain [ name <domain-name> ]`、`display aaa offline-record all`、`display local-user`、`display radius-server configuration`、`display aaa online-fail-record`。其中 `Domain-state: Active` 表示域已激活。
+
+---
+
+### 7. 分层排障
+
+| 现象 | 排查方向 |
+|---|---|
+| 用户认证失败 | 用户名域名分隔符与所属域不匹配；域未绑定正确的认证方案；RADIUS 共享密钥不一致；服务器不可达或 UDP 1812 被阻断；本地用户密码过期 |
+| 认证通过但权限不对 | 服务器下发授权与 NAS 本地授权冲突（本地优先级低于服务器）；RADIUS 未返回对应属性；本地用户 `service-type` 未包含该接入方式或 `privilege level` 过低 |
+| 计费记录缺失 | 未绑定计费方案；UDP 1813 不通；服务器计费端口配置错误；用户异常掉线导致计费结束报文丢失 |
+| 管理员无法登录设备 | VTY 接口下 `authentication-mode aaa` 未配置；本地用户未允许 telnet/ssh 接入；缺省管理域 `default_admin` 方案被误改 |
+| 大量用户并发认证慢 | 主 RADIUS 服务器性能不足或未配置备用服务器；NAS 与服务器间链路时延高 |

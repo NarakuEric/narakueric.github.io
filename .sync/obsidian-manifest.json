@@ -1,4 +1,18 @@
 {
+  "计算机网络/Huawei-Datacom/Experiment/基于LDP的VPLS.md": {
+    "target": "基于ldp的vpls.md",
+    "hash": "263a5d779fb0ade478e09a60017fdc9704c5f64bdeeaa4f1f4ea4b0d36cfae39",
+    "title": "基于 LDP 的 VPLS 实验",
+    "category": "华为 Datacom 实验",
+    "pubDate": "2026-05-20"
+  },
+  "计算机网络/Huawei-Datacom/Experiment/未命名.md": {
+    "target": "未命名.md",
+    "hash": "ff6c59bde59044821ab5a110147955dc44a69fcb5b00110718ebacbd730466b8",
+    "title": "总部网络部署（Stack）",
+    "category": "华为 Datacom 实验",
+    "pubDate": "2026-05-26"
+  },
   "计算机网络/Huawei-Datacom/Experiment/Ensp_Pro设备web页面&SSH登录手册.md": {
     "target": "ensp-pro设备web页面-ssh登录手册.md",
     "hash": "474015a890be30d0c5bdbf1a5cb7e5e8bd1277e3e1c816e3f4ed7aacf080882c",
@@ -69,25 +83,242 @@
     "category": "华为 Datacom 实验",
     "pubDate": "2026-05-26"
   },
-  "计算机网络/Huawei-Datacom/Experiment/基于LDP的VPLS.md": {
-    "target": "基于ldp的vpls.md",
-    "hash": "263a5d779fb0ade478e09a60017fdc9704c5f64bdeeaa4f1f4ea4b0d36cfae39",
-    "title": "基于 LDP 的 VPLS 实验",
-    "category": "华为 Datacom 实验",
-    "pubDate": "2026-05-20"
+  "计算机网络/Huawei-Datacom/Theory/防火墙.md": {
+    "target": "防火墙.md",
+    "hash": "f6002646a3879cebb9e8b6ad060eafe1157793e6f5e2ea417d532be0544c253d",
+    "title": "防火墙",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
   },
-  "计算机网络/Huawei-Datacom/Experiment/未命名.md": {
-    "target": "未命名.md",
-    "hash": "ff6c59bde59044821ab5a110147955dc44a69fcb5b00110718ebacbd730466b8",
-    "title": "总部网络部署（Stack）",
-    "category": "华为 Datacom 实验",
-    "pubDate": "2026-05-26"
+  "计算机网络/Huawei-Datacom/Theory/链路聚合协议.md": {
+    "target": "链路聚合协议.md",
+    "hash": "815fe52b3ebac24bc6b105f575d143f3570206f9ecb7c4ff4ed56b730d4880cb",
+    "title": "链路聚合协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/路由策略.md": {
+    "target": "路由策略.md",
+    "hash": "b022a65076e32dde9ee20ca8bd38862ce0d79b6b606739b6b0dbf47f2bacc39b",
+    "title": "路由策略",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/生成树协议.md": {
+    "target": "生成树协议.md",
+    "hash": "5756f452c7b88fba462db24970d276d7de2b0e69187133b5fa538aa39139955f",
+    "title": "生成树协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/AAA.md": {
+    "target": "aaa.md",
+    "hash": "0a5292d69813a5bbb08e3137086f7f371ee637a65d8eb0d42a8e1a4eb89a59c6",
+    "title": "AAA",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/ACL.md": {
+    "target": "acl.md",
+    "hash": "33551c0a6c05e393880fc6a0965d7d7f8864ad18753b0b584d1894e37bb431f4",
+    "title": "ACL",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/BFD.md": {
+    "target": "bfd.md",
+    "hash": "c08ed7b456ac85fe735297a30ffba2942647de97c3c3842ecc45524ed7c30ab8",
+    "title": "BFD",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/BGP4+路由协议.md": {
+    "target": "bgp4-路由协议.md",
+    "hash": "853a9a60959d3b0f52a51b1b7b67b22d881f7eefcdd8d735bb7e3acabd8316f0",
+    "title": "BGP4+路由协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/BGP路由协议.md": {
+    "target": "bgp路由协议.md",
+    "hash": "d067a62ad71b627de8f315eb66855f0de57b4f8761a7fad85b02a23c804520dd",
+    "title": "BGP路由协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/DHCP协议.md": {
+    "target": "dhcp协议.md",
+    "hash": "10c473e4f9952a68ca4a3b263b7c6720152db4ece1bce65e9e816962406de3a2",
+    "title": "DHCP协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/EVPN技术.md": {
+    "target": "evpn技术.md",
+    "hash": "746bb1b85290d4cc30ae1fb78da5da3a4db546b5d7db9102caad0703c6b318f1",
+    "title": "EVPN技术",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/GRE.md": {
+    "target": "gre.md",
+    "hash": "895e902518c02c8da9288ed1bfa051535eef917bb9867073d3b96773470752a9",
+    "title": "GRE",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/i-Stack.md": {
+    "target": "i-stack.md",
+    "hash": "2b96a5219f6e57c0dc70f6d58f83a6eafcfb6c70b2470150f4829a638fff79f5",
+    "title": "i-Stack",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/IPSec VPN.md": {
+    "target": "ipsec-vpn.md",
+    "hash": "6a5241e51ed1f82d35de5153fa99edb9c96d009e84a3dfc4652619e8d215cd9c",
+    "title": "IPSec VPN",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/IPv6路由协议.md": {
+    "target": "ipv6路由协议.md",
+    "hash": "64d9e1b76c01c62e47ab2e4fb0c61c1f8822203080fa6bd2a39b9aae194c126f",
+    "title": "IPv6路由协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/IPv6协议.md": {
+    "target": "ipv6协议.md",
+    "hash": "1e602b2951c260d98cdd885d8b8252b9e81f27aba722c3477ffe38fe4fa06163",
+    "title": "IPv6协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/IS-IS IPv6路由协议.md": {
+    "target": "is-is-ipv6路由协议.md",
+    "hash": "398b03daec96f7a820ecbbe9d12bd8662e2b8dd2b931a69377152dae24c65b07",
+    "title": "IS-IS IPv6路由协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/IS-IS路由协议.md": {
+    "target": "is-is路由协议.md",
+    "hash": "77a43d9cd706fd7e73f1384db9564aff4b761a7d4e6fa3c1c5560bd7b66ae030",
+    "title": "IS-IS路由协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/M-LAG.md": {
+    "target": "m-lag.md",
+    "hash": "dc69fe87070307d769fe55bc698cd97b5b4758881cbc0929620dcf35899b9a41",
+    "title": "M-LAG",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/MPLS-TE.md": {
+    "target": "mpls-te.md",
+    "hash": "470f4ac512843fe59fe32d956086bf1b4e803d9190924fa91f53791522d50571",
+    "title": "MPLS-TE",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/MPLS协议.md": {
+    "target": "mpls协议.md",
+    "hash": "87e478719593b20700258c25f7de77f5455fd190c65e00cc1936034db234d301",
+    "title": "MPLS协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/NAT协议.md": {
+    "target": "nat协议.md",
+    "hash": "8b5361435d4dd02c909093f10b08edac9e0e6276729c85bc9b9aadc32ac3133b",
+    "title": "NAT协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
   },
   "计算机网络/Huawei-Datacom/Theory/OSPF路由协议.md": {
     "target": "ospf路由协议.md",
-    "hash": "776b2c64ae1d9a5728fc6327234ac49946976203e34bc43fac981731aa1e01e5",
+    "hash": "7ca8f1e67729b4fb25d96ed063f012f7f8140d3ebd00351653f50f58a395c78e",
     "title": "OSPF路由协议",
     "category": "华为 Datacom",
     "pubDate": "2026-04-08"
+  },
+  "计算机网络/Huawei-Datacom/Theory/OSPFv3路由协议.md": {
+    "target": "ospfv3路由协议.md",
+    "hash": "183adce7e0d3d06a14ee86a4e63e99c46e35d7a8e66b166ad1f86830f036cb8b",
+    "title": "OSPFv3路由协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/QoS.md": {
+    "target": "qos.md",
+    "hash": "c120735335a9a8a8854a909b9812a88011914c8ea43bc521ea8777e87839cc11",
+    "title": "QoS",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/Segment Routing.md": {
+    "target": "segment-routing.md",
+    "hash": "bd4b4b11374eb204dee3a01ead2e9883f96c61a34058662f393c5f20f2524bff",
+    "title": "Segment Routing",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/SR-BE.md": {
+    "target": "sr-be.md",
+    "hash": "e041c1dbd48bab80c7a6b70930e0810f4c6f633dc2c722d533bcd93b7d9783a0",
+    "title": "SR-BE",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/SR-TE.md": {
+    "target": "sr-te.md",
+    "hash": "70aaa3167a145a7b59176a09034a0f2fa1dcf35357b821c1e20e47205b614593",
+    "title": "SR-TE",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/SRv6.md": {
+    "target": "srv6.md",
+    "hash": "3f472c44ee2d531ff3662ce857913b76ab80fca7ae965a5a615a16cc4daaf739",
+    "title": "SRv6",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/VLAN协议.md": {
+    "target": "vlan协议.md",
+    "hash": "8d58ce238f55d60da1dd49ab39b6d7c7f4120604bbec26779559ea0818426459",
+    "title": "VLAN协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/VRRP协议.md": {
+    "target": "vrrp协议.md",
+    "hash": "9afe33492795d3efd97426a229c6f895962e76cdf8b338f7dac3e234f871739e",
+    "title": "VRRP协议",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/VXLAN技术.md": {
+    "target": "vxlan技术.md",
+    "hash": "cee6df75e9b47b3f7da7b53f4b83cb835dd8f2ac239668faa9c65277ed274cab",
+    "title": "VXLAN技术",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/WAN.md": {
+    "target": "wan.md",
+    "hash": "bb5dd3064181ff73b3535fed4003ec6b81c55b43406af57733d06ac844876d57",
+    "title": "WAN",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
+  },
+  "计算机网络/Huawei-Datacom/Theory/WLAN.md": {
+    "target": "wlan.md",
+    "hash": "8cacc33348aaa7008f10bdda57191407388b40d6f8adc0ef074ffd9c1b393cad",
+    "title": "WLAN",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-25"
   }
 }
