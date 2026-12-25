@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, getTags, slugParam } from '../../lib/posts';
+
+const tags = getTags(await getPublishedPosts());
+---
+
+<BaseLayout title="标签" description="按标签浏览全部文章" activeNav="tags">
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Tags</span>
+      <h1 class="page-title">标签</h1>
+      <p class="page-subtitle">自由组合的主题线索，共 {tags.length} 个标签。</p>
+    </header>
+
+    <div class="tag-cloud">
+      {tags.map((tag) => (
+        <a href={`/tags/${slugParam(tag.name)}/`} class="tag-pill">
+          {tag.name}<span class="count">{tag.count}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

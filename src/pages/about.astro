@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../lib/site';
+
+---
+
+<BaseLayout title="关于" description={`关于 ${siteConfig.author} 与「${siteConfig.title}」`} activeNav="about">
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">About</span>
+      <h1 class="page-title">关于</h1>
+      <p class="page-subtitle">{siteConfig.tagline}</p>
+    </header>
+
+    <div class="reading about-body">
+      <p>你好，我是 <strong>{siteConfig.author}</strong>。这里是「{siteConfig.title}」，一个以 Markdown 为载体的个人博客。</p>
+      <p>我相信好的文字应该像一间留白足够的房间：不喧哗，但有呼吸感。这里主要记录技术实践、工具与方法论，以及阅读和日常里值得停下来的瞬间。</p>
+
+      <h2>关于这个站点</h2>
+      <ul>
+        <li><strong>内容即文件</strong>：每篇文章都是 <code>src/content/posts/</code> 下的一个 <code>.md</code> 文件，用 Git 管理版本，内容与展示彻底分离。</li>
+        <li><strong>自动发布</strong>：在 GitHub 提交 Markdown 文件后，GitHub Actions 自动构建并部署到 GitHub Pages，无需手动操作。</li>
+        <li><strong>纯粹的静态页面</strong>：不依赖后端数据库，加载轻快，也便于长期归档与迁移。</li>
+      </ul>
+
+      <h2>联系方式</h2>
+      <p>欢迎通过 GitHub 与我交流，或订阅 RSS 获取最新更新。</p>
+
+      <div class="about-links">
+        {siteConfig.social.map((item) => (
+          <a href={item.href} target="_blank" rel="noopener noreferrer" class="page-btn">
+            {item.label} ↗
+          </a>
+        ))}
+        <a href="/rss.xml" class="page-btn">RSS 订阅</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

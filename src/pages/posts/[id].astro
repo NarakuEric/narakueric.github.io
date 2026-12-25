@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { render } from 'astro:content';
+import {
+  formatDate,
+  formatDateCN,
+  getAdjacentPosts,
+  getPublishedPosts,
+  readingTime,
+  slugParam,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: { post, posts, adjacent: getAdjacentPosts(posts, post.id), index },
+  }));
+}
+
+const { post, adjacent } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, pubDate, updatedDate, category, tags, cover } = post.data;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  activeNav="posts"
+  canonicalPath={`/posts/${post.id}/`}
+>
+  <div class="container article-layout">
+    <article>
+      <header class="article-header">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <a href="/categories/">分类</a>
+          <span>/</span>
+          <a href={`/categories/${slugParam(category)}/`}>{category}</a>
+        </nav>
+
+        <h1 class="article-title">{title}</h1>
+        {description && <p class="article-desc">{description}</p>}
+
+        <div class="article-meta">
+          <time datetime={pubDate.toISOString()}>{formatDateCN(pubDate)}</time>
+          <span class="dot">·</span>
+          <span>约 {readingTime(post.body)} 分钟阅读</span>
+          {updatedDate && updatedDate.valueOf() !== pubDate.valueOf() && (
+            <>
+              <span class="dot">·</span>
+              <span>更新于 {formatDate(updatedDate)}</span>
+            </>
+          )}
+        </div>
+
+        {cover && (
+          <figure class="article-cover">
+            <img src={cover} alt={title} loading="eager" />
+          </figure>
+        )}
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <footer class="article-footer">
+        {tags.length > 0 && (
+          <div class="article-tags">
+            <span class="article-tags-label">标签</span>
+            {tags.map((tag) => (
+              <a href={`/tags/${slugParam(tag)}/`} class="tag-pill">{tag}</a>
+            ))}
+          </div>
+        )}
+
+        <nav class="adjacent" aria-label="上下篇导航">
+          {adjacent.newer ? (
+            <a href={`/posts/${adjacent.newer.id}/`} class="adjacent-card">
+              <div class="adjacent-label">← 较新一篇</div>
+              <div class="adjacent-title">{adjacent.newer.data.title}</div>
+            </a>
+          ) : <span></span>}
+          {adjacent.older && (
+            <a href={`/posts/${adjacent.older.id}/`} class="adjacent-card adjacent-card--next">
+              <div class="adjacent-label">较旧一篇 →</div>
+              <div class="adjacent-title">{adjacent.older.data.title}</div>
+            </a>
+          )}
+        </nav>
+      </footer>
+    </article>
+
+    {toc.length > 0 && (
+      <aside class="toc" aria-label="文章目录">
+        <div class="toc-title">目录 / Contents</div>
+        <ul>
+          {toc.map((heading) => (
+            <li>
+              <a href={`#${heading.slug}`} data-level={heading.depth}>
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+  </div>
+
+  <script>
+    // 目录高亮：随滚动位置更新当前章节
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+    const targets = links
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (targets.length > 0) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            links.forEach((link) => {
+              link.classList.toggle(
+                'active',
+                decodeURIComponent(link.hash.slice(1)) === entry.target.id
+              );
+            });
+          }
+        },
+        { rootMargin: '-80px 0px -65% 0px', threshold: 0 }
+      );
+      targets.forEach((target) => observer.observe(target));
+    }
+  </script>
+</BaseLayout>

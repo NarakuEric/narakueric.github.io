@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCategories, getPublishedPosts, slugParam } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const categories = getCategories(posts);
+---
+
+<BaseLayout title="分类" description="按分类浏览全部文章" activeNav="categories">
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Categories</span>
+      <h1 class="page-title">分类</h1>
+      <p class="page-subtitle">按主题归拢文章，共 {categories.length} 个分类。</p>
+    </header>
+
+    <div class="card-grid">
+      {categories.map((item) => (
+        <a href={`/categories/${slugParam(item.name)}/`} class="taxonomy-card">
+          <span class="taxonomy-name">{item.name}</span>
+          <span class="taxonomy-count">{item.count} 篇</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

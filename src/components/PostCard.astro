@@ -1,0 +1,39 @@
+---
+import { formatDate, readingTime, slugParam, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, category, tags, updatedDate } = post.data;
+const href = `/posts/${post.id}/`;
+const summary = description || '';
+---
+
+<article class="post-item">
+  <time class="post-date" datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+  <div>
+    <a href={href} class="post-item-title">{title}</a>
+    {summary && <p class="post-item-desc">{summary}</p>}
+    <div class="post-meta">
+      <a href={`/categories/${slugParam(category)}/`} class="category-pill">{category}</a>
+      <span class="dot">·</span>
+      <span>约 {readingTime(post.body)} 分钟</span>
+      {updatedDate && updatedDate.valueOf() !== pubDate.valueOf() && (
+        <>
+          <span class="dot">·</span>
+          <span>更新于 {formatDate(updatedDate)}</span>
+        </>
+      )}
+      {tags.length > 0 && (
+        <>
+          <span class="dot">·</span>
+          {tags.slice(0, 3).map((tag) => (
+            <a href={`/tags/${slugParam(tag)}/`} class="tag-pill">{tag}</a>
+          ))}
+        </>
+      )}
+    </div>
+  </div>
+</article>

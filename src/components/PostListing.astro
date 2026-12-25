@@ -1,0 +1,77 @@
+---
+import PostCard from './PostCard.astro';
+import { getPublishedPosts } from '../lib/posts';
+import { siteConfig } from '../lib/site';
+
+interface Props {
+  posts: ReturnType<typeof getPublishedPosts> extends Promise<infer T> ? T : never;
+  currentPage: number;
+  totalPages: number;
+  showHero?: boolean;
+}
+
+const { posts, currentPage, totalPages, showHero = false } = Astro.props;
+const allPosts = await getPublishedPosts();
+const featured = showHero
+  ? allPosts.find((post) => post.data.featured) ?? allPosts[0]
+  : undefined;
+const listedPosts = featured ? posts.filter((post) => post.id !== featured.id) : posts;
+const prevUrl = currentPage === 2 ? '/' : currentPage > 2 ? `/page/${currentPage - 1}/` : '';
+const nextUrl = currentPage < totalPages ? `/page/${currentPage + 1}/` : '';
+---
+
+{showHero && (
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Notes &amp; Reflections</span>
+      <h1 class="hero-title">{siteConfig.tagline}</h1>
+      <p class="hero-tagline">{siteConfig.description}</p>
+      <div class="hero-meta">
+        <span>{allPosts.length} 篇文章</span>
+        <span>持续更新</span>
+        <a href="/archive/">浏览归档 →</a>
+      </div>
+    </div>
+  </section>
+)}
+
+<div class="container">
+  {featured && (
+    <a href={`/posts/${featured.id}/`} class="featured">
+      <span class="eyebrow">精选文章 / Featured</span>
+      <h2 class="featured-title">{featured.data.title}</h2>
+      {featured.data.description && (
+        <p class="featured-desc">{featured.data.description}</p>
+      )}
+      <div class="post-meta">
+        <span class="category-pill">{featured.data.category}</span>
+        <span class="dot">·</span>
+        <span>阅读全文 →</span>
+      </div>
+    </a>
+  )}
+
+  <section class="post-list" aria-label="文章列表">
+    <div class="section-heading">
+      <h2>{showHero ? '最新文章' : `文章 · 第 ${currentPage} 页`}</h2>
+      <span class="count">共 {allPosts.length} 篇</span>
+    </div>
+    {listedPosts.length > 0 ? (
+      listedPosts.map((post) => <PostCard post={post} />)
+    ) : (
+      <p class="empty-state">这一页暂时没有更多文章。</p>
+    )}
+  </section>
+
+  {totalPages > 1 && (
+    <nav class="pagination" aria-label="分页导航">
+      <a class="page-btn" href={prevUrl || '#'} aria-disabled={prevUrl ? undefined : 'true'}>
+        ← 上一页
+      </a>
+      <span class="page-indicator">{currentPage} / {totalPages}</span>
+      <a class="page-btn" href={nextUrl || '#'} aria-disabled={nextUrl ? undefined : 'true'}>
+        下一页 →
+      </a>
+    </nav>
+  )}
+</div>

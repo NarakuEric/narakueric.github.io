@@ -1,0 +1,113 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Post = CollectionEntry<'posts'>;
+
+/** 获取已发布文章，按发布日期倒序排列。开发模式下可预览草稿。 */
+export async function getPublishedPosts(): Promise<Post[]> {
+  const posts = await getCollection('posts', ({ data }) =>
+    import.meta.env.DEV ? true : !data.draft
+  );
+  return posts.sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+}
+
+/** 格式化日期：2026-12-25 */
+export function formatDate(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+/** 格式化中文日期：2026 年 12 月 25 日 */
+export function formatDateCN(date: Date): string {
+  return `${date.getFullYear()} 年 ${date.getMonth() + 1} 月 ${date.getDate()} 日`;
+}
+
+/** 估算阅读时长（分钟），兼容中英文混排 */
+export function readingTime(body: string | undefined): number {
+  if (!body) return 1;
+  const plain = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_`~\-|]/g, ' ');
+  const cjk = (plain.match(/[\u4e00-\u9fff]/g) || []).length;
+  const latin = (plain.match(/[A-Za-z0-9]+/g) || []).length;
+  return Math.max(1, Math.round(cjk / 300 + latin / 200));
+}
+
+/** 提取纯文本摘要（用于搜索与列表） */
+export function excerpt(body: string | undefined, max = 160): string {
+  if (!body) return '';
+  const plain = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#>*_`~\-|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return plain.length > max ? `${plain.slice(0, max)}…` : plain;
+}
+
+/** 分类汇总（按文章数倒序） */
+export function getCategories(posts: Post[]): { name: string; count: number }[] {
+  const map = new Map<string, number>();
+  for (const post of posts) {
+    const name = post.data.category;
+    map.set(name, (map.get(name) || 0) + 1);
+  }
+  return [...map.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'));
+}
+
+/** 标签汇总（按文章数倒序） */
+export function getTags(posts: Post[]): { name: string; count: number }[] {
+  const map = new Map<string, number>();
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      map.set(tag, (map.get(tag) || 0) + 1);
+    }
+  }
+  return [...map.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'));
+}
+
+/** 按年份归档 */
+export function getArchiveGroups(posts: Post[]): {
+  year: number;
+  posts: Post[];
+}[] {
+  const map = new Map<number, Post[]>();
+  for (const post of posts) {
+    const year = post.data.pubDate.getFullYear();
+    const list = map.get(year) || [];
+    list.push(post);
+    map.set(year, list);
+  }
+  return [...map.entries()]
+    .sort((a, b) => b[0] - a[0])
+    .map(([year, list]) => ({ year, posts: list }));
+}
+
+/** 获取上一篇 / 下一篇（时间轴上相邻文章） */
+export function getAdjacentPosts(posts: Post[], currentId: string): {
+  newer?: Post;
+  older?: Post;
+} {
+  const index = posts.findIndex((p) => p.id === currentId);
+  if (index === -1) return {};
+  return {
+    newer: posts[index - 1],
+    older: posts[index + 1],
+  };
+}
+
+/** URL 编码：用于分类/标签路径，兼容中文 */
+export function slugParam(value: string): string {
+  return encodeURIComponent(value);
+}

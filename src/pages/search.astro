@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="搜索" description="全文搜索博客文章" activeNav="">
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Search</span>
+      <h1 class="page-title">搜索</h1>
+      <p class="page-subtitle">输入关键词，即时检索标题、摘要、分类、标签与正文内容。</p>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="试试搜索「Markdown」「设计」或「自动化」…"
+          autocomplete="off"
+          aria-label="搜索文章"
+        />
+      </div>
+      <p class="search-hint">支持空格分隔多个关键词（同时命中）；按 / 快速聚焦输入框。</p>
+    </header>
+
+    <div id="search-status" class="search-status" aria-live="polite"></div>
+    <div id="search-results" class="search-results"></div>
+    <div id="search-empty" class="search-empty" hidden>没有找到匹配的文章，换个关键词试试。</div>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ indexUrl: `${import.meta.env.BASE_URL}search-index.json` }}>
+  const input = document.getElementById('search-input');
+  const statusEl = document.getElementById('search-status');
+  const resultsEl = document.getElementById('search-results');
+  const emptyEl = document.getElementById('search-empty');
+
+  let items = [];
+  let loaded = false;
+
+  const escapeHTML = (value) =>
+    value.replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    })[c]);
+
+  const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  function highlight(text, terms) {
+    if (!terms.length) return escapeHTML(text);
+    const pattern = new RegExp(`(${terms.map(escapeRegExp).join('|')})`, 'gi');
+    return escapeHTML(text).replace(pattern, '<mark>$1</mark>');
+  }
+
+  function buildSnippet(content, description, terms) {
+    const source = description || content;
+    const lower = source.toLowerCase();
+    let pos = -1;
+    for (const term of terms) {
+      pos = lower.indexOf(term.toLowerCase());
+      if (pos !== -1) break;
+    }
+    if (pos === -1) return source.slice(0, 130) + (source.length > 130 ? '…' : '');
+    const start = Math.max(0, pos - 50);
+    const end = Math.min(source.length, pos + 130);
+    return (start > 0 ? '…' : '') + source.slice(start, end) + (end < source.length ? '…' : '');
+  }
+
+  function render(query) {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      statusEl.textContent = loaded ? `已索引 ${items.length} 篇文章` : '正在加载索引…';
+      resultsEl.innerHTML = '';
+      emptyEl.hidden = true;
+      return;
+    }
+
+    const terms = [...new Set(trimmed.toLowerCase().split(/\s+/).filter(Boolean))];
+    const matched = items.filter((item) => {
+      const haystack = [
+        item.title,
+        item.description,
+        item.category,
+        item.tags.join(' '),
+        item.content,
+      ].join(' ').toLowerCase();
+      return terms.every((term) => haystack.includes(term));
+    });
+
+    statusEl.textContent = `找到 ${matched.length} 篇匹配文章`;
+    emptyEl.hidden = matched.length > 0;
+    resultsEl.innerHTML = matched.map((item) => {
+      const snippet = buildSnippet(item.content, item.description, terms);
+      return `
+        <article class="search-result">
+          <a href="${item.url}">
+            <div class="post-meta" style="margin-top:0;margin-bottom:8px">
+              <time>${item.date}</time>
+              <span class="dot">·</span>
+              <span>${highlight(item.category, terms)}</span>
+              <span class="dot">·</span>
+              <span>约 ${item.readingTime} 分钟</span>
+            </div>
+            <h2 class="search-result-title">${highlight(item.title, terms)}</h2>
+            <p class="search-result-snippet">${highlight(snippet, terms)}</p>
+          </a>
+        </article>`;
+    }).join('');
+  }
+
+  input.addEventListener('input', () => render(input.value));
+
+  document.addEventListener('keydown', (event) => {
+    const tag = document.activeElement?.tagName;
+    if (event.key === '/' && document.activeElement !== input && !['INPUT', 'TEXTAREA'].includes(tag)) {
+      event.preventDefault();
+      input.focus();
+    }
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  input.value = params.get('q') || '';
+
+  fetch(indexUrl)
+    .then((res) => {
+      if (!res.ok) throw new Error('索引加载失败');
+      return res.json();
+    })
+    .then((data) => {
+      items = data;
+      loaded = true;
+      render(input.value);
+    })
+    .catch(() => {
+      statusEl.textContent = '搜索索引加载失败，请刷新页面重试。';
+    });
+</script>
