@@ -1,10 +1,11 @@
 ---
 title: "HCIE R&S Lab1 拓扑图集"
-description: "HCIE R&S Lab1 拓扑图集：网络实验配置与拓扑记录，来自 Huawei-Datacom/Experiment/HCIE R&S-Lab。"
+description: "HCIE R&S Lab1 拓扑图集：网络技术笔记，来自 Huawei-Datacom/Experiment/HCIE R&S-Lab。"
 pubDate: 2026-05-13
 category: "HCIE R&S"
 tags: [实验笔记, 华为, HCIE, BGP, IS-IS, MPLS, LDP, IPv6]
 type: note
+noteKind: experiment
 series: "Huawei-Datacom/Experiment/HCIE R&S-Lab"
 source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/hcie-r-s-lab1-topology.md"
 ---

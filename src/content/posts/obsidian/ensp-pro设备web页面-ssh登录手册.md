@@ -1,10 +1,11 @@
 ---
 title: eNSP Pro 设备 Web 页面与 SSH 登录手册
-description: eNSP Pro 设备 Web 页面与 SSH 登录手册：网络实验配置与拓扑记录，来自 Huawei-Datacom/Experiment。
+description: eNSP Pro 设备 Web 页面与 SSH 登录手册：网络技术笔记，来自 Huawei-Datacom/Experiment。
 pubDate: 2026-10-06
 category: 华为 Datacom 实验
 tags: [实验笔记, 华为, VLAN, SSH]
 type: note
+noteKind: experiment
 series: Huawei-Datacom/Experiment
 source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/ensp-pro设备web页面-ssh登录手册.md"
 ---

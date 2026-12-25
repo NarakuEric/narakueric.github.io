@@ -126,6 +126,19 @@ export function filterByType(posts: Post[], type: Post['data']['type']): Post[] 
   return posts.filter((post) => post.data.type === type);
 }
 
+/** 按笔记子类筛选 */
+export function filterByNoteKind(
+  posts: Post[],
+  kind: 'experiment' | 'theory'
+): Post[] {
+  return posts.filter((post) => post.data.type === 'note' && (post.data.noteKind ?? 'experiment') === kind);
+}
+
+/** 笔记子类显示名 */
+export function noteKindLabel(kind: 'experiment' | 'theory' | undefined): string {
+  return kind === 'theory' ? '理论笔记' : '实验笔记';
+}
+
 /** 按系列（笔记目录）分组 */
 export function getSeriesGroups(posts: Post[]): {
   name: string;

@@ -3,10 +3,11 @@ export const siteConfig = {
   author: 'nailuowu',
   tagline: '慢下来，写点值得留下的东西。',
   description:
-    '记录网络工程实验笔记、EVE-NG Lab Exam 项目更新，以及技术与生活中的细碎观察。',
+    '记录网络工程实验笔记、理论笔记与 EVE-NG Lab Exam 项目更新。',
   nav: [
     { label: '文章', href: '/', match: 'posts' },
-    { label: '实验笔记', href: '/notes/', match: 'notes' },
+    { label: '实验笔记', href: '/notes/experiment/', match: 'experiment' },
+    { label: '理论笔记', href: '/notes/theory/', match: 'theory' },
     { label: '更新日志', href: '/changelog/', match: 'changelog' },
     { label: '分类', href: '/categories/', match: 'categories' },
     { label: '标签', href: '/tags/', match: 'tags' },

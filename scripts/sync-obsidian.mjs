@@ -135,8 +135,22 @@ function deriveCategory(rel) {
   return path.dirname(p) || '网络实验';
 }
 
-function deriveTags(rel, body) {
-  const tags = new Set(['实验笔记']);
+/**
+ * 区分实验笔记与理论笔记：
+ * - 优先读取 Obsidian 笔记 frontmatter 的 noteKind / type（theory 或 理论）
+ * - 或放在名为「理论」/「Theory」的目录下
+ * - 其余默认实验笔记
+ */
+function deriveNoteKind(rel, fm) {
+  const explicit = String(fm.noteKind || fm.type || '').toLowerCase();
+  if (explicit === 'theory' || explicit === '理论') return 'theory';
+  if (explicit === 'experiment' || explicit === '实验') return 'experiment';
+  if (/(^|\/)(理论|theory)(\/|$)/i.test(rel.replace(/\\/g, '/'))) return 'theory';
+  return 'experiment';
+}
+
+function deriveTags(rel, body, noteKind) {
+  const tags = new Set([noteKind === 'theory' ? '理论笔记' : '实验笔记']);
   const lower = rel.toLowerCase();
   if (lower.includes('huawei') || lower.includes('ensp')) tags.add('华为');
   if (lower.includes('h3c')) tags.add('H3C');
@@ -166,7 +180,7 @@ function makeDescription(title, series, body) {
   // 优先取一段完整的中文说明句，避免把设备名列表当成摘要
   const sentence = plain.match(/[^。！？]{12,100}[。！？]/);
   if (sentence) return sentence[0].trim();
-  return `${title}：网络实验配置与拓扑记录，来自 ${series}。`;
+  return `${title}：网络技术笔记，来自 ${series}。`;
 }
 
 function copyImageIfNeeded(src, dest) {
@@ -254,8 +268,9 @@ function buildPost(rel, raw, stat, usedSlugs) {
   while (usedSlugs.has(slug)) slug = `${baseSlug}-${n++}`;
   usedSlugs.add(slug);
 
+  const noteKind = deriveNoteKind(rel, fm);
   const category = fm.category || deriveCategory(rel);
-  const tags = Array.isArray(fm.tags) ? fm.tags : deriveTags(rel, body);
+  const tags = Array.isArray(fm.tags) ? fm.tags : deriveTags(rel, body, noteKind);
   const pubDate = fm.pubDate || stat.mtime.toISOString().slice(0, 10);
   const sourceUrl = `https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/${slug}.md`;
   const series = path.dirname(rel) || '根目录';
@@ -269,6 +284,7 @@ function buildPost(rel, raw, stat, usedSlugs) {
     `category: ${yamlValue(category)}`,
     `tags: [${tags.map((t) => yamlValue(t)).join(', ')}]`,
     'type: note',
+    `noteKind: ${noteKind}`,
     `series: ${yamlValue(series)}`,
     `source: ${yamlValue(sourceUrl)}`,
     '---',

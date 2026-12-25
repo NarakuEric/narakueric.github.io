@@ -4,7 +4,7 @@ import PostListing from '../components/PostListing.astro';
 import { getPublishedPosts } from '../lib/posts';
 import { siteConfig } from '../lib/site';
 
-const posts = await getPublishedPosts();
+const posts = (await getPublishedPosts()).filter((p) => p.data.type !== 'changelog');
 const totalPages = Math.max(1, Math.ceil(posts.length / siteConfig.pageSize));
 ---
 

@@ -100,7 +100,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <article class="search-result">
           <a href="${item.url}">
             <div class="post-meta" style="margin-top:0;margin-bottom:8px">
-              ${item.type === 'note' ? '<span class="type-badge">实验笔记</span>' : item.type === 'changelog' ? '<span class="type-badge">更新日志</span>' : ''}
+              ${item.type === 'note' ? `<span class="type-badge">${item.noteKind === 'theory' ? '理论笔记' : '实验笔记'}</span>` : item.type === 'changelog' ? '<span class="type-badge">更新日志</span>' : ''}
               <time>${item.date}</time>
               <span class="dot">·</span>
               <span>${highlight(item.category, terms)}</span>

@@ -9,6 +9,7 @@ export async function GET() {
     category: post.data.category,
     tags: post.data.tags,
     type: post.data.type,
+    noteKind: post.data.noteKind ?? 'experiment',
     series: post.data.series ?? '',
     date: post.data.pubDate.toISOString().slice(0, 10),
     readingTime: readingTime(post.body),

@@ -23,8 +23,10 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
     cover: z.string().optional(),
-    /** 内容类型：手写文章 / 实验笔记 / 项目更新日志 */
+    /** 内容类型：手写文章 / 笔记 / 项目更新日志 */
     type: z.enum(['post', 'note', 'changelog']).default('post'),
+    /** 笔记子类：实验笔记 / 理论笔记 */
+    noteKind: z.enum(['experiment', 'theory']).optional(),
     /** 笔记所属系列（如 Huawei-Datacom/Experiment/HCIE R&S-Lab） */
     series: z.string().optional(),
     /** 原始来源链接（Obsidian 笔记或 GitHub Release） */

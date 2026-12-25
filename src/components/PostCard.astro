@@ -3,6 +3,7 @@ import {
   countCodeBlocks,
   formatDate,
   formatSeries,
+  noteKindLabel,
   readingTime,
   slugParam,
   type Post,
@@ -13,13 +14,18 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, category, tags, updatedDate, type, series } = post.data;
+const { title, description, pubDate, category, tags, updatedDate, type, noteKind, series } = post.data;
 const href = `/posts/${post.id}/`;
 const summary = description || '';
-const typeLabel = type === 'note' ? '实验笔记' : type === 'changelog' ? '更新日志' : '';
+const typeLabel =
+  type === 'note'
+    ? noteKindLabel(noteKind)
+    : type === 'changelog'
+      ? '更新日志'
+      : '';
 const codeCount = type === 'note' ? countCodeBlocks(post.body) : 0;
 const visibleTags = tags.filter(
-  (tag) => tag !== category && tag !== typeLabel
+  (tag) => tag !== category && tag !== '实验笔记' && tag !== '理论笔记' && tag !== '更新日志'
 );
 const seriesLabel = formatSeries(series);
 ---

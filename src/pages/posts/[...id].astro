@@ -7,6 +7,7 @@ import {
   formatSeries,
   getAdjacentPosts,
   getPublishedPosts,
+  noteKindLabel,
   readingTime,
   slugParam,
 } from '../../lib/posts';
@@ -21,7 +22,7 @@ export async function getStaticPaths() {
 
 const { post, adjacent } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, pubDate, updatedDate, category, tags, cover, source, series, type } =
+const { title, description, pubDate, updatedDate, category, tags, cover, source, series, type, noteKind } =
   post.data;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
@@ -29,7 +30,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 <BaseLayout
   title={title}
   description={description}
-  activeNav={type === 'note' ? 'notes' : type === 'changelog' ? 'changelog' : 'posts'}
+  activeNav={type === 'note' ? (noteKind === 'theory' ? 'theory' : 'experiment') : type === 'changelog' ? 'changelog' : 'posts'}
   canonicalPath={`/posts/${post.id}/`}
 >
   <div class="container article-layout">
@@ -40,7 +41,9 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
           <span>/</span>
           {type === 'note' ? (
             <>
-              <a href="/notes/">实验笔记</a>
+              <a href={noteKind === 'theory' ? '/notes/theory/' : '/notes/experiment/'}>
+                {noteKindLabel(noteKind)}
+              </a>
               {series && (
                 <>
                   <span>/</span>

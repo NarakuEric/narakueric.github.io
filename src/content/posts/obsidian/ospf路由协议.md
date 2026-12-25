@@ -5,6 +5,7 @@ pubDate: 2026-04-08
 category: 华为 Datacom
 tags: [实验笔记, 华为, OSPF, IPv6]
 type: note
+noteKind: experiment
 series: Huawei-Datacom
 source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/ospf路由协议.md"
 ---

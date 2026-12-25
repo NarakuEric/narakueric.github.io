@@ -12,11 +12,17 @@ interface Props {
 
 const { posts, currentPage, totalPages, showHero = false } = Astro.props;
 const allPosts = await getPublishedPosts();
-const noteCount = allPosts.filter((p) => p.data.type === 'note').length;
+// 首页与分页只展示文章与笔记，不混入项目更新日志
+const feedPosts = allPosts.filter((p) => p.data.type !== 'changelog');
+const experimentCount = allPosts.filter(
+  (p) => p.data.type === 'note' && (p.data.noteKind ?? 'experiment') === 'experiment'
+).length;
+const theoryCount = allPosts.filter(
+  (p) => p.data.type === 'note' && p.data.noteKind === 'theory'
+).length;
+const articleCount = feedPosts.filter((p) => p.data.type === 'post').length;
 const changelogCount = allPosts.filter((p) => p.data.type === 'changelog').length;
-const featured = showHero
-  ? allPosts.find((post) => post.data.featured) ?? allPosts[0]
-  : undefined;
+const featured = showHero ? allPosts.find((post) => post.data.featured) : undefined;
 const listedPosts = featured ? posts.filter((post) => post.id !== featured.id) : posts;
 const prevUrl = currentPage === 2 ? '/' : currentPage > 2 ? `/page/${currentPage - 1}/` : '';
 const nextUrl = currentPage < totalPages ? `/page/${currentPage + 1}/` : '';
@@ -29,9 +35,9 @@ const nextUrl = currentPage < totalPages ? `/page/${currentPage + 1}/` : '';
       <h1 class="hero-title">{siteConfig.tagline}</h1>
       <p class="hero-tagline">{siteConfig.description}</p>
       <div class="hero-meta">
-        <span>{allPosts.length} 篇文章</span>
-        <span>{noteCount} 篇实验笔记</span>
-        <span>{changelogCount} 条更新日志</span>
+        <span>{articleCount} 篇文章</span>
+        <span>{experimentCount} 篇实验笔记</span>
+        <span>{theoryCount} 篇理论笔记</span>
         <a href="/archive/">浏览归档 →</a>
       </div>
     </div>
@@ -41,11 +47,20 @@ const nextUrl = currentPage < totalPages ? `/page/${currentPage + 1}/` : '';
 <div class="container">
   {showHero && (
     <div class="topic-grid">
-      <a href="/notes/" class="topic-card">
+      <a href="/notes/experiment/" class="topic-card">
         <span class="eyebrow">Lab Notebook</span>
         <h2 class="topic-card-title">实验笔记 →</h2>
         <p class="topic-card-desc">
-          {noteCount} 篇网络工程实验记录，涵盖华为 Datacom、HCIE、Huawei ICT 大赛、H3C 与 Cisco，含拓扑图与设备配置。
+          {experimentCount} 篇设备实验与配置记录，含拓扑图与命令行。
+        </p>
+      </a>
+      <a href="/notes/theory/" class="topic-card">
+        <span class="eyebrow">Theory Notes</span>
+        <h2 class="topic-card-title">理论笔记 →</h2>
+        <p class="topic-card-desc">
+          {theoryCount > 0
+            ? `${theoryCount} 篇协议原理与概念梳理。`
+            : '协议原理、概念梳理与技术总结，持续整理中。'}
         </p>
       </a>
       <a href="/changelog/" class="topic-card">
@@ -75,8 +90,8 @@ const nextUrl = currentPage < totalPages ? `/page/${currentPage + 1}/` : '';
 
   <section class="post-list" aria-label="文章列表">
     <div class="section-heading">
-      <h2>{showHero ? '最新内容' : `文章 · 第 ${currentPage} 页`}</h2>
-      <span class="count">共 {allPosts.length} 篇</span>
+      <h2>{showHero ? '最新文章' : `文章 · 第 ${currentPage} 页`}</h2>
+      <span class="count">共 {feedPosts.length} 篇</span>
     </div>
     {listedPosts.length > 0 ? (
       listedPosts.map((post) => <PostCard post={post} />)

@@ -1,0 +1,58 @@
+---
+import PostCard from './PostCard.astro';
+import {
+  filterByNoteKind,
+  formatSeries,
+  getPublishedPosts,
+  getSeriesGroups,
+} from '../lib/posts';
+
+interface Props {
+  kind: 'experiment' | 'theory';
+}
+
+const { kind } = Astro.props;
+const isTheory = kind === 'theory';
+const notes = filterByNoteKind(await getPublishedPosts(), kind);
+const groups = getSeriesGroups(notes);
+---
+
+<header class="page-head">
+  <span class="eyebrow">{isTheory ? 'Theory Notes' : 'Lab Notebook'}</span>
+  <h1 class="page-title">{isTheory ? '理论笔记' : '实验笔记'}</h1>
+  <p class="page-subtitle">
+    {isTheory
+      ? '协议原理、概念梳理与技术总结，与实验笔记分开归档，便于系统复习。'
+      : '从 Obsidian 同步的网络工程实验记录，保留原始拓扑图、设备配置与命令输出，便于检索与复盘。'}
+    {notes.length > 0 && ` 共 ${notes.length} 篇，覆盖 ${groups.length} 个系列。`}
+  </p>
+  <div class="series-nav">
+    <a href="/notes/experiment/">实验笔记</a>
+    <a href="/notes/theory/">理论笔记</a>
+    {groups.map((group, index) => (
+      <a href={`#series-${index}`}>{formatSeries(group.name)} · {group.posts.length}</a>
+    ))}
+  </div>
+</header>
+
+{notes.length > 0 ? (
+  groups.map((group, index) => (
+    <section class="series-group" id={`series-${index}`}>
+      <div class="series-head">
+        <h2>{formatSeries(group.name)}</h2>
+        <span class="count">{group.posts.length} 篇</span>
+      </div>
+      <div class="post-list post-list--plain">
+        {group.posts.map((post) => <PostCard post={post} />)}
+      </div>
+    </section>
+  ))
+) : (
+  <div class="empty-state">
+    <p>暂无{isTheory ? '理论笔记' : '实验笔记'}。</p>
+    <p style="margin-top: 12px; font-size: 0.9rem">
+      在 Obsidian 笔记的 frontmatter 中添加 <code>noteKind: theory</code>（或放入「理论」/「Theory」目录），
+      再运行 <code>npm run sync:notes</code> 即可同步到这里。
+    </p>
+  </div>
+)}

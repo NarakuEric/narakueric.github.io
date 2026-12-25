@@ -5,6 +5,7 @@ pubDate: 2026-05-06
 category: Huawei ICT 大赛
 tags: [实验笔记, 华为, Huawei ICT 大赛, OSPF, BGP, VLAN, MSTP, MPLS]
 type: note
+noteKind: experiment
 series: Huawei-Datacom/Experiment/Huawei-ICT大赛
 source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/huawei-ict-china-2022.md"
 ---

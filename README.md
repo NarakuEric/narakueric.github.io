@@ -8,11 +8,12 @@
 
 ## 内容组成
 
-| 栏目 | 路径 | 来源 |
-| --- | --- | --- |
-| 文章 | `/` | 手写 `.md` 文章 |
-| 实验笔记 | `/notes/` | Obsidian 笔记库 `O:/Obsidian/计算机网络` 自动转换同步 |
-| 更新日志 | `/changelog/` | `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases 自动同步 |
+| 栏目 | 路径 | 来源 | 更新方式 |
+| --- | --- | --- | --- |
+| 文章 | `/` | 手写 `.md` 文章（不含更新日志） | Git 提交即发布 |
+| 实验笔记 | `/notes/experiment/` | Obsidian 笔记库 `O:/Obsidian/计算机网络` | 本地脚本手动同步（可配置定时） |
+| 理论笔记 | `/notes/theory/` | Obsidian 中标记 `noteKind: theory` 的笔记 | 同上，自动进入该栏目 |
+| 更新日志 | `/changelog/` | `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases | GitHub Actions 每 6 小时自动同步 |
 
 针对网络工程实验笔记的特点做了专门适配：
 
@@ -53,11 +54,11 @@ Astro 7 · Content Collections（astro/zod 校验）· Shiki 双主题 · @astro
 │   ├── sync-obsidian.mjs       # Obsidian -> Markdown 同步脚本
 │   └── sync-releases.mjs       # GitHub Releases -> 更新日志同步脚本
 ├── src/
-│   ├── components/             # PostCard / PostListing
+│   ├── components/             # PostCard / PostListing / NotesListing
 │   ├── content/
 │   │   └── posts/
 │   │       ├── *.md            # 手写文章
-│   │       ├── obsidian/*.md   # 同步的实验笔记
+│   │       ├── obsidian/*.md   # 同步的笔记（含 noteKind 区分）
 │   │       └── changelog/*.md  # 同步的项目更新日志
 │   ├── content.config.ts       # frontmatter schema
 │   ├── layouts/BaseLayout.astro
@@ -65,7 +66,8 @@ Astro 7 · Content Collections（astro/zod 校验）· Shiki 双主题 · @astro
 │   ├── pages/
 │   │   ├── index.astro         # 首页
 │   │   ├── page/[page].astro   # 分页
-│   │   ├── notes.astro         # 实验笔记总览（按系列分组）
+│   │   ├── notes.astro         # 笔记总览
+│   │   ├── notes/experiment.astro · notes/theory.astro  # 两类笔记分栏
 │   │   ├── changelog.astro     # 更新日志（按版本号倒序）
 │   │   ├── posts/[...id].astro # 文章详情（支持子目录）
 │   │   ├── categories/ · tags/ · archive.astro · search.astro · about.astro
@@ -102,12 +104,25 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
 ```
 
 转换规则：
-- 跳过空文件；自动补全 frontmatter（标题、日期、分类、系列、标签、类型）
+- 跳过空文件；自动补全 frontmatter（标题、日期、分类、系列、标签、类型、`noteKind`）
+- **实验笔记 / 理论笔记区分**：默认 `noteKind: experiment`；在 Obsidian 笔记顶部加上以下 frontmatter 即归入理论笔记，或把笔记放进名为 `理论` / `Theory` 的目录：
+
+  ```markdown
+  ---
+  noteKind: theory
+  ---
+  ```
+
 - `![[../../Image/xxx.png]]` → 复制图片到 `public/notes/images/` 并改写为 `/notes/images/xxx.png`
 - `[[...]]` 双链 → 转为可读文本，避免失效链接
 - 40MB+ 的任务手册 PDF 不复制到仓库，仅保留引用说明
 - 通过 `.sync/obsidian-manifest.json` 记录哈希，重复运行不会重复生成；源笔记删除时对应文章一并清理
 - 泛标题（如 `Topology`、`未命名`）在脚本的 `TITLE_OVERRIDES` 中映射为清晰标题
+
+**关于自动同步笔记**：GitHub Actions 无法直接读取本机的 `O:` 盘，因此默认需要手动执行 `npm run sync:notes`。若希望自动同步，有两种方式：
+
+1. 在本机配置定时任务（Windows 任务计划程序或 WorkBuddy 定时自动化），定期在 `W:\WorkBuddy\留白博客` 执行 `npm run sync:notes -- --push`。
+2. 用 Obsidian Git 插件把笔记库推送到 GitHub 私有仓库，再由博客仓库的 Actions 拉取并转换（完全云端自动化）。
 
 ---
 
@@ -164,6 +179,6 @@ type: post          # post | note | changelog
 | 站点名称、标语、导航、项目链接、分页大小 | `src/lib/site.ts` |
 | 配色、字体、间距、代码块与灯箱样式 | `src/styles/global.css` 顶部变量 |
 | 站点 URL、代码高亮主题 | `astro.config.mjs` |
-| frontmatter 字段规则 | `src/content.config.ts` |
-| Obsidian 标题映射与分类/标签规则 | `scripts/sync-obsidian.mjs` |
+| frontmatter 字段规则（含 `noteKind`） | `src/content.config.ts` |
+| Obsidian 标题映射、笔记分类与标签规则 | `scripts/sync-obsidian.mjs` |
 | 关于页内容 | `src/pages/about.astro` |

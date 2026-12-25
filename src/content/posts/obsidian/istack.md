@@ -5,6 +5,7 @@ pubDate: 2026-05-26
 category: 华为 Datacom 实验
 tags: [实验笔记, 华为, iStack]
 type: note
+noteKind: experiment
 series: Huawei-Datacom/Experiment
 source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/istack.md"
 ---
