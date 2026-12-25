@@ -49,7 +49,10 @@ jobs:
         env:
           OBSIDIAN_VAULT: vault
           OBSIDIAN_IMAGES: vault/Image
-        run: node scripts/sync-obsidian.mjs >> "$GITHUB_OUTPUT"
+        run: |
+          output=$(node scripts/sync-obsidian.mjs)
+          echo "$output"
+          echo "$output" | grep '^changed=' >> "$GITHUB_OUTPUT"
 
       - name: Commit changes
         if: steps.sync.outputs.changed == 'true'
