@@ -119,10 +119,21 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
 - 通过 `.sync/obsidian-manifest.json` 记录哈希，重复运行不会重复生成；源笔记删除时对应文章一并清理
 - 泛标题（如 `Topology`、`未命名`）在脚本的 `TITLE_OVERRIDES` 中映射为清晰标题
 
-**关于自动同步笔记**：GitHub Actions 无法直接读取本机的 `O:` 盘，因此默认需要手动执行 `npm run sync:notes`。若希望自动同步，有两种方式：
+### 云端自动同步（已启用）
 
-1. 在本机配置定时任务（Windows 任务计划程序或 WorkBuddy 定时自动化），定期在 `W:\WorkBuddy\留白博客` 执行 `npm run sync:notes -- --push`。
-2. 用 Obsidian Git 插件把笔记库推送到 GitHub 私有仓库，再由博客仓库的 Actions 拉取并转换（完全云端自动化）。
+流程：`Obsidian 写笔记 → Obsidian Git 插件推送到私有仓库 nailuowu/obsidian-notes → 博客 Actions 每 20 分钟拉取并转换 → 自动部署`。
+
+一次性配置：
+
+1. 在 GitHub 创建**私有**仓库 `nailuowu/obsidian-notes`（不要初始化 README），把 `O:\Obsidian\计算机网络` 的初始提交推送到 `main`。
+2. 在 Obsidian 安装并启用 **Git** 插件（Vinzent03/obsidian-git），设置：
+   - Remote URL：`https://github.com/nailuowu/obsidian-notes.git`
+   - Branch：`main`
+   - 开启 `Automatic commit-and-sync`（建议每 10 分钟）与 `Auto pull on startup`
+3. 生成可读取该私有仓库的 PAT（fine-grained token，仅授予 `obsidian-notes` 的 `Contents: Read-only`），在博客仓库 **Settings → Secrets and variables → Actions** 添加密钥 `OBSIDIAN_VAULT_TOKEN`。
+4. 在博客仓库 Actions 页面可手动运行 `Sync Obsidian Notes` 验证；之后每 20 分钟自动检查一次，有变更才提交并部署。
+
+> 笔记库内的 `Image/` 是从 `O:\Obsidian\Image` 复制的拓扑图副本；`.gitignore` 排除了 147MB 的 `任务手册/` PDF。Obsidian 笔记新增/修改后，插件会自动推送，无需手动运行脚本。
 
 ---
 

@@ -195,9 +195,13 @@ function copyImageIfNeeded(src, dest) {
 
 function resolvePath(noteDir, target) {
   const clean = decodeURIComponent(target.split('|')[0].trim());
+  const base = path.basename(clean);
+  // 云端 Actions 中笔记库位于 ./vault，图片已随库复制到 vault/Image
+  // 本地运行时也可回退到外置的 O:/Obsidian/Image
   const candidates = [
     path.resolve(noteDir, clean),
-    path.resolve(IMAGE_DIR, path.basename(clean)),
+    path.resolve(VAULT, 'Image', base),
+    path.resolve(IMAGE_DIR, base),
     path.resolve(VAULT, clean),
   ];
   return candidates.find((p) => fs.existsSync(p));

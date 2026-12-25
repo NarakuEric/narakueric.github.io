@@ -1,0 +1,96 @@
+name: Sync Obsidian Notes
+
+# 把私有 Obsidian 笔记仓库同步为博客上的 Markdown 文章，并自动部署
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [obsidian-sync]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync Notes
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+    steps:
+      - name: Checkout blog
+        uses: actions/checkout@v4
+
+      - name: Checkout private Obsidian vault
+        uses: actions/checkout@v4
+        with:
+          repository: nailuowu/obsidian-notes
+          ref: main
+          token: ${{ secrets.OBSIDIAN_VAULT_TOKEN }}
+          path: ${{ runner.temp }}/vault
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Convert and sync notes
+        id: sync
+        env:
+          OBSIDIAN_VAULT: ${{ runner.temp }}/vault
+          OBSIDIAN_IMAGES: ${{ runner.temp }}/vault/Image
+        run: npm run sync:notes >> "$GITHUB_OUTPUT"
+
+      - name: Commit changes
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/posts/obsidian public/notes/images .sync
+          git diff --cached --quiet || git commit -m "chore(sync): 从 Obsidian 同步笔记"
+          git push
+
+  deploy:
+    name: Build & Deploy
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout blog
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
