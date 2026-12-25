@@ -349,9 +349,10 @@ function main() {
     changed.push(`${post.title} -> ${post.slug}.md`);
   }
 
-  // 清理源笔记已删除的对应文章
+  // 清理源笔记已删除且不再被任何条目引用的文章（避免「移动笔记」时误删新位置的文章）
+  const activeTargets = new Set(Object.values(nextManifest).map((item) => item.target));
   for (const [rel, info] of Object.entries(manifest)) {
-    if (!nextManifest[rel]) {
+    if (!nextManifest[rel] && !activeTargets.has(info.target)) {
       const target = path.join(POSTS_DIR, info.target);
       if (fs.existsSync(target)) fs.unlinkSync(target);
       changed.push(`删除失效文章 -> ${info.target}`);
