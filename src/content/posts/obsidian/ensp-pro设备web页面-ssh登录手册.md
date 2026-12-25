@@ -7,7 +7,7 @@ tags: [实验笔记, 华为, VLAN, SSH]
 type: note
 noteKind: experiment
 series: Huawei-Datacom/Experiment
-source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/ensp-pro设备web页面-ssh登录手册.md"
+source: "https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/ensp-pro设备web页面-ssh登录手册.md"
 ---
 
 ## Topology

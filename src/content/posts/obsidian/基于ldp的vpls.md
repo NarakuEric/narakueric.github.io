@@ -7,7 +7,7 @@ tags: [实验笔记, 华为, VLAN, MPLS, LDP, VPLS]
 type: note
 noteKind: experiment
 series: Huawei-Datacom/Experiment
-source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/基于ldp的vpls.md"
+source: "https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/基于ldp的vpls.md"
 ---
 
 在骨干网PE之间部署IGP协议实现互通；

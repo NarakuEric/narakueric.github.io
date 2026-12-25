@@ -5,7 +5,7 @@ pubDate: 2026-12-23
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]
 type: changelog
-source: "https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/tag/v3.0.4"
+source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/tag/v3.0.4"
 ---
 
 ## v3.0.4
@@ -30,10 +30,10 @@ typecheck（含 UI 规范守卫）与 Web 构建通过；mock EVE + 隔离数据
 
 - 版本：`v3.0.4`
 - 发布时间：2026-12-23T19:33:50Z
-- [查看 GitHub Release](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/tag/v3.0.4)
+- [查看 GitHub Release](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/tag/v3.0.4)
 
 **下载附件**
 
-- [EVE-NG-Lab-Exam-Web-3.0.4+20261224-0330.zip](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/download/v3.0.4/EVE-NG-Lab-Exam-Web-3.0.4%2B20261224-0330.zip)
-- [EVE-NG.Lab.Exam.3.0.4.exe](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/download/v3.0.4/EVE-NG.Lab.Exam.3.0.4.exe)
-- [EVE-NG.Lab.Exam.Setup.3.0.4.exe](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/download/v3.0.4/EVE-NG.Lab.Exam.Setup.3.0.4.exe)
+- [EVE-NG-Lab-Exam-Web-3.0.4+20261224-0330.zip](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/download/v3.0.4/EVE-NG-Lab-Exam-Web-3.0.4%2B20261224-0330.zip)
+- [EVE-NG.Lab.Exam.3.0.4.exe](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/download/v3.0.4/EVE-NG.Lab.Exam.3.0.4.exe)
+- [EVE-NG.Lab.Exam.Setup.3.0.4.exe](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/download/v3.0.4/EVE-NG.Lab.Exam.Setup.3.0.4.exe)

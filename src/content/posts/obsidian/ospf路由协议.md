@@ -7,7 +7,7 @@ tags: [实验笔记, 华为, OSPF, IPv6]
 type: note
 noteKind: experiment
 series: Huawei-Datacom
-source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/ospf路由协议.md"
+source: "https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/ospf路由协议.md"
 ---
 
 ### OSPF报文类型

@@ -7,7 +7,7 @@ tags: [实验笔记, 华为, iStack]
 type: note
 noteKind: experiment
 series: Huawei-Datacom/Experiment
-source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/istack.md"
+source: "https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/istack.md"
 ---
 
 ## Topology

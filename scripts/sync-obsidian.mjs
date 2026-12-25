@@ -280,7 +280,7 @@ function buildPost(rel, raw, stat, usedSlugs, existingPubDate) {
   const filenameDate = path.basename(rel, '.md').match(/^(\d{4}-\d{2}-\d{2})/)?.[1];
   const pubDate =
     fm.pubDate || filenameDate || existingPubDate || stat.mtime.toISOString().slice(0, 10);
-  const sourceUrl = `https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/${slug}.md`;
+  const sourceUrl = `https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/${slug}.md`;
   const series = (path.dirname(rel) || '根目录').replace(/^计算机网络\/?/, '') || '根目录';
   const description = fm.description || makeDescription(title, series, body);
 

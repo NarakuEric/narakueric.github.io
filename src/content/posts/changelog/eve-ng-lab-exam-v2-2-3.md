@@ -5,7 +5,7 @@ pubDate: 2026-12-23
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]
 type: changelog
-source: "https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/tag/v2.2.3"
+source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/tag/v2.2.3"
 ---
 
 ## v2.2.3
@@ -31,10 +31,10 @@ source: "https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/tag/v2.2.3"
 
 - 版本：`v2.2.3`
 - 发布时间：2026-12-23T00:04:35Z
-- [查看 GitHub Release](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/tag/v2.2.3)
+- [查看 GitHub Release](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/tag/v2.2.3)
 
 **下载附件**
 
-- [EVE-NG-Lab-Exam-Web-2.2.3+20261223-0801.zip](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/download/v2.2.3/EVE-NG-Lab-Exam-Web-2.2.3%2B20261223-0801.zip)
-- [EVE-NG.Lab.Exam.2.2.3.exe](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/download/v2.2.3/EVE-NG.Lab.Exam.2.2.3.exe)
-- [EVE-NG.Lab.Exam.Setup.2.2.3.exe](https://github.com/nailuowu/EVE-NG-Lab-Exam/releases/download/v2.2.3/EVE-NG.Lab.Exam.Setup.2.2.3.exe)
+- [EVE-NG-Lab-Exam-Web-2.2.3+20261223-0801.zip](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/download/v2.2.3/EVE-NG-Lab-Exam-Web-2.2.3%2B20261223-0801.zip)
+- [EVE-NG.Lab.Exam.2.2.3.exe](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/download/v2.2.3/EVE-NG.Lab.Exam.2.2.3.exe)
+- [EVE-NG.Lab.Exam.Setup.2.2.3.exe](https://github.com/NarakuEric/EVE-NG-Lab-Exam/releases/download/v2.2.3/EVE-NG.Lab.Exam.Setup.2.2.3.exe)

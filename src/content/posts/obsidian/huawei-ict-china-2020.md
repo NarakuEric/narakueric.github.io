@@ -7,7 +7,7 @@ tags: [实验笔记, 华为, Huawei ICT 大赛, OSPF, BGP, IS-IS, VLAN, MSTP]
 type: note
 noteKind: experiment
 series: Huawei-Datacom/Experiment/Huawei-ICT大赛
-source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/huawei-ict-china-2020.md"
+source: "https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/huawei-ict-china-2020.md"
 ---
 
 ### 任务手册

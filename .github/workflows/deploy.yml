@@ -36,7 +36,7 @@ jobs:
       - name: Checkout private Obsidian vault
         uses: actions/checkout@v4
         with:
-          repository: nailuowu/obsidian-notes
+          repository: NarakuEric/obsidian-notes
           ref: main
           token: ${{ secrets.OBSIDIAN_VAULT_TOKEN }}
           path: vault

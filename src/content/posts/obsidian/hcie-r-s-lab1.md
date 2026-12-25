@@ -7,7 +7,7 @@ tags: [实验笔记, 华为, HCIE, OSPF, BGP, IS-IS, VLAN, MSTP]
 type: note
 noteKind: experiment
 series: "Huawei-Datacom/Experiment/HCIE R&S-Lab"
-source: "https://github.com/nailuowu/nailuowu.github.io/blob/main/src/content/posts/obsidian/hcie-r-s-lab1.md"
+source: "https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/hcie-r-s-lab1.md"
 ---
 
 HCIE-R&S-Lab1-Topology

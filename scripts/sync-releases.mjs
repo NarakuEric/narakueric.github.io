@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 从 nailuowu/EVE-NG-Lab-Exam 的 GitHub Releases 同步更新日志到博客。
+ * 从 NarakuEric/EVE-NG-Lab-Exam 的 GitHub Releases 同步更新日志到博客。
  *
  * 用法：
  *   npm run sync:releases
@@ -15,7 +15,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = process.cwd();
-const REPO = process.env.RELEASES_REPO || 'nailuowu/EVE-NG-Lab-Exam';
+const REPO = process.env.RELEASES_REPO || 'NarakuEric/EVE-NG-Lab-Exam';
 const API = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
 const ATOM = `https://github.com/${REPO}/releases.atom`;
 const POSTS_DIR = path.join(ROOT, 'src/content/posts/changelog');
@@ -121,7 +121,7 @@ function fetchText(url, headers = {}) {
 async function fetchFromAPI() {
   const headers = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'nailuowu-blog-release-sync',
+    'User-Agent': 'NarakuEric-blog-release-sync',
     'X-GitHub-Api-Version': '2022-11-28',
   };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -132,7 +132,7 @@ async function fetchFromAPI() {
 }
 
 async function fetchFromAtom() {
-  const xml = await fetchText(ATOM, { 'User-Agent': 'nailuowu-blog-release-sync' });
+  const xml = await fetchText(ATOM, { 'User-Agent': 'NarakuEric-blog-release-sync' });
   const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) => {
     const id = entry.match(/<id>([\s\S]*?)<\/id>/)?.[1] || '';
     const tag = id.split('/').pop() || '';

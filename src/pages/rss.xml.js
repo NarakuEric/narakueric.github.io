@@ -7,7 +7,7 @@ export async function GET(context) {
   return rss({
     title: siteConfig.title,
     description: siteConfig.description,
-    site: context.site ?? 'https://nailuowu.github.io',
+    site: context.site ?? 'https://narakueric.github.io',
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description ?? excerpt(post.body, 160),

@@ -2,7 +2,7 @@
 
 一个简约、克制、以阅读体验为核心的静态个人博客。所有内容都是 `src/content/posts/` 下的 `.md` 文件，**提交 Markdown 即自动发布**，无需后台或数据库。
 
-线上地址：<https://nailuowu.github.io>
+线上地址：<https://narakueric.github.io>
 
 ---
 
@@ -13,7 +13,7 @@
 | 文章 | `/` | 手写 `.md` 文章（不含更新日志） | Git 提交即发布 |
 | 实验笔记 | `/notes/experiment/` | Obsidian 笔记库 `O:/Obsidian` | 云端自动同步（也可本地手动同步） |
 | 理论笔记 | `/notes/theory/` | Obsidian 中标记 `noteKind: theory` 的笔记 | 同上，自动进入该栏目 |
-| 更新日志 | `/changelog/` | `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases | GitHub Actions 每 20 分钟随部署同步 |
+| 更新日志 | `/changelog/` | `NarakuEric/EVE-NG-Lab-Exam` 的 GitHub Releases | GitHub Actions 每 20 分钟随部署同步 |
 
 针对网络工程实验笔记的特点做了专门适配：
 
@@ -120,13 +120,13 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
 
 ### 云端自动同步（已启用）
 
-流程：`Obsidian 写笔记 → Obsidian Git 插件推送到私有仓库 nailuowu/obsidian-notes → 博客 Actions 每 20 分钟拉取并转换 → 自动部署`。
+流程：`Obsidian 写笔记 → Obsidian Git 插件推送到私有仓库 NarakuEric/obsidian-notes → 博客 Actions 每 20 分钟拉取并转换 → 自动部署`。
 
 一次性配置：
 
-1. 在 GitHub 创建**私有**仓库 `nailuowu/obsidian-notes`（不要初始化 README），把 vault 根目录 `O:\Obsidian` 的初始提交推送到 `main`。
+1. 在 GitHub 创建**私有**仓库 `NarakuEric/obsidian-notes`（不要初始化 README），把 vault 根目录 `O:\Obsidian` 的初始提交推送到 `main`。
 2. 在 Obsidian 安装并启用 **Git** 插件（Vinzent03/obsidian-git），设置：
-   - Remote URL：`https://github.com/nailuowu/obsidian-notes.git`
+   - Remote URL：`https://github.com/NarakuEric/obsidian-notes.git`
    - Branch：`main`
    - 开启 `Automatic commit-and-sync`（建议每 10 分钟）与 `Auto pull on startup`
 3. 生成可读取该私有仓库的 PAT（fine-grained token，仅授予 `obsidian-notes` 的 `Contents: Read-only`），在博客仓库 **Settings → Secrets and variables → Actions** 添加密钥 `OBSIDIAN_VAULT_TOKEN`。
@@ -138,7 +138,7 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
 
 ## 同步项目更新日志
 
-**云端自动同步**（已配置）：`.github/workflows/deploy.yml` 每 20 分钟及手动触发时，抓取 `nailuowu/EVE-NG-Lab-Exam` 的 GitHub Releases，生成/更新 `src/content/posts/changelog/*.md`，提交回仓库并自动构建部署。API 不可用时回退到 `releases.atom` 订阅源。
+**云端自动同步**（已配置）：`.github/workflows/deploy.yml` 每 20 分钟及手动触发时，抓取 `NarakuEric/EVE-NG-Lab-Exam` 的 GitHub Releases，生成/更新 `src/content/posts/changelog/*.md`，提交回仓库并自动构建部署。API 不可用时回退到 `releases.atom` 订阅源。
 
 **本地手动同步**：
 
@@ -176,7 +176,7 @@ type: post          # post | note | changelog
 
 ## GitHub Pages 部署
 
-仓库 `nailuowu/nailuowu.github.io` 为 GitHub 用户站点，**Settings → Pages → Source** 已设为 **GitHub Actions**。
+仓库 `NarakuEric/narakueric.github.io` 为 GitHub 用户站点，**Settings → Pages → Source** 已设为 **GitHub Actions**。
 
 如需改为 `<用户名>.github.io/<仓库名>/` 形式，同时修改 `astro.config.mjs` 的 `site` 与 `base`；自定义域名只需修改 `site` 并在 Pages 设置中绑定域名。
 
