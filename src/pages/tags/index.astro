@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPublishedPosts, getTags, slugParam } from '../../lib/posts';
+import { getContentPosts, getTags, slugParam } from '../../lib/posts';
 
-const tags = getTags(await getPublishedPosts());
+const tags = getTags(await getContentPosts());
 ---
 
 <BaseLayout title="标签" description="按标签浏览全部文章" activeNav="tags">

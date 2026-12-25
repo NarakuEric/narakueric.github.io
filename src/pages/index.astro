@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostListing from '../components/PostListing.astro';
-import { getPublishedPosts } from '../lib/posts';
+import { getContentPosts } from '../lib/posts';
 import { siteConfig } from '../lib/site';
 
-const posts = (await getPublishedPosts()).filter((p) => p.data.type !== 'changelog');
+const posts = await getContentPosts();
 const totalPages = Math.max(1, Math.ceil(posts.length / siteConfig.pageSize));
 ---
 

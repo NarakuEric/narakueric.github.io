@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
-import { getPublishedPosts } from '../../lib/posts';
+import { getContentPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getPublishedPosts();
+  const posts = await getContentPosts();
   const names = [...new Set(posts.map((post) => post.data.category))];
   return names.map((name) => ({
     params: { category: name },

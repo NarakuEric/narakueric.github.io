@@ -108,17 +108,37 @@ export function getArchiveGroups(posts: Post[]): {
     .map(([year, list]) => ({ year, posts: list }));
 }
 
-/** 获取上一篇 / 下一篇（时间轴上相邻文章） */
+/**
+ * 获取上一篇 / 下一篇：只在同内容轨道内跳转，更新日志与笔记完全隔离，
+ * 实验笔记与理论笔记也各自成序。
+ */
 export function getAdjacentPosts(posts: Post[], currentId: string): {
   newer?: Post;
   older?: Post;
 } {
-  const index = posts.findIndex((p) => p.id === currentId);
+  const current = posts.find((p) => p.id === currentId);
+  if (!current) return {};
+  let lane = posts.filter((p) => {
+    if (p.data.type !== current.data.type) return false;
+    if (p.data.type === 'note') {
+      return (p.data.noteKind ?? 'experiment') === (current.data.noteKind ?? 'experiment');
+    }
+    return true;
+  });
+  if (current.data.type === 'changelog') {
+    lane = [...lane].sort((a, b) => compareVersion(a.data.title, b.data.title));
+  }
+  const index = lane.findIndex((p) => p.id === currentId);
   if (index === -1) return {};
   return {
-    newer: posts[index - 1],
-    older: posts[index + 1],
+    newer: lane[index - 1],
+    older: lane[index + 1],
   };
+}
+
+/** 文章与笔记（不含项目更新日志），用于首页、分类、标签、归档与订阅 */
+export async function getContentPosts(): Promise<Post[]> {
+  return (await getPublishedPosts()).filter((p) => p.data.type !== 'changelog');
 }
 
 /** 按内容类型筛选 */

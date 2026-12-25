@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { filterByNoteKind, getPublishedPosts } from '../lib/posts';
+import { filterByNoteKind, getContentPosts } from '../lib/posts';
 
-const posts = await getPublishedPosts();
+const posts = await getContentPosts();
 const experimentCount = filterByNoteKind(posts, 'experiment').length;
 const theoryCount = filterByNoteKind(posts, 'theory').length;
 ---

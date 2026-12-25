@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatDate, getArchiveGroups, getPublishedPosts } from '../lib/posts';
+import { formatDate, getArchiveGroups, getContentPosts } from '../lib/posts';
 
-const posts = await getPublishedPosts();
+const posts = await getContentPosts();
 const groups = getArchiveGroups(posts);
 ---
 
