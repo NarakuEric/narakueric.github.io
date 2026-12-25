@@ -4,7 +4,7 @@
  *
  * 用法：
  *   npm run sync:notes
- *   OBSIDIAN_VAULT="O:/Obsidian/计算机网络" npm run sync:notes
+ *   OBSIDIAN_VAULT="O:/Obsidian" npm run sync:notes
  *   npm run sync:notes -- --push   # 同步后自动 git commit & push
  *
  * 设计要点：
@@ -20,7 +20,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = process.cwd();
-const VAULT = process.env.OBSIDIAN_VAULT || 'O:/Obsidian/计算机网络';
+const VAULT = process.env.OBSIDIAN_VAULT || 'O:/Obsidian';
 const IMAGE_DIR = process.env.OBSIDIAN_IMAGES || 'O:/Obsidian/Image';
 const POSTS_DIR = path.join(ROOT, 'src/content/posts/obsidian');
 const ASSETS_DIR = path.join(ROOT, 'public/notes/images');
