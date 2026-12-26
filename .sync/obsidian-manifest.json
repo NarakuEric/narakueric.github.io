@@ -69,13 +69,6 @@
     "category": "华为 Datacom 实验",
     "pubDate": "2026-05-26"
   },
-  "计算机网络/Huawei-Datacom/Experiment/基于LDP的VPLS.md": {
-    "target": "基于ldp的vpls.md",
-    "hash": "263a5d779fb0ade478e09a60017fdc9704c5f64bdeeaa4f1f4ea4b0d36cfae39",
-    "title": "基于 LDP 的 VPLS 实验",
-    "category": "华为 Datacom 实验",
-    "pubDate": "2026-05-20"
-  },
   "计算机网络/Huawei-Datacom/Theory/AAA.md": {
     "target": "aaa.md",
     "hash": "423f4468bcb2a8f0b2c9bf766abc4430ed55668d459abb642dfec7708ce33301",
@@ -106,7 +99,7 @@
   },
   "计算机网络/Huawei-Datacom/Theory/BGP4+.md": {
     "target": "bgp4.md",
-    "hash": "a806a5de7efc7248eb098250bb2ca3cd31061c738a54a6a9aec7c45d97445867",
+    "hash": "cbadaf44225c87830371d26308a44ccb687fd231cc53411981d6d037a156ba4c",
     "title": "BGP4+",
     "category": "华为 Datacom",
     "pubDate": "2026-12-26"
