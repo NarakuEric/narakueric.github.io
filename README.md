@@ -140,7 +140,7 @@ OBSIDIAN_VAULT="其他路径" npm run sync:notes
 
 ## 同步项目更新日志
 
-**云端自动同步**（已配置）：`.github/workflows/deploy.yml` 每 20 分钟及手动触发时，抓取 `NarakuEric/EVE-NG-Lab-Exam` 的 GitHub Releases，生成/更新 `src/content/posts/changelog/*.md`，提交回仓库并自动构建部署。API 不可用时回退到 `releases.atom` 订阅源。
+**云端自动同步**（已配置）：`.github/workflows/deploy.yml` 每 20 分钟及手动触发时，抓取 `NarakuEric/EVE-NG-Lab-Exam` 的 GitHub Releases，生成/更新 `src/content/posts/changelog/*.md`，提交回仓库并自动构建部署。API 不可用时回退到 `releases.atom` 订阅源；项目仓库发版后也可通过 `repository_dispatch: project-update` 即时触发（需在 EVE-NG-Lab-Exam 仓库配置 `BLOG_DISPATCH_TOKEN`）。
 
 **本地手动同步**：
 
