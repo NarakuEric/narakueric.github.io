@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.0.10
-description: 考试端改读不含参考答案的题目接口；标记题只下发需要标记的点数，不下发标准坐标。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

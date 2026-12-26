@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.0.9
-description: 「连接与实验室」在连接成功后自动刷新文件夹与 Lab 列表；从其他页面连上后切回本页也会同步刷新。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

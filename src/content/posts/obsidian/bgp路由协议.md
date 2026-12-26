@@ -1,6 +1,5 @@
 ---
 title: BGP路由协议
-description: 自治系统（AS）概念出现后，AS 之间最初使用外部网关协议 EGP 交换可达性。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MPLS, VPLS, IPv6]

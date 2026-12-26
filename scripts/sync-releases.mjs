@@ -52,23 +52,9 @@ function htmlToMarkdown(html) {
     .trim();
 }
 
-function makeDescription(body, name) {
-  const plain = (body || '')
-    .replace(/^#{1,6}\s+.*$/gm, ' ')
-    .replace(/\*\*(变更|兼容性|改动|修复|验证|背景|版本判定|调整)\*\*/g, ' ')
-    .replace(/\*\*/g, '')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/\s+/g, ' ')
-    .replace(/^[-\s]+/, '')
-    .trim();
-  const first = plain.split(/(?<=[。！？])/)[0] || '';
-  return first.length > 110 ? `${first.slice(0, 110)}…` : first || `${name} 版本发布与变更记录`;
-}
-
 function buildPost(release) {
   const tag = release.tag_name;
   const title = release.name || `EVE-NG Lab Exam ${tag}`;
-  const description = makeDescription(release.body, title);
   const pubDate = (release.published_at || release.created_at).slice(0, 10);
   const assets = (release.assets || []).filter(
     (a) => a.state === 'uploaded' && a.name !== 'latest.json'
@@ -91,7 +77,6 @@ function buildPost(release) {
   return [
     '---',
     `title: ${yamlValue(title)}`,
-    `description: ${yamlValue(description)}`,
     `pubDate: ${yamlValue(pubDate)}`,
     'category: "EVE-NG Lab Exam"',
     'tags: [EVE-NG-Lab-Exam, 更新日志]',

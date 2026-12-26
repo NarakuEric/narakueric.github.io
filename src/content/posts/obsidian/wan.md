@@ -1,6 +1,5 @@
 ---
 title: WAN
-description: 局域网（LAN）覆盖局部地理范围，广域网（WAN）跨越城市、省份乃至国家，把分散的局域网或城域网互联起来，实现大范围资源共享。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MSTP, MPLS, LDP]

@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.6.0
-description: 按题目分类（纯理论题 / 带配置的题）分别适用规则 T / D；综合考核两类共同算分并分列统计，纯设备实操考核必须启用配置比对，否则考试端禁止进入。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

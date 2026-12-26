@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.4.1
-description: 移除管理员端「题目标记管理」及题库 / 试卷列表的标记徽标与标记筛选；随机抽题不再提供包含 / 排除标记条件。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

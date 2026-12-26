@@ -1,6 +1,5 @@
 ---
 title: SR-BE
-description: 发模式 ：仅使用 单个 Prefix SID / Node SID 指导报文沿 IGP 按最短路径转发，支持等价多路径（ECMP），不建立显式隧道、不携带多段 Segment List，也不做带宽预留。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MPLS, LDP, IPv6]

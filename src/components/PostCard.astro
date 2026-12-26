@@ -14,9 +14,8 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, category, tags, updatedDate, type, noteKind, series } = post.data;
+const { title, pubDate, category, tags, updatedDate, type, noteKind, series } = post.data;
 const href = `/posts/${post.id}/`;
-const summary = description || '';
 const typeLabel =
   type === 'note'
     ? noteKindLabel(noteKind)
@@ -34,7 +33,6 @@ const seriesLabel = formatSeries(series);
   <time class="post-date" datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
   <div>
     <a href={href} class="post-item-title">{title}</a>
-    {summary && <p class="post-item-desc">{summary}</p>}
     <div class="post-meta">
       {typeLabel && <span class="type-badge">{typeLabel}</span>}
       <a href={`/categories/${slugParam(category)}/`} class="category-pill">{category}</a>

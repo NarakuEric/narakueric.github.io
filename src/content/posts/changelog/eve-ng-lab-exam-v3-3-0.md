@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.3.0
-description: 试卷组卷新增「考试类型」选项：理论与设备实操综合考核、纯理论考核、纯设备实操考核；切换类型时自动剔除不兼容的题目，题库列表只显示当前类型可用题目。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

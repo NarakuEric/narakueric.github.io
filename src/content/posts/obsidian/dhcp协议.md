@@ -1,6 +1,5 @@
 ---
 title: DHCP协议
-description: 手工为终端配置 IP 地址、子网掩码、网关与 DNS 服务器，在终端频繁移动、规模不断扩大的网络中暴露出明显问题：工作量大、容易出错、地址利用率低、灵活性差。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, VLAN]

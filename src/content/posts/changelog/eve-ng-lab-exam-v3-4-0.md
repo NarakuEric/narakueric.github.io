@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.4.0
-description: 纯理论考核的答题区直接展示在考试主页，不再打开独立「考试内容」窗口；单屏全屏锁定，隐藏设备控制台、拓扑图与 EVE 连接状态。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

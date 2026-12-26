@@ -1,6 +1,5 @@
 ---
 title: WLAN
-description: WLAN（Wireless Local Area Network，无线局域网）泛指以无线电波、激光或红外线等无线介质替代部分或全部有线传输介质构成的局域网络。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, VLAN, IPv6, Eth-Trunk, VRRP]

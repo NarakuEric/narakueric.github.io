@@ -1,6 +1,5 @@
 ---
 title: SR-TE
-description: SR TE（Segment Routing Traffic Engineering）利用多个 SID 的有序组合构造满足带宽、时延、SRLG、必须经过/避开节点等约束的显式路径，实现流量工程。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MPLS, 拓扑]

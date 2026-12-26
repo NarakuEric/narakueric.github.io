@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.0.1
-description: "用户通过 WireGuard 连接 EVE 站点；未连接时更新中心能检出 v3.0.0（清单来自 `api.github.com`），但点更新提示「下载失败（HTTP 404）」，浏览器却能正常打开 Release 页面…"
 pubDate: 2026-12-23
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

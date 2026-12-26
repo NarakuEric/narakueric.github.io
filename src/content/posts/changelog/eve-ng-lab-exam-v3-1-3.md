@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.1.3
-description: 结束考试确认弹窗固定显示在主屏物理拓扑页中央，不再落在两块屏幕之间。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

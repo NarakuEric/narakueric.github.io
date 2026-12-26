@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v4.0.2
-description: 节点列表、节点悬停信息卡片与设备控制台显示 EVE API 的真实控制台类型（telnet / vnc / rdp / rdp-tls 及其它类型）。
 pubDate: 2026-12-26
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

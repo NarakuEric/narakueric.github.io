@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.1.0
-description: 进入考试后自动锁定跨屏全屏：窗口覆盖所有显示器，双屏时按左右屏安排功能窗口；考试进行中无法通过 ESC / F11 退出，结束考试后自动恢复。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

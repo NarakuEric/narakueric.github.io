@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v2.2.3
-description: 用户希望拓扑图不再显示接口标签（接口名已由悬停节点信息卡片承载），线缆退回最初版的简洁形态；补充要求「最好都是直线」，同时明确「不要重合线缆」；随后进一步指定车道规则：一根居中、两根一上一下、三根中间一根 + 上下各一根…
 pubDate: 2026-12-23
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.0.5
-description: "> 修复类改动，按约定走 patch（在远端 `v3.0.4` 基础上递增）。"
 pubDate: 2026-12-23
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

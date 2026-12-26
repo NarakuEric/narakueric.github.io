@@ -1,6 +1,5 @@
 ---
 title: BGP4+路由协议
-description: 传统 BGP 4 的 Update 报文把下一跳固定写在 NEXT HOP 路径属性中，可达前缀直接放在 NLRI 字段里，这两处结构都隐含为 IPv4 地址，因此只能管理 IPv4 单播路由。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MPLS, IPv6, 拓扑]

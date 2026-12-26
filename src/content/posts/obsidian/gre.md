@@ -1,6 +1,5 @@
 ---
 title: GRE
-description: 企业总部与异地分支之间需要稳定、可信的内网互通。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, MPLS, IPv6]

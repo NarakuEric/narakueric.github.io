@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.0.0
-description: 用户不希望允许商用。
 pubDate: 2026-12-23
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.0.7
-description: "> 修复 / 文案调整，按约定走 patch。"
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

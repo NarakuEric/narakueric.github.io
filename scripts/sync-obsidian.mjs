@@ -169,20 +169,6 @@ function deriveTags(rel, body, noteKind) {
   return [...tags].slice(0, 8);
 }
 
-function makeDescription(title, series, body) {
-  const plain = body
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/!?\[\[[^\]]+\]\]/g, ' ')
-    .replace(/^#{1,6}\s+.*$/gm, ' ')
-    .replace(/[#>*_`~\-|]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  // 优先取一段完整的中文说明句，避免把设备名列表当成摘要
-  const sentence = plain.match(/[^。！？]{12,100}[。！？]/);
-  if (sentence) return sentence[0].trim();
-  return `${title}：网络技术笔记，来自 ${series}。`;
-}
-
 function copyImageIfNeeded(src, dest) {
   if (!fs.existsSync(src)) return false;
   const buf = fs.readFileSync(src);
@@ -282,12 +268,10 @@ function buildPost(rel, raw, stat, usedSlugs, existingPubDate) {
     fm.pubDate || filenameDate || existingPubDate || stat.mtime.toISOString().slice(0, 10);
   const sourceUrl = `https://github.com/NarakuEric/narakueric.github.io/blob/main/src/content/posts/obsidian/${slug}.md`;
   const series = (path.dirname(rel) || '根目录').replace(/^计算机网络\/?/, '') || '根目录';
-  const description = fm.description || makeDescription(title, series, body);
 
   const frontmatter = [
     '---',
     `title: ${yamlValue(title)}`,
-    `description: ${yamlValue(description)}`,
     `pubDate: ${yamlValue(pubDate)}`,
     `category: ${yamlValue(category)}`,
     `tags: [${tags.map((t) => yamlValue(t)).join(', ')}]`,

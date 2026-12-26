@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.0.4
-description: "> 版本说明：`v3.0.3` 标签此前被误发的不可变 Release 用过，GitHub 规则禁止同名标签再次发布，故本次按远端版本顺延到 `v3.0.4`，并非功能跳版。"
 pubDate: 2026-12-23
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

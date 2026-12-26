@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.2.1
-description: 记事本草稿按考试会话隔离，结束考试后重新进入同一 Lab 时自动清空，不再残留上次输入。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

@@ -1,6 +1,5 @@
 ---
 title: SRv6
-description: MPLS 标签转发，可在 IP/MPLS 网络上增量部署； SRv6（Segment Routing over IPv6） 以 Native IPv6 为转发面，通过 IPv6 路由扩展头承载段列表。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, VLAN, MPLS, LDP]

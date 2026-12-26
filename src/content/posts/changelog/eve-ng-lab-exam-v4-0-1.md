@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v4.0.1
-description: 题库管理拆分为「纯理论题库」与「实操 / 综合题库」两个独立标签，各自使用对应编辑器、CSV 模板与组卷候选池，并支持题目在两库间移动。
 pubDate: 2026-12-25
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

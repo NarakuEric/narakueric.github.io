@@ -1,6 +1,5 @@
 ---
 title: EVPN技术
-description: l Private LAN Service）在 MPLS 网络上模拟二层交换：创建承载隧道与 PW（伪线）、创建 VSI、把 PW 与 AC 绑定到 VSI，通过 数据平面广播泛洪 学习 MAC 地址。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, BGP, VLAN, MPLS, VPLS]

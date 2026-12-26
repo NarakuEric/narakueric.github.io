@@ -1,6 +1,5 @@
 ---
 title: VXLAN技术
-description: 服务器虚拟化使业务以虚拟机（VM）形式部署，VM 可在集群内任意主机间热迁移，且迁移时 IP 与网络状态必须保持不变，要求底层提供 跨三层物理网络的二层互通（大二层） 。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, VLAN]

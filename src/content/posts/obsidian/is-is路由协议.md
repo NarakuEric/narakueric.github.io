@@ -1,6 +1,5 @@
 ---
 title: IS-IS路由协议
-description: IS IS 最初是国际标准化组织为 OSI 参考模型的无连接网络服务（CLNS）所制定的动态路由协议，用于在 CLNP 网络中寻路。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MPLS, IPv6, 拓扑]

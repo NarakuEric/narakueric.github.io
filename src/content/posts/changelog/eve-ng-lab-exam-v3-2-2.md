@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.2.2
-description: RDP 会话的远端鼠标指针限制在控制台画面内，移到标签栏时自动隐藏并释放远端按键，可直接切换其它会话。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

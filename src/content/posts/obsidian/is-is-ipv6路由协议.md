@@ -1,6 +1,5 @@
 ---
 title: IS-IS IPv6路由协议
-description: IS IS 最初面向 OSI 网络设计，其报文采用「通用头 + 特定头 + 变长 TLV」的组织方式。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, IS-IS, IPv6, 拓扑]

@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.0.2
-description: "`connected` 只是运行时布尔值，未连接时没有统一的清空与重载机制；`config.labPath` / `config.configSet`、站点、节点快照与拓扑底图都持久化在 `data/store.json…"
 pubDate: 2026-12-23
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

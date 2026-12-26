@@ -1,6 +1,5 @@
 ---
 title: MPLS-TE
-description: 传统 IP 网络由 IGP 按链路开销计算最短路径，所有去往同一目的地的流量都沿同一条最短路转发，丝毫不在意链路实际带宽与负载。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, IS-IS, MPLS, LDP, 拓扑]

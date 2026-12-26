@@ -1,6 +1,5 @@
 ---
 title: IPSec VPN
-description: Internet 上的绝大多数业务数据默认以明文形式穿越多个不可信网络，面临四类典型威胁：报文内容被截获窃听、数据在途中被篡改、通信对端身份被冒充、攻击者重放已捕获的合法报文。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, BGP, 拓扑]

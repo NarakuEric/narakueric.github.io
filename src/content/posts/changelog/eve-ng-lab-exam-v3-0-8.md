@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.0.8
-description: 考试准备页改为手动连接：未建立 EVE-NG Pro 会话时，Lab 与节点列表为空，不读取本地缓存；连接后直接使用实时 Lab 列表校验已选内容。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

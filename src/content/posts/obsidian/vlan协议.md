@@ -1,6 +1,5 @@
 ---
 title: VLAN协议
-description: 二层交换机依据 MAC 地址表转发已知单播，但对 广播帧、组播帧与未知单播帧 执行泛洪。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, VLAN, MSTP, Eth-Trunk, VRRP]

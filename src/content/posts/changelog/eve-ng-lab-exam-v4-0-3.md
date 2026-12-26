@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v4.0.3
-description: 管理端「连接与实验室」的节点操作结果提示独立成行完整显示，不再截断。
 pubDate: 2026-12-26
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

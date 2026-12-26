@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.1.2
-description: 考试主页（物理拓扑与顶栏）固定在一块屏幕内，不再拉伸横跨显示器拼接缝；双屏时「考试内容」「设备控制台」「拓扑图」默认在另一块屏幕打开，仍可自由拖动到任意屏幕。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

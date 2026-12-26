@@ -1,6 +1,5 @@
 ---
 title: MPLS协议
-description: 传统 IP 转发依赖每一跳对目的地址做最长前缀匹配，在路由表规模迅速膨胀的年代，查表性能成为瓶颈。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MPLS, LDP, IPv6]

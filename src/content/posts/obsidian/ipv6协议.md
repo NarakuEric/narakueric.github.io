@@ -1,6 +1,5 @@
 ---
 title: IPv6协议
-description: IPv4 采用 32 位地址，理论上限约 43 亿个，在早期互联网规模下显得充裕，但地址分配不均与终端数量激增使其迅速枯竭。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, VLAN, MPLS, LDP]

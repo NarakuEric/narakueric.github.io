@@ -1,6 +1,5 @@
 ---
 title: OSPFv3路由协议
-description: 2 的报文、邻居标识与 LSA 内容都与 IPv4 子网紧密绑定：接口地址参与邻居识别，Router LSA 与 Network LSA 直接携带 IP 前缀与掩码，数据库同步也依赖 IPv4 源地址。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, IPv6, 拓扑]

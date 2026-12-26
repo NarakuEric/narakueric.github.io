@@ -1,6 +1,5 @@
 ---
 title: M-LAG
-description: 台接入设备或主机通过两条或多条链路分别连接到两台独立的 M LAG 成员交换机，对外呈现为与 一台 逻辑设备建立 Eth Trunk，从而把链路可靠性从单板级提升到设备级，并支持双活负载分担或主备保护。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, VLAN, IPv6, Eth-Trunk]

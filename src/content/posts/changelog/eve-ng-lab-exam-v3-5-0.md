@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.5.0
-description: 纯理论考核支持多份独立试卷：管理端可新建、复制、重命名、切换与删除，考试端准备页按试卷选择进入。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

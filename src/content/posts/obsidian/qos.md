@@ -1,6 +1,5 @@
 ---
 title: QoS
-description: 传统 IP 网络采用「尽力而为（Best Effort）」策略：所有报文进入同一队列、按先入先出（FIFO）处理，设备不承诺时延、抖动、丢包率或带宽。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, VLAN, MSTP, MPLS, IPv6, Eth-Trunk]

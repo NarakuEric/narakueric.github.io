@@ -1,6 +1,5 @@
 ---
 title: IPv6路由协议
-description: IPv6 网络的可达性同样由 静态路由 与 动态路由协议 共同提供，但地址格式、链路语义与协议扩展机制与 IPv4 存在实质差异。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, IPv6, 拓扑]

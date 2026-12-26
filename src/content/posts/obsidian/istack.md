@@ -1,6 +1,5 @@
 ---
 title: iStack 堆叠实验
-description: "/images/Pasted%20image%2020260513144037.png) iStack SW1 iStack SW2 // 先配置堆叠命令，之后重启iStack SW1 2，再连接线缆。"
 pubDate: 2026-05-26
 category: 华为 Datacom 实验
 tags: [实验笔记, 华为, iStack]

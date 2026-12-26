@@ -1,6 +1,5 @@
 ---
 title: Segment Routing
-description: LDP 本身没有算路能力，只能依附 IGP 的最短路径建立 LSP，且需与 IGP 同步，否则容易出现转发黑洞；设备间还要交互大量 LDP 会话与标签消息维持状态。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MPLS, LDP, IPv6]

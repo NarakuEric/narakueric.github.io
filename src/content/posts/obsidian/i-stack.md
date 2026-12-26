@@ -1,6 +1,5 @@
 ---
 title: i-Stack
-description: STP + VRRP 构建冗余时，核心设备通常一主一备、双上行链路只有一条转发，设备与链路利用率低；故障切换依赖 STP 收敛，通常需要数秒；每台设备需独立管理配置，VLAN、STP 与网关规划复杂。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, VLAN, iStack, 拓扑, Eth-Trunk, VRRP]

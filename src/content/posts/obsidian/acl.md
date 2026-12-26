@@ -1,6 +1,5 @@
 ---
 title: ACL
-description: 随着网络规模扩大，园区服务器资源需要按部门隔离、外部病毒与非法访问需要拦截、语音视频等关键业务带宽需要保障，单纯依靠路由转发已无法满足访问控制与服务质量要求。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, 拓扑]

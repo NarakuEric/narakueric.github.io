@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.3.1
-description: 修复再次进入考试时新答案被上一场提交标记冻结、判卷显示「未作答」的问题，作答结果按当前考试会话保存并判卷。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

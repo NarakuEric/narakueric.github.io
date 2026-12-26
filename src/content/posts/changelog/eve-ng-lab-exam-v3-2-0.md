@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.2.0
-description: 考试端浮动窗口默认仍在副屏打开，可在主屏与副屏之间自由拖动与缩放，不再限制在单一屏幕内。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

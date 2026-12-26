@@ -1,6 +1,5 @@
 ---
 title: EVE-NG Lab Exam v3.1.1
-description: 更新中心新增「选择本地安装包」：浏览器能打开官方 Release 页面、但应用内下载受限时，可手动下载安装包后选用，按官方 SHA512 校验通过再升级。
 pubDate: 2026-12-24
 category: "EVE-NG Lab Exam"
 tags: [EVE-NG-Lab-Exam, 更新日志]

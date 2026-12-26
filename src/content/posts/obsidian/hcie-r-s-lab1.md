@@ -1,6 +1,5 @@
 ---
 title: "HCIE R&S Lab1 综合实验"
-description: "HCIE R&S Lab1 Topology 假设S1不支持LACP，S1和S2互联的接口需要捆绑成一个二层逻辑接口。"
 pubDate: 2026-05-15
 category: "HCIE R&S"
 tags: [实验笔记, 华为, HCIE, OSPF, BGP, IS-IS, VLAN, MSTP]

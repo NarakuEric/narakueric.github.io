@@ -1,6 +1,5 @@
 ---
 title: BFD
-description: 网络故障不可避免，缩短故障检测时间是提高可用性的关键。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MPLS, VRRP]

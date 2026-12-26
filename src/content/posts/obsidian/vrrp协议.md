@@ -1,6 +1,5 @@
 ---
 title: VRRP协议
-description: 局域网终端通常把默认网关指向单一出口路由器。
 pubDate: 2026-12-25
 category: 华为 Datacom
 tags: [理论笔记, 华为, VLAN, MSTP, IPv6, Eth-Trunk, VRRP]
