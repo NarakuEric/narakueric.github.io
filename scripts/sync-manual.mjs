@@ -26,7 +26,7 @@ const NL = String.fromCharCode(10);
 
 function fetchText(url, headers = {}) {
   if (process.env.HTTPS_PROXY || process.env.https_proxy) {
-    const args = ['-fsSL', '--max-time', '90'];
+    const args = ['-fsSL', '--max-time', '90', '--retry', '3', '--retry-delay', '2', '--retry-all-errors'];
     for (const [k, v] of Object.entries(headers)) args.push('-H', `${k}: ${v}`);
     args.push(url);
     return execFileSync('curl', args, { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
@@ -39,7 +39,7 @@ function fetchText(url, headers = {}) {
 
 function fetchBinary(url, dest, headers = {}) {
   if (process.env.HTTPS_PROXY || process.env.https_proxy) {
-    const args = ['-fsSL', '--max-time', '90', '-o', dest];
+    const args = ['-fsSL', '--max-time', '90', '--retry', '3', '--retry-delay', '2', '--retry-all-errors', '-o', dest];
     for (const [k, v] of Object.entries(headers)) args.push('-H', `${k}: ${v}`);
     args.push(url);
     execFileSync('curl', args, { stdio: 'inherit' });
