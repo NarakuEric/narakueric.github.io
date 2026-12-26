@@ -38,10 +38,10 @@ MP-BGP 用 **AFI（Address Family Identifier，2 字节）+ SAFI（Subsequent Ad
 
 BGP Update 报文的结构保持不变，仍由 Withdrawn Routes Length、Withdrawn Routes、Total Path Attribute Length、Path Attributes 与 NLRI 组成。差异体现在 Path Attributes 中新增两类属性：
 
-| 属性 | Type Code | 作用 |
-|---|---:|---|
-| `MP_REACH_NLRI` | 14 | 发布某地址族的可达路由及其下一跳 |
-| `MP_UNREACH_NLRI` | 15 | 撤销某地址族的不可达路由 |
+| 属性                | Type Code | 作用               |
+| ----------------- | --------: | ---------------- |
+| `MP_REACH_NLRI`   |        14 | 发布某地址族的可达路由及其下一跳 |
+| `MP_UNREACH_NLRI` |        15 | 撤销某地址族的不可达路由     |
 
 两者均标记为可选非传递（Optional, Non-transitive），不识别该属性的路由器可以忽略而不影响自身 IPv4 路由处理，这是 MP-BGP 后向兼容的关键。
 
@@ -110,4 +110,3 @@ IPv6 路由进入 BGP4+ 的方式与 IPv4 对应：
 | 双栈路由相互串扰 | 误把 IPv4 peer 在 IPv6 地址族下使能，或路由策略前缀列表类型用错 | 分别检查 BGP 对等体表 与 相关状态与统计信息，IPv6 匹配用 IPv6 前缀列表 |
 | 抓包看不到 `NEXT_HOP` 属性 | 属正常现象，IPv6 路由下一跳封装在 `MP_REACH_NLRI`（Type 14）中 | 核对 Update 报文的 Path Attributes 中 Type 14 字段 |
 | 路由反射器下 IPv6 路由丢失 | RR 客户端关系仅在 IPv4 地址族配置，IPv6 地址族未配置 路由反射客户端 | 在 `ipv6-family unicast` 下单独配置 RR 客户端 |
-### 6. 分层排障
