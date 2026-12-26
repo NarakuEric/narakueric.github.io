@@ -67,7 +67,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
         </nav>
 
         <h1 class="article-title">{title}</h1>
-        {description && <p class="article-desc">{description}</p>}
+        {description && type !== 'note' && <p class="article-desc">{description}</p>}
 
         <div class="article-meta">
           <time datetime={pubDate.toISOString()}>{formatDateCN(pubDate)}</time>
