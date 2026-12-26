@@ -1,11 +1,11 @@
 ---
 title: "EVE-NG Lab Exam使用手册"
-version: v4.0.1
+version: v4.0.2
 updatedDate: 2026-12-26
-source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.0.1.md"
+source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.0.2.md"
 ---
 
-> 手册版本：**v4.0.1** · 桌面版 / 单机 Web 版通用 · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
+> 手册版本：**v4.0.2** · 桌面版 / 单机 Web 版通用 · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
 > 原作者：Caigou · QQ 1603642770 · 官方论坛 [EmulatedLab官方论坛](https://www.emulatedlab.com/forum.php)
 > 官方仓库：https://github.com/NarakuEric/EVE-NG-Lab-Exam
 
@@ -147,7 +147,7 @@ npm run start:web     # 启动后访问 http://127.0.0.1:37888
 
 **启动配置**：下拉选择 EVE 里已保存的启动配置版本（空值＝「默认（Default）」）。每个配置版本对应各自的试卷、站点、拓扑与答题记录。
 
-**节点快照表**：列有节点 / 镜像 / 厂商 / Profile / 控制台 / 状态 / 操作。状态含义：`运行中`（status=2）、`启动中`（1 或 3）、`已停止`。镜像列只显示镜像名，过长截断后可悬停看全文；表格固定列宽并可横向滚动。
+**节点快照表**：列有节点 / 镜像 / 厂商 / Profile / 控制台 / 状态 / 操作。「控制台」列显示 EVE API 的真实控制台类型（`telnet` / `vnc` / `rdp` / `rdp-tls` 及其它类型），按 `console` 与 `url` 共同判定；当判定值与 API 原值不同时，悬停可查看 API 原值。状态含义：`运行中`（status=2）、`启动中`（1 或 3）、`已停止`。镜像列只显示镜像名，过长截断后可悬停看全文；表格固定列宽并可横向滚动。
 
 **节点操作栏**：
 
@@ -426,8 +426,8 @@ Wipe 会清除运行配置与 startup-config，恢复预配并关机，下次启
 
 **设备控制台**：
 
-- 左侧「Available Devices」按站点分组展示设备，点击站点可收缩；未分配节点归入「未分配节点」。
-- 点击设备新建标签，**每个标签一条独立会话**，切换保留连接，标签可单独关闭；终端区只有一个视图，未打开标签时显示中性空态。
+- 左侧「Available Devices」按站点分组展示设备，点击站点可收缩；未分配节点归入「未分配节点」，设备右侧显示真实控制台类型（`TELNET` / `VNC` / `RDP` / `RDP-TLS` 等）。
+- 点击设备新建标签，按真实控制台类型选择连接通道（VNC / RDP / Telnet）；**每个标签一条独立会话**，切换保留连接，标签可单独关闭；终端区只有一个视图，未打开标签时显示中性空态。
 - Telnet 用 xterm.js（节点 URL 无端口时按 `32768 + 节点 ID` 推算 console 端口）；VNC 用 noVNC 连 `/ws/vnc`，需要密码时弹「VNC 密码」输入框；RDP / rdp-tls 节点走 EVE 7.4 HTML5 通道（取 ticket 后用 Guacamole 显示真实桌面），失败可「重试连接」。RDP 远端指针限制在桌面画面内，鼠标移到标签栏即隐藏并释放按键，无需移出控制台即可切换会话。
 - 终端区**右键菜单**：复制选中 / 粘贴 / 全选。左键拖选文本后即可复制；粘贴走受控通道，Ctrl+V 亦可。VNC / RDP 标签不接管右键。
 

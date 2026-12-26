@@ -16,7 +16,7 @@ on:
     - cron: '*/20 * * * *'
   workflow_dispatch:
   repository_dispatch:
-    types: [obsidian-push]
+    types: [obsidian-push, project-update]
 
 permissions:
   contents: write
