@@ -125,10 +125,24 @@
     "category": "华为 Datacom",
     "pubDate": "2026-12-27"
   },
+  "计算机网络/Huawei-Datacom/Theory/组播.md": {
+    "target": "组播.md",
+    "hash": "313674349176c96bd05b6343409b0718542668b0016dfacedf9d6b7abe534d4e",
+    "title": "IP 组播技术",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-27"
+  },
   "计算机网络/Huawei-Datacom/Theory/网络安全与基础服务.md": {
     "target": "网络安全与基础服务.md",
     "hash": "d896531e913aa739416fde42814f68aa27ee6ee20b9f89c7a4461ae918611591",
     "title": "网络安全与基础网络服务",
+    "category": "华为 Datacom",
+    "pubDate": "2026-12-27"
+  },
+  "计算机网络/Huawei-Datacom/Theory/自动化运维.md": {
+    "target": "自动化运维.md",
+    "hash": "add05a2636f24930259c11345a2fc7a076ad8a57bd22ac6c51800a5755ec9510",
+    "title": "网络自动化运维与开放编程",
     "category": "华为 Datacom",
     "pubDate": "2026-12-27"
   },
