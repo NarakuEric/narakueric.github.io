@@ -38,6 +38,8 @@ VXLAN（Virtual eXtensible Local Area Network，RFC 7348）是一种 **MAC-in-UD
 ---
 #### 2. VXLAN 报文格式
 
+![Overlay-VXLAN封装与转发](/notes/images/Overlay-VXLAN%E5%B0%81%E8%A3%85%E4%B8%8E%E8%BD%AC%E5%8F%91.png)
+
 VXLAN 封装自外向内为：外层以太帧头 → 外层 IP 头 → UDP 头 → VXLAN 头 → 原始二层以太帧（含内层 IP 与载荷）。
 
 | 字段 | 位置 | 含义 |
@@ -199,6 +201,8 @@ EVPN 在 MP-BGP 中定义新 NLRI（EVPN NLRI），由 `MP_REACH_NLRI` 属性携
 
 ---
 #### 13. EVPN 与 VXLAN 结合（VXLAN EVPN / NVO）
+
+![Overlay-EVPN分布式网关对称IRB](/notes/images/Overlay-EVPN%E5%88%86%E5%B8%83%E5%BC%8F%E7%BD%91%E5%85%B3%E5%AF%B9%E7%A7%B0IRB.png)
 
 静态 VXLAN 无控制面，N 节点需 N(N−1)/2 条头端列表且泛洪学习 MAC。BGP EVPN 作为 VXLAN 控制面后，把 VTEP 发现与主机信息学习**从数据平面转移到控制平面**：
 

@@ -1,5 +1,5 @@
 ---
-title: IGP 路由协议：OSPF、OSPFv3、IS-IS 与 IS-IS IPv6
+title: IGP 路由协议：OSPF、OSPFv3、IS-IS
 pubDate: 2026-12-27
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MPLS, IPv6, 拓扑]
@@ -40,6 +40,8 @@ OSPF 报文直接置于 IP 报文的数据部分，IP 头部协议号为 89，�
 
 ---
 #### 2. 标识体系、区域与设备角色
+
+![IGP-OSPF多区域与角色](/notes/images/IGP-OSPF%E5%A4%9A%E5%8C%BA%E5%9F%9F%E4%B8%8E%E8%A7%92%E8%89%B2.png)
 
 ##### 2.1 Router ID：域内身份
 
@@ -114,6 +116,8 @@ DD 报文通过三个标志位控制同步节奏：I 位表示首个 DD 报文�
 
 ---
 #### 4. 邻居协商、邻接建立与数据库维护
+
+![IGP-OSPF邻接建立与报文](/notes/images/IGP-OSPF%E9%82%BB%E6%8E%A5%E5%BB%BA%E7%AB%8B%E4%B8%8E%E6%8A%A5%E6%96%87.png)
 
 ##### 4.1 建立邻居的前提条件
 
@@ -575,6 +579,8 @@ NET（Network Entity Title）是 SEL 固定为 `00` 的特殊 NSAP，代表设�
 ---
 #### 22. 两级分层与路由器角色
 
+![IGP-ISIS两级分层与ATT](/notes/images/IGP-ISIS%E4%B8%A4%E7%BA%A7%E5%88%86%E5%B1%82%E4%B8%8EATT.png)
+
 ##### 22.1 三种级别
 
 | 级别 | 邻接对象 | 维护的 LSDB | 在分层中的职责 |
@@ -979,6 +985,8 @@ U 位在 Level-1/Level-2 路由渗透与多级组网中承担防环职责；X �
 
 ---
 #### 37. 单拓扑的缺陷与多拓扑（MT）机制
+
+![IGP-ISIS双栈多拓扑](/notes/images/IGP-ISIS%E5%8F%8C%E6%A0%88%E5%A4%9A%E6%8B%93%E6%89%91.png)
 
 ##### 37.1 为什么单拓扑不够用
 

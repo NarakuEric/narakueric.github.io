@@ -43,6 +43,8 @@ source: "https://github.com/NarakuEric/narakueric.github.io/blob/main/src/conten
 ---
 #### 2. 广域承载网典型架构与角色分工
 
+![WAN-CE-PE-P分层与演进](/notes/images/WAN-CE-PE-P%E5%88%86%E5%B1%82%E4%B8%8E%E6%BC%94%E8%BF%9B.png)
+
 ##### 2.1 三层逻辑架构
 
 无论具体技术如何演进，企业广域承载网通常抽象为接入层、汇聚层与核心层：
@@ -234,6 +236,8 @@ DiffServ 的关键在于把复杂性推到网络边界：核心设备只需依�
 
 ---
 #### 11. 报文处理流水线与优先级映射
+
+![WAN-QoS处理流水线](/notes/images/WAN-QoS%E5%A4%84%E7%90%86%E6%B5%81%E6%B0%B4%E7%BA%BF.png)
 
 ##### 11.1 典型处理流程
 
@@ -501,6 +505,8 @@ K 位置 1 时，GRE 头中插入 4 字节关键字字段。接收端依据 Key 
 
 ---
 #### 24. GRE Over IPSec：互补组合
+
+![WAN-GRE-Over-IPSec与DSVPN](/notes/images/WAN-GRE-Over-IPSec%E4%B8%8EDSVPN.png)
 
 ##### 24.1 两者为何互补
 

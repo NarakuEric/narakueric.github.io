@@ -87,6 +87,8 @@ MPLS 支持嵌套多层标签，形成**标签栈**。靠近二层头部的为�
 ---
 #### 4. 标签操作与完整转发流程
 
+![MPLS-标签栈与LSP转发](/notes/images/MPLS-%E6%A0%87%E7%AD%BE%E6%A0%88%E4%B8%8ELSP%E8%BD%AC%E5%8F%91.png)
+
 ##### 4.1 三种标签操作
 
 | 操作 | 发生位置 | 含义 |
@@ -278,6 +280,8 @@ PE 收到 VPNv4 路由后，先按 RT 与本地 VPN 实例做**私网路由交�
 
 ---
 #### 13. MPLS VPN 数据平面双层标签转发
+
+![MPLS-VPN双层标签转发](/notes/images/MPLS-VPN%E5%8F%8C%E5%B1%82%E6%A0%87%E7%AD%BE%E8%BD%AC%E5%8F%91.png)
 
 VPN 报文在公网中携带两层标签：**内层（私网）标签**由 MP-BGP 为 VPN 路由分配，供对端 PE 判定数据所属 VPN；**外层（公网）标签**由 LDP（或 SR-MPLS）为到对端 PE 的隧道分配，供 P 设备沿公网 LSP 转发。P 设备既无 VPN 路由，也只看外层标签。
 
@@ -834,6 +838,8 @@ SRv6 的核心价值在于**网络编程**：把表达网络功能的指令嵌�
 
 ---
 #### 47. SRH：结构与三层编程空间
+
+![SR-SRv6源路由与Policy](/notes/images/SR-SRv6%E6%BA%90%E8%B7%AF%E7%94%B1%E4%B8%8EPolicy.png)
 
 RFC 8754 定义 **SRH（Segment Routing Header）** 为 IPv6 路由扩展头（基本报头 `Next Header = 43`，SRH 中 `Routing Type = 4`）。主要字段包括：
 

@@ -79,6 +79,8 @@ CAPWAP（Control And Provisioning of Wireless Access Points，RFC 5415）定义 
 
 #### 3.2 AP 上线五步与 AC 发现
 
+![WLAN-AC-AP组网与CAPWAP上线](/notes/images/WLAN-AC-AP%E7%BB%84%E7%BD%91%E4%B8%8ECAPWAP%E4%B8%8A%E7%BA%BF.png)
+
 在 AC+FIT AP 架构中，所有业务配置集中在 AC，AP 必须先上线。完整流程分五步：
 
 1. **AP 获取 IP 地址**：静态配置或 DHCP 动态获取（DHCP Discover/Offer/Request/Ack 四步），DHCP 服务器可由 AC、核心/汇聚交换机或专用服务器承担。
@@ -141,6 +143,8 @@ AP 上线后主动向 AC 发送 Configuration Status Request 报告现有配置�
 当 STA 逐渐远离当前 AP、信号质量跌破漫游门限时，会在其他信道发送 Probe Request 探测候选 AP，评估后向最佳 AP 发送关联请求，再解除与原 AP 的关联。**实现漫游的前提是各 AP 使用相同 SSID、相同安全配置与相同认证方式/参数**；同一 ESS（扩展服务集）由多个同 SSID 的 BSS 组成，使终端在移动中保持业务不中断。
 
 #### 5.2 二层漫游与三层漫游
+
+![WLAN-STA接入与三层漫游](/notes/images/WLAN-STA%E6%8E%A5%E5%85%A5%E4%B8%8E%E4%B8%89%E5%B1%82%E6%BC%AB%E6%B8%B8.png)
 
 | 类型 | 判定条件 | 流量路径 |
 |---|---|---|
