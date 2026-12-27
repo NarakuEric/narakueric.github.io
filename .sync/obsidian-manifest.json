@@ -78,8 +78,8 @@
   },
   "计算机网络/Huawei-Datacom/Theory/IGP路由协议.md": {
     "target": "igp路由协议.md",
-    "hash": "fa37c3b1f3f19af8be6af94ab6da989ad66fbffa657f9cae74a37dfb77b94c05",
-    "title": "IGP 路由协议：OSPF、OSPFv3、IS-IS",
+    "hash": "ed137ba971f48d0e3623b59800d5308d7034e37d5e85f355dc88108c135c168c",
+    "title": "IGP 路由协议：OSPF、OSPFv3、IS-IS 与 IS-IS IPv6",
     "category": "华为 Datacom",
     "pubDate": "2026-12-27"
   },

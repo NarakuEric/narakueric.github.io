@@ -1,5 +1,5 @@
 ---
-title: IGP 路由协议：OSPF、OSPFv3、IS-IS
+title: IGP 路由协议：OSPF、OSPFv3、IS-IS 与 IS-IS IPv6
 pubDate: 2026-12-27
 category: 华为 Datacom
 tags: [理论笔记, 华为, OSPF, BGP, IS-IS, MPLS, IPv6, 拓扑]
