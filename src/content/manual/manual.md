@@ -1,11 +1,11 @@
 ---
 title: "EVE-NG Lab Exam使用手册"
-version: v4.0.12
+version: v4.0.13
 updatedDate: 2026-12-30
-source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.0.12.md"
+source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.0.13.md"
 ---
 
-> 手册版本：**v4.0.12** · Windows exe 安装版 · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
+> 手册版本：**v4.0.13** · Windows exe 安装版 · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
 > 原作者：Caigou · QQ 1603642770 · 官方论坛 [EmulatedLab官方论坛](https://www.emulatedlab.com/forum.php)
 > 官方仓库：https://github.com/NarakuEric/EVE-NG-Lab-Exam
 
