@@ -1,11 +1,11 @@
 ---
 title: "EVE-NG Lab Exam使用手册"
-version: v4.0.13
+version: v4.0.14
 updatedDate: 2026-12-30
-source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.0.13.md"
+source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.0.14.md"
 ---
 
-> 手册版本：**v4.0.13** · Windows exe 安装版 · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
+> 手册版本：**v4.0.14** · Windows exe 安装版 · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
 > 原作者：Caigou · QQ 1603642770 · 官方论坛 [EmulatedLab官方论坛](https://www.emulatedlab.com/forum.php)
 > 官方仓库：https://github.com/NarakuEric/EVE-NG-Lab-Exam
 
@@ -121,7 +121,7 @@ npm run start:web     # 启动后访问 http://127.0.0.1:37888
 
 底部有「测试连接」和「保存」。连接状态区显示站点地址与「已连接 / 未连接」；保存后点顶部「连接 EVE-NG Pro」建立会话。
 
-**文件列表与 Lab**：连接成功后自动刷新文件夹与 Lab 列表，并记住上次浏览的目录；可自由进入文件夹、「↩ 返回上级」，列表中「当前」标记已选 Lab，点文件名即「选用」。顶部指标条显示当前目录 Lab 数、当前 Lab 节点数与主机资源（CPU / 内存 / 磁盘进度条、QEMU / 版本），已连接时定时刷新，主机负载偏高时进度条与数值变色。右侧「Lab 节点」卡片内显示运行中节点已占用的 vCPU 与内存配额及进度条。「连接 EVE-NG Pro」可重新建立会话并拉取最新数据。
+**文件列表与 Lab**：连接成功后自动刷新文件夹与 Lab 列表，并记住上次浏览的目录；可自由进入文件夹、「↩ 返回上级」，列表中「当前」标记已选 Lab，点文件名即「选用」。顶部指标条显示当前目录 Lab 数、当前 Lab 节点数与主机资源（CPU / 内存 / 磁盘进度条、QEMU / 版本），已连接时定时刷新，主机负载偏高时进度条与数值变色。右侧「Lab 节点」卡片内显示运行中节点已占用的 vCPU 与内存配额及进度条；EVE 7.4 及以上还会显示运行中节点的实时 CPU 与内存占用。「连接 EVE-NG Pro」可重新建立会话并拉取最新数据。
 
 已选 Lab 会与 EVE 返回的实时 Lab 列表核对；路径有效时加载对应启动配置与节点快照，左侧目录保持当前浏览位置；Lab 已不存在、存在同名多义或列表读取失败时，清空节点快照并提示在左侧文件列表重新「选用」。
 
