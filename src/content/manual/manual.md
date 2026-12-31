@@ -1,11 +1,11 @@
 ---
 title: "EVE-NG Lab Exam使用手册"
-version: v4.0.14
+version: v4.0.15
 updatedDate: 2026-12-31
-source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.0.14.md"
+source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.0.15.md"
 ---
 
-> 手册版本：**v4.0.14** · Windows exe 安装版 · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
+> 手册版本：**v4.0.15** · Windows exe 安装版 · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
 > 原作者：Caigou · QQ 1603642770 · 官方论坛 [EmulatedLab官方论坛](https://www.emulatedlab.com/forum.php)
 > 官方仓库：https://github.com/NarakuEric/EVE-NG-Lab-Exam
 
@@ -115,7 +115,7 @@ npm run start:web     # 启动后访问 http://127.0.0.1:37888
 | 协议 | https（EVE-NG Pro 默认）/ http |
 | 主机地址 / IP | EVE 服务器地址 |
 | API 端口 | 默认 443；出租服务器可能使用非标准端口（如 10443） |
-| 控制台模式 | 「直连（自托管 EVE）」连接节点的 telnet / VNC 端口；「仅 H5 终端」通过 EVE 控制台票据访问，适用于只开放 H5 终端的出租服务器，此时自动采集运行配置不可用 |
+| 控制台通道 | 「节点端口直连」直连节点 telnet / VNC 端口，适用于开放节点端口的服务器，支持自动采集运行配置；「EVE 票据通道」经 EVE 控制台票据与 API 端口连接，适用于不开放节点端口的服务器，此时自动采集运行配置不可用 |
 | 用户名 | EVE 登录账号 |
 | 密码 | 前端不回传明文，只显示「是否已设置」。留空 = 不修改，输入新值 = 更新，点「清空」= 显式清除 |
 
