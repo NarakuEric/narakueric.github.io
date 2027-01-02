@@ -1,11 +1,11 @@
 ---
 title: "EVE-NG Lab Exam使用手册"
-version: v4.1.2
+version: v4.1.3
 updatedDate: 2027-01-02
-source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.1.2.md"
+source: "https://github.com/NarakuEric/EVE-NG-Lab-Exam/blob/main/EVE-NG-Lab-Exam-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-v4.1.3.md"
 ---
 
-> 手册版本：**v4.1.2** · Windows exe 安装版 · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
+> 手册版本：**v4.1.3** · Windows exe 安装版 · CC BY-NC-SA 4.0 · 免费公开源码 · 禁止商用
 > 原作者：Caigou · QQ 1603642770 · 官方论坛 [EmulatedLab官方论坛](https://www.emulatedlab.com/forum.php)
 > 官方仓库：https://github.com/NarakuEric/EVE-NG-Lab-Exam
 
@@ -409,7 +409,7 @@ Wipe 会清除运行配置与 startup-config，恢复预配并关机，下次启
 
 **外观设置**：顶栏（管理员端 / 考试端入口）或考试「辅助工具」中打开，设置终端配色（深海蓝 / 暗夜 / 海盐 / 暖砂）、界面字体、终端字体、终端字号与语法高亮模式，并可恢复默认；控制台标签快捷键默认启用。设置只影响本机显示，不修改 EVE 与考试数据；界面仍保持灰底白卡片基调。
 
-**抓包分析**：考试端「辅助工具」提供只读抓包窗口，对接 EVE 主机上的 capture-agent（Apache 反代 `/api/capture-web/`），按节点与 EVE 真实接口名（如 `Gi0/0`、`eth0`）抓包。支持 BPF 抓包过滤、显示过滤、协议树、十六进制、TCP / UDP 追踪流与 pcap 导出；考试进行中可「存为考试证据」，按当前考试会话隔离保存。只做只读抓包，不提供报文重放或写入 EVE 流量规则；纯理论考核隐藏该工具。
+**抓包分析**：考试端「辅助工具」提供只读抓包窗口，对接 EVE 主机上的 capture-agent（Apache 反代 `/api/capture-web/`），按节点与 EVE 真实接口名（如 `Gi0/0`、`eth0`）抓包。支持 BPF 抓包过滤、显示过滤、协议树、十六进制、TCP / UDP 追踪流与 pcap 导出；考试进行中可「存为考试证据」，按当前考试会话隔离保存。BPF 输入框旁提供「BPF 帮助」，内含常用示例与语法速查，点击即填入过滤器；「打开 BPF 语法在线手册」在应用内独立窗口显示，不调用系统浏览器。捕获前由 tcpdump 校验表达式，语法错误不会启动抓包。只做只读抓包，不提供报文重放或写入 EVE 流量规则；纯理论考核隐藏该工具。
 
 **记事本**：全屏环境下记录命令、IP 与拓扑笔记；支持多标签同时编辑，可新建、切换、关闭标签，每个标签独立暂存内容。「打开 .txt」会新增标签载入文件，「保存为 .txt」导出当前标签并去掉未保存标记；另提供字号调节。草稿按考试会话隔离：同一场考试内重开记事本或刷新页面仍保留全部标签，重新开始一场考试时自动清空。
 
